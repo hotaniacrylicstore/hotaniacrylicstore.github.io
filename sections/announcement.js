@@ -89,6 +89,16 @@
             font-weight: 700;
         }
 
+        #hotani-grand-opening {
+            position: relative;
+            isolation: isolate;
+        }
+
+        #hotani-grand-opening .hotani-grand-confetti-content {
+            position: relative;
+            z-index: 1;
+        }
+
         @media (max-width: 480px) {
             #hotani-grand-opening {
                 padding: 11px 8px;
@@ -170,7 +180,22 @@
         const minutes = Math.floor((remaining % 3600000) / 60000);
         const seconds = Math.floor((remaining % 60000) / 1000);
 
+        if (banner.dataset.rendered === "true") {
+            const values = {
+                "hotani-grand-days": days,
+                "hotani-grand-hours": String(hours).padStart(2, "0"),
+                "hotani-grand-minutes": String(minutes).padStart(2, "0"),
+                "hotani-grand-seconds": String(seconds).padStart(2, "0")
+            };
+            Object.keys(values).forEach(function (id) {
+                const node = document.getElementById(id);
+                if (node) node.textContent = values[id];
+            });
+            return;
+        }
+
         banner.innerHTML = `
+            <div class="hotani-grand-confetti-content">
             <div class="hotani-grand-title">
                 🎉 GRAND OPENING OFFER 🎉
             </div>
@@ -182,27 +207,29 @@
             <div class="hotani-grand-timer">
 
                 <div class="hotani-time-box">
-                    <span class="hotani-time-number">${days}</span>
+                    <span class="hotani-time-number" id="hotani-grand-days">${days}</span>
                     <span class="hotani-time-label">Days</span>
                 </div>
 
                 <div class="hotani-time-box">
-                    <span class="hotani-time-number">${String(hours).padStart(2, "0")}</span>
+                    <span class="hotani-time-number" id="hotani-grand-hours">${String(hours).padStart(2, "0")}</span>
                     <span class="hotani-time-label">Hours</span>
                 </div>
 
                 <div class="hotani-time-box">
-                    <span class="hotani-time-number">${String(minutes).padStart(2, "0")}</span>
+                    <span class="hotani-time-number" id="hotani-grand-minutes">${String(minutes).padStart(2, "0")}</span>
                     <span class="hotani-time-label">Minutes</span>
                 </div>
 
                 <div class="hotani-time-box">
-                    <span class="hotani-time-number">${String(seconds).padStart(2, "0")}</span>
+                    <span class="hotani-time-number" id="hotani-grand-seconds">${String(seconds).padStart(2, "0")}</span>
                     <span class="hotani-time-label">Seconds</span>
                 </div>
 
             </div>
+            </div>
         `;
+        banner.dataset.rendered = "true";
     }
 
     updateCampaign();
