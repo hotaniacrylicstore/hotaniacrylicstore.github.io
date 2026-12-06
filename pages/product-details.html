@@ -199,6 +199,15 @@ main.container { background: transparent !important; }
 .premium-house-plate-theme .total-row strong { color: #6e430d !important; }
 .premium-house-plate-theme .premium-house-size-note { color: #6a4a1d !important; }
 
+
+/* PREMIUM HOUSE PLATE — COMPACT DESCRIPTION WITH SEE MORE */
+.premium-house-plate-theme .premium-description-wrap { margin: 14px 0 18px; }
+.premium-house-plate-theme .premium-description-short { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.75; font-size: 14px; }
+.premium-house-plate-theme .premium-description-more { margin-top: 8px; color: #59401f; font-size: 13px; line-height: 1.8; }
+.premium-house-plate-theme .premium-description-more ul { margin: 0; padding-left: 19px; }
+.premium-house-plate-theme .premium-description-more li { margin: 3px 0; }
+.premium-house-plate-theme .premium-see-more { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 3px 0; border: 0; background: transparent; color: #80500f; font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.premium-house-plate-theme .premium-see-more:hover { color: #4f3008; }
 </style>
 </head>
 <body>
@@ -580,21 +589,42 @@ container.innerHTML = `<div class="product-layout"><div>
 <div class="thumbnails" id="thumbnails"></div></div>
 <div class="product-info ${isPremiumBlackWhitePlate ? "premium-house-plate-theme" : ""}"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
-<p class="description">${isPremiumBlackWhitePlate
-? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
-: is3DNamePlate
+${isPremiumBlackWhitePlate
+? `<div class="premium-description-wrap">
+<p class="description premium-description-short">${product.description}</p>
+<div class="premium-description-more" id="premium-description-more" hidden>
+<ul>${product.features.map(feature => `<li>${feature}</li>`).join("")}</ul>
+</div>
+<button type="button" class="premium-see-more" id="premium-see-more" aria-expanded="false" aria-controls="premium-description-more">See more <span aria-hidden="true">⌄</span></button>
+</div>`
+: `<p class="description">${is3DNamePlate
 ? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
 : isCustomNamePlate
 ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Select your preferred size and send your picture on WhatsApp after placing your order."
-: seoDescription}</p>
+: seoDescription}</p>`}
 <div class="stock"><span class="stock-dot"></span><strong>${product.stock ?? "Available"}</strong> in stock</div>
 ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorHTML}${personalisationHTML}
 <label class="quantity-label">Quantity</label><div class="quantity-control"><button id="minus" type="button">−</button><span id="quantity">1</span><button id="plus" type="button">+</button></div>
 <button class="action-button add-button" id="add-cart">ADD TO CART</button>
 <button class="action-button buy-button" id="buy-now">BUY IT NOW — ORDER ON WHATSAPP</button>
 </div></div>
+<script>
+(function () {
+  const toggle = document.getElementById("premium-see-more");
+  const more = document.getElementById("premium-description-more");
+  if (!toggle || !more) return;
+  toggle.addEventListener("click", function () {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    more.hidden = expanded;
+    toggle.innerHTML = expanded
+      ? 'See more <span aria-hidden="true">⌄</span>'
+      : 'See less <span aria-hidden="true">⌃</span>';
+  });
+})();
+</script>
 <div class="benefits"><div class="benefit"><strong>Order Support</strong>Contact us for assistance</div><div class="benefit"><strong>Quality Products</strong>Made with care</div><div class="benefit"><strong>Customer Support</strong>We're Here to Help</div></div>
 <div class="section"><h2>Order Tracking</h2><div class="timeline"><div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div><div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div><div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div></div></div>
 <div class="section"><h2>Product Information</h2>
