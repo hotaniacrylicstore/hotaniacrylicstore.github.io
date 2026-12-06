@@ -599,7 +599,9 @@ ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorH
 <div class="section"><h2>Order Tracking</h2><div class="timeline"><div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div><div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div><div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div></div></div>
 <div class="section"><h2>Product Information</h2>
 <details class="accordion" open><summary>Product Details</summary><div class="accordion-content"><strong>${product.name}</strong><br><br>
-${is3DNamePlate
+${isPremiumBlackWhitePlate
+? `Product Code: ${product.code}<br>${product.features.join("<br>")}<br>Available size selections: 18 × 9 inches, 24 × 12 inches and 30 × 15 inches. Larger custom sizes can be requested through the size calculator.<br>Offer: 50% OFF.`
+: is3DNamePlate
 ? `Product Code: ${product.code}<br>${product.features.join("<br>")}<br>Personalization: Add your preferred house name and house number.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Discount: 50% OFF.`
 : isCustomNamePlate
 ? `Premium black and white acrylic house name plate.<br>Picture personalisation is included.<br>Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production.<br>Available sizes: ${productSizes.map(productSizeLabel).join(", ")}.<br>Custom size ordering is also available.<br>Minimum custom size: ${customMinimumWidth} × ${customMinimumHeight} inches.`
@@ -608,7 +610,9 @@ ${is3DNamePlate
 : `Category: ${product.category}<br>${productSizes.length ? "Available sizes: " + productSizes.map(productSizeLabel).join(", ") + "<br>Custom size ordering is also available.<br>" : ""}Store: HOTANI ACRYLIC STORE`}
 </div></details>
 <details class="accordion"><summary>Shipping & Returns</summary><div class="accordion-content">For shipping, delivery and return information, please contact HOTANI ACRYLIC STORE on WhatsApp.</div></details>
-<details class="accordion"><summary>Customization & Artwork</summary><div class="accordion-content">${isCustomNamePlate
+<details class="accordion"><summary>Customization & Artwork</summary><div class="accordion-content">${isPremiumBlackWhitePlate
+? "Enter your house number and preferred wording in the personalization fields on this page. Select one of the available sizes or enter a larger custom size in the calculator. The minimum order size is 18 × 9 inches. Please check spelling carefully before submitting your order; our team can confirm the final layout with you on WhatsApp before production."
+: isCustomNamePlate
 ? "Please send your picture on WhatsApp after placing your order. Our team will confirm the picture and design with you before production. No artwork upload is needed on this page."
 : isCustomLEDFrame
 ? "After placing your order, send your picture in the WhatsApp chat. Our team will confirm the picture and design with you before production."
