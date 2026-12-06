@@ -497,8 +497,9 @@ const offerHTML = campaignActive ? `<div class="grand-opening-offer" id="grand-o
 
 function priceMarkup() {
 if (isPremiumBlackWhitePlate) {
-const multiplier = (width * height) / (customBaseWidth * customBaseHeight);
-return `<span class="sale-price">${money(3649 * multiplier)}</span><span class="old-price">${money(7298 * multiplier)}</span><span class="discount">50% OFF</span>`;
+const sale = Number(calculatedPrice) || 3649;
+const regular = sale * 2;
+return `<span class="sale-price">${money(sale)}</span><span class="old-price">${money(regular)}</span><span class="discount">50% OFF</span>`;
 }
 if (is3DNamePlate) {
 const size = productSizes[selected3DSizeIndex] || productSizes[0];
