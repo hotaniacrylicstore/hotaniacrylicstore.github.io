@@ -722,7 +722,7 @@ return campaignActive
 
 container.innerHTML = `<div class="product-layout"><div>
 <div class="gallery-main"><img id="main-product-image" src="../${product.image}" alt="${product.name}"></div>
-<div class="thumbnails" id="thumbnails"></div></div>
+<div class="thumbnails" id="thumbnails"></div><div id="hotani-product-votes" class="hotani-votes-under-gallery"></div></div>
 <div class="product-info ${isPremiumBlackWhitePlate ? "premium-house-plate-theme" : ""}"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
 ${isPremiumBlackWhitePlate
@@ -770,7 +770,6 @@ ${isPremiumBlackWhitePlate
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
 <section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
 <section class="hotani-product-engagement" id="hotani-product-engagement" aria-label="Product feedback">
-<div id="hotani-product-votes"></div>
 <div id="hotani-product-reviews"></div>
 </section>`;
 const premiumDescriptionToggle = document.getElementById("premium-see-more");
@@ -1244,9 +1243,9 @@ updateOfferCountdown();
 setInterval(updateOfferCountdown,1000);
 })();
 </script>
-<script src="../data/product-reviews.js?v=20261206-fix4"></script>
-<script src="../sections/offer-box-confetti.js?v=20261206-fix4"></script>
-<script src="../sections/store-engagement.js?v=20261206-fix4"></script>
+<script src="../data/product-reviews.js?v=20261206-fix5"></script>
+<script src="../sections/offer-box-confetti.js?v=20261206-fix5"></script>
+<script src="../sections/store-engagement.js?v=20261206-fix5"></script>
 
 </body>
 </html>
