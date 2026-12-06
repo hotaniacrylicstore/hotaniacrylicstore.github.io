@@ -158,6 +158,37 @@ body { background-color: #fff0bd !important; background-image: linear-gradient(1
 #site-footer h1,#site-footer h2,#site-footer h3,#site-footer p,#site-footer a,footer h1,footer h2,footer h3,footer p,footer a { color: #fff !important; }
 main.container { background: transparent !important; }
 @media(prefers-reduced-motion: reduce) { body,#announcement-bar,#site-header,#main-navigation,#site-footer,footer { animation: none !important; } }
+
+/* PREMIUM BLACK & WHITE HOUSE PLATE — WARM GOLD THEME */
+.premium-house-plate-theme { color: #3b2a16 !important; }
+.premium-house-plate-theme .description { color: #59401f !important; font-weight: 500; }
+.premium-house-plate-theme .rating { color: #72572f !important; }
+.premium-house-plate-theme .product-info h1 { color: #30200f !important; }
+.premium-house-plate-theme .stock { color: #286b43 !important; }
+.premium-house-plate-theme .option-title,
+.premium-house-plate-theme .quantity-label { color: #3b2812 !important; font-weight: 700; }
+.premium-house-plate-theme .option-note,
+.premium-house-plate-theme .calculator-note,
+.premium-house-plate-theme .minimum-note,
+.premium-house-plate-theme .personalisation-note { color: #72542b !important; }
+.premium-house-plate-theme .calculator,
+.premium-house-plate-theme .personalisation-box { background: #fff9e9 !important; border: 1px solid #d9ae55 !important; }
+.premium-house-plate-theme .calculator h3,
+.premium-house-plate-theme .personalisation-heading { color: #39250e !important; }
+.premium-house-plate-theme .size-option { color: #4a3215 !important; background: #fffaf0 !important; border: 1px solid #c99a3d !important; }
+.premium-house-plate-theme .size-option.active { color: #3a260e !important; background: #ffe7a8 !important; border: 2px solid #a66c16 !important; }
+.premium-house-plate-theme .size-option span { color: #805b25 !important; font-size: 11px; }
+.premium-house-plate-theme .unit-options button { color: #513716 !important; background: #fffdf7 !important; border: 1px solid #cba75f !important; }
+.premium-house-plate-theme .unit-options button.active { color: #fff !important; background: #68420f !important; border-color: #68420f !important; }
+.premium-house-plate-theme .size-fields label,
+.premium-house-plate-theme .personalisation-field label { color: #4a3218 !important; }
+.premium-house-plate-theme .size-fields input,
+.premium-house-plate-theme .personalisation-field input { color: #30200f !important; background: #fff !important; border: 1px solid #c9aa70 !important; }
+.premium-house-plate-theme .price-summary { border-top-color: #d9bd84 !important; }
+.premium-house-plate-theme .price-row { color: #654a25 !important; }
+.premium-house-plate-theme .total-row strong { color: #6e430d !important; }
+.premium-house-plate-theme .premium-house-size-note { color: #6a4a1d !important; }
+
 </style>
 </head>
 <body>
@@ -375,7 +406,14 @@ schemaScript.type = "application/ld+json"; schemaScript.textContent = JSON.strin
 
 /* PRESET SIZE OPTIONS */
 let specialOptions = "";
-if (productSizes.length > 0) {
+if (isPremiumBlackWhitePlate) {
+specialOptions = `
+<div class="option-title">Available Sizes</div>
+<div class="size-options premium-house-size-options">
+<button type="button" class="size-option active" data-w="18" data-h="9">18 × 9 Inch <span>(Minimum)</span></button>
+</div>
+<p class="option-note premium-house-size-note">18 × 9 inches is the minimum available size. Use the custom size calculator below for larger sizes.</p>`;
+} else if (productSizes.length > 0) {
 const kashmiriPiecesHTML = isKashmiriLeaf ? `
 <div class="option-title">Pieces</div><div class="piece-options kashmiri-piece-options">
 ${(Array.isArray(product.customPieces?.options) ? product.customPieces.options : [10,18]).map((pieces,index) =>
@@ -528,7 +566,7 @@ return campaignActive
 container.innerHTML = `<div class="product-layout"><div>
 <div class="gallery-main"><img id="main-product-image" src="../${product.image}" alt="${product.name}"></div>
 <div class="thumbnails" id="thumbnails"></div></div>
-<div class="product-info"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
+<div class="product-info ${isPremiumBlackWhitePlate ? "premium-house-plate-theme" : ""}"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
 <p class="description">${isPremiumBlackWhitePlate
 ? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
