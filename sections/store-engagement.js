@@ -9,7 +9,6 @@
 
     var namespace = "hotaniacrylicstore.github.io";
     var apiBase = "https://counterapi.com/api/" + namespace + "/";
-    var whatsappNumber = "923336461771";
 
     function safeText(value) {
         return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
@@ -149,14 +148,17 @@
                 '<p class="hotani-engagement-subtitle">' + (reviews.length ? average + ' / 5 average rating · ' + reviews.length + ' verified review(s)' : 'Honest feedback from verified buyers only.') + '</p>' +
                 '<div class="hotani-review-list">' + reviewMarkup + '</div>' +
                 '<h3 class="hotani-engagement-heading" style="font-size:16px;margin-top:18px">Share Your Review</h3>' +
-                '<p class="hotani-engagement-subtitle">Enter your order reference. Our team will verify the purchase before a review is published.</p>' +
+                '<p class="hotani-engagement-subtitle">Submit your review here. Our store team will check the order before publishing it.</p>' +
                 '<form class="hotani-review-form" id="hotani-review-form">' +
                     '<label>Your Name<input name="customerName" maxlength="60" required autocomplete="name" placeholder="Enter your name"></label>' +
-                    '<label>Order Reference<input name="orderReference" maxlength="50" required placeholder="Your WhatsApp order reference"></label>' +
+                    '<label>Email (optional)<input name="customerEmail" type="email" maxlength="120" autocomplete="email" placeholder="Your email address"></label>' +
+                    '<label>Order Reference<input name="orderReference" maxlength="50" required placeholder="Your order reference"></label>' +
                     '<label>Rating<select name="rating" required><option value="">Select a rating</option><option value="5">★★★★★ — Excellent</option><option value="4">★★★★ — Very good</option><option value="3">★★★ — Good</option><option value="2">★★ — Fair</option><option value="1">★ — Poor</option></select></label>' +
                     '<label>Your Review<textarea name="reviewText" maxlength="700" required placeholder="Share your experience with this product"></textarea></label>' +
-                    '<button class="hotani-review-submit" type="submit">Submit Review on WhatsApp</button>' +
-                    '<span class="hotani-review-privacy">Your review is sent to our store team for order verification. It will appear publicly only after approval.</span>' +
+                    '<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">' +
+                    '<button class="hotani-review-submit" type="submit">Submit Review</button>' +
+                    '<span class="hotani-review-privacy">Your review will be sent to our store email for order verification. It will appear publicly only after approval.</span>' +
+                    '<span class="hotani-review-status" role="status" aria-live="polite"></span>' +
                 '</form>' +
             '</div>';
 
@@ -165,21 +167,49 @@
             event.preventDefault();
             var fields = new FormData(form);
             var name = String(fields.get("customerName") || "").trim();
+            var customerEmail = String(fields.get("customerEmail") || "").trim();
             var order = String(fields.get("orderReference") || "").trim();
             var rating = String(fields.get("rating") || "").trim();
             var reviewText = String(fields.get("reviewText") || "").trim();
-            if (!name || !order || !rating || !reviewText) return;
+            var honey = String(fields.get("_honey") || "").trim();
+            if (!name || !order || !rating || !reviewText || honey) return;
 
-            var message = "Assalam o Alaikum! I would like to submit a product review for verification.\n\n" +
-                "Product: " + product.name + "\n" +
-                "Product Link: " + window.location.href + "\n" +
-                "Order Reference: " + order + "\n" +
-                "Customer Name: " + name + "\n" +
-                "Rating: " + rating + "/5\n" +
-                "Review: " + reviewText + "\n\n" +
-                "Please verify my order before publishing this review.";
-            var url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
-            window.open(url, "_blank", "noopener,noreferrer");
+            var submit = form.querySelector("button[type=submit]");
+            var status = form.querySelector(".hotani-review-status");
+            submit.disabled = true;
+            status.textContent = "Submitting your review…";
+
+            var payload = {
+                _subject: "New product review — " + product.name,
+                _template: "table",
+                _captcha: "true",
+                name: name,
+                email: customerEmail,
+                order_reference: order,
+                product_name: product.name,
+                product_id: product.id,
+                product_url: window.location.href,
+                rating: rating + "/5",
+                review: reviewText,
+                _honey: ""
+            };
+
+            fetch("https://formsubmit.co/ajax/hotaniacrylic@gmail.com", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(function (response) {
+                if (!response.ok) throw new Error("Submission service returned an error");
+                return response.json();
+            }).then(function (result) {
+                if (result && result.success === "false") throw new Error("Submission was not accepted");
+                form.reset();
+                status.textContent = "Thank you! Your review has been sent for verification. It will appear after approval.";
+            }).catch(function () {
+                status.textContent = "We could not submit your review right now. Please try again later.";
+            }).finally(function () {
+                submit.disabled = false;
+            });
         });
     }
 
