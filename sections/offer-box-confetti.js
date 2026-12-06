@@ -40,7 +40,7 @@
         ".hotani-review-submit:hover{background:#4f3008}",
         ".hotani-review-privacy{color:#80633a;font-size:11px;line-height:1.6}",
         "@media(max-width:600px){.hotani-vote-card,.hotani-review-card{padding:15px}.hotani-vote-button{flex:1;min-width:0}.hotani-engagement-heading{font-size:18px}}",
-        "#hotani-grand-opening .hotani-offer-confetti-piece{will-change:top,transform}"
+        "#hotani-grand-opening .hotani-offer-confetti-piece,#grand-opening-offer .hotani-offer-confetti-piece{will-change:top,transform}"
     ].join("\n");
     document.head.appendChild(style);
 
@@ -72,7 +72,7 @@
     }
 
     function scanOfferBoxes() {
-        document.querySelectorAll("#hotani-grand-opening").forEach(decorateOfferBox);
+        document.querySelectorAll("#hotani-grand-opening, #grand-opening-offer").forEach(decorateOfferBox);
     }
 
     function launchBoxBurst() {
