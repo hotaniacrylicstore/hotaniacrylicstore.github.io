@@ -207,7 +207,9 @@
         @media (prefers-reduced-motion: reduce) {
             .hotani-center-popper,
             .hotani-burst-piece,
-            .hotani-falling-piece {
+            .hotani-falling-piece,
+            .hotani-fountain,
+            .hotani-fountain-spark {
                 animation: none;
                 display: none;
             }
