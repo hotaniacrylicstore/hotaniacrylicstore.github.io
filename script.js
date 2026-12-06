@@ -29,6 +29,7 @@
         "products/custom-plates/name-plates/Premium Black & White Acrylic 3D House Number Plate/product.js",
         "products/custom-plates/name-plates/3D Custom Acrylic House Name Plate – Black & Yellow Premium Design/product.js",
         "products/custom-led-frames/custom-led-wall-frame/product.js",
+        "products/wall-sign-boards/personalized-name-acrylic-wall-sign/product.js",
         "products/render-products.js",
         "sections/announcement.js",
         "sections/header.js",
@@ -55,7 +56,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261206-fix4";
+    const BUILD_VERSION = "20261206-wall-sign-1";
 
     let progress = 0;
     let revealed = false;
