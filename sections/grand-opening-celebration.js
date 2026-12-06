@@ -39,6 +39,40 @@
             overflow: hidden;
         }
 
+        .hotani-fountain {
+            position: absolute;
+            bottom: -12px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff9d6 0 18%, #ffc83d 38%, rgba(255,150,20,0) 72%);
+            filter: drop-shadow(0 0 12px #ffbd32);
+            animation: hotani-fountain-base .75s ease-in-out infinite alternate;
+        }
+        .hotani-fountain.left { left: 7%; }
+        .hotani-fountain.right { right: 7%; }
+        .hotani-fountain-spark {
+            position: absolute;
+            bottom: 0;
+            width: 5px;
+            height: 10px;
+            border-radius: 5px;
+            opacity: 0;
+            background: linear-gradient(to top, #ff7a18, #fff6b0);
+            box-shadow: 0 0 8px #ffbd32, 0 0 15px rgba(255,170,40,.8);
+            animation: hotani-fountain-rise var(--spark-time) ease-out var(--spark-delay) forwards;
+        }
+        @keyframes hotani-fountain-base {
+            from { transform: scale(.8); opacity: .75; }
+            to { transform: scale(1.25); opacity: 1; }
+        }
+        @keyframes hotani-fountain-rise {
+            0% { opacity: 0; transform: translate(0,0) scale(.4) rotate(0); }
+            12% { opacity: 1; }
+            78% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.15) rotate(220deg); }
+        }
+
         .hotani-center-popper {
             position: absolute;
             left: 50%;
@@ -373,29 +407,58 @@
     // CENTER PARTY POPPER
     // ==========================================
 
-    function launchCenterPopper() {
+    function launchFountain(side) {
+        const base = document.createElement("div");
+        base.className = "hotani-fountain " + side;
+        layer.appendChild(base);
+        for (let i = 0; i < 34; i++) {
+            const spark = document.createElement("span");
+            spark.className = "hotani-fountain-spark";
+            spark.style.left = "50%";
+            spark.style.setProperty("--spark-x", ((Math.random() - 0.5) * 150) + "px");
+            spark.style.setProperty("--spark-y", (-180 - Math.random() * 250) + "px");
+            spark.style.setProperty("--spark-time", (1.25 + Math.random() * 1.1) + "s");
+            spark.style.setProperty("--spark-delay", (Math.random() * 0.55) + "s");
+            base.appendChild(spark);
+            window.setTimeout(() => spark.remove(), 3100);
+        }
+        window.setTimeout(() => base.remove(), 3300);
+    }
 
-        // FIREWORKS SOUND
+    function launchConfetti() {
+        const burstColors = ["#e8c547", "#ffffff", "#0c806e", "#f28c28", "#e84b65", "#8b5cf6", "#ff4fa3", "#00c8ff"];
+        for (let i = 0; i < 85; i++) {
+            const piece = document.createElement("span");
+            const kind = i % 3 === 0 ? "circle" : (i % 3 === 1 ? "ribbon" : "");
+            piece.className = "hotani-burst-piece" + (kind ? " " + kind : "");
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 150 + Math.random() * 360;
+            piece.style.setProperty("--x", (Math.cos(angle) * distance) + "px");
+            piece.style.setProperty("--y", (Math.sin(angle) * distance + 130) + "px");
+            piece.style.setProperty("--rotation", (Math.random() * 1100 - 550) + "deg");
+            piece.style.setProperty("--duration", (1.8 + Math.random() * 1.4) + "s");
+            piece.style.setProperty("--delay", (Math.random() * 0.18) + "s");
+            piece.style.background = burstColors[i % burstColors.length];
+            layer.appendChild(piece);
+            window.setTimeout(() => piece.remove(), 3600);
+        }
+    }
+
+    function launchCenterPopper() {
         playFireworksSound();
 
-
-        // CENTER PARTY POPPER
-
         const popper = document.createElement("div");
-
         popper.className = "hotani-center-popper";
         popper.textContent = "🎉";
-
         layer.appendChild(popper);
+        window.setTimeout(() => popper.remove(), 1700);
 
-        setTimeout(() => popper.remove(), 1700);
-
-
-        // Confetti is restricted to the Grand Opening banner.
-        // Keep the center party popper and fireworks sound.
+        // Symmetrical decorative fountain animations and visible confetti.
+        launchFountain("left");
+        launchFountain("right");
+        launchConfetti();
 
         window.dispatchEvent(new Event("hotani:celebration-burst"));
-
     }
 
 
