@@ -610,21 +610,6 @@ ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorH
 <button class="action-button add-button" id="add-cart">ADD TO CART</button>
 <button class="action-button buy-button" id="buy-now">BUY IT NOW — ORDER ON WHATSAPP</button>
 </div></div>
-<script>
-(function () {
-  const toggle = document.getElementById("premium-see-more");
-  const more = document.getElementById("premium-description-more");
-  if (!toggle || !more) return;
-  toggle.addEventListener("click", function () {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    more.hidden = expanded;
-    toggle.innerHTML = expanded
-      ? 'See more <span aria-hidden="true">⌄</span>'
-      : 'See less <span aria-hidden="true">⌃</span>';
-  });
-})();
-</script>
 <div class="benefits"><div class="benefit"><strong>Order Support</strong>Contact us for assistance</div><div class="benefit"><strong>Quality Products</strong>Made with care</div><div class="benefit"><strong>Customer Support</strong>We're Here to Help</div></div>
 <div class="section"><h2>Order Tracking</h2><div class="timeline"><div class="timeline-step"><span>📦</span><strong>Order Placed</strong></div><div class="timeline-step"><span>🚚</span><strong>Dispatched</strong></div><div class="timeline-step"><span>🏠</span><strong>Delivered</strong></div></div></div>
 <div class="section"><h2>Product Information</h2>
@@ -649,6 +634,18 @@ ${isPremiumBlackWhitePlate
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
 <section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
 <h2 class="reviews-title">What Our Customers Say</h2>`;
+const premiumDescriptionToggle = document.getElementById("premium-see-more");
+const premiumDescriptionMore = document.getElementById("premium-description-more");
+if (premiumDescriptionToggle && premiumDescriptionMore) {
+  premiumDescriptionToggle.addEventListener("click", function () {
+    const expanded = premiumDescriptionToggle.getAttribute("aria-expanded") === "true";
+    premiumDescriptionToggle.setAttribute("aria-expanded", String(!expanded));
+    premiumDescriptionMore.hidden = expanded;
+    premiumDescriptionToggle.innerHTML = expanded
+      ? 'See more <span aria-hidden="true">⌄</span>'
+      : 'See less <span aria-hidden="true">⌃</span>';
+  });
+}
 
 /* FREQUENTLY BOUGHT TOGETHER */
 (function renderFrequentlyBoughtTogether(){
