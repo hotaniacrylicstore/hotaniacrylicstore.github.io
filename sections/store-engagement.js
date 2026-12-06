@@ -222,7 +222,6 @@
 
         var anchor = document.getElementById("hotani-product-engagement");
         if (!anchor) return;
-        renderVotes(product);
         renderReviews(product);
     }
 
@@ -272,14 +271,13 @@
                 anchor.className = "hotani-product-engagement";
                 anchor.id = "hotani-product-engagement";
                 anchor.setAttribute("aria-label", "Product feedback");
-                anchor.innerHTML = '<div id="hotani-product-votes"></div><div id="hotani-product-reviews"></div>';
+                anchor.innerHTML = '<div id="hotani-product-reviews"></div>';
                 productContainer.appendChild(anchor);
             }
         }
 
         if (product && anchor) {
-            renderVotes(product);
-            renderReviews(product);
+                renderReviews(product);
             return;
         }
 
