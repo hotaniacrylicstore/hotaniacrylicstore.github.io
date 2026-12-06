@@ -467,6 +467,8 @@
 
         }
 
+        window.dispatchEvent(new Event("hotani:celebration-burst"));
+
     }
 
 
