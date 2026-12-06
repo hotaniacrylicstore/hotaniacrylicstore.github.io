@@ -1,5 +1,5 @@
 /* Approved customer reviews only.
-   Add a review here only after checking the customer's order in WhatsApp.
+   Add a review here only after checking the customer's order reference from the store email notification.
    Example:
    window.HOTANI_APPROVED_PRODUCT_REVIEWS = {
      "product-id": [
