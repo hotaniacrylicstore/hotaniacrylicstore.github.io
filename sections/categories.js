@@ -49,7 +49,7 @@
         },
         {
             id: "wall-sign-boards",
-            name: "Wall Sign Boards",
+            name: "Acrylic Wall Sign",
             link: "/pages/collections.html?category=wall-sign-boards"
         }
 
