@@ -160,13 +160,23 @@ main.container { background: transparent !important; }
 @media(prefers-reduced-motion: reduce) { body,#announcement-bar,#site-header,#main-navigation,#site-footer,footer { animation: none !important; } }
 
 /* PREMIUM BLACK & WHITE HOUSE PLATE — WARM GOLD THEME */
-.premium-house-plate-theme { color: #3b2a16 !important; }
-.premium-house-plate-theme .description { color: #59401f !important; font-weight: 500; }
-.premium-house-plate-theme .rating { color: #72572f !important; }
-.premium-house-plate-theme .product-info h1 { color: #30200f !important; }
-.premium-house-plate-theme .stock { color: #286b43 !important; }
+.premium-house-plate-theme { color: #3b2a16 !important; font-weight: 600; }
+.premium-house-plate-theme .description { color: #513716 !important; font-weight: 600; line-height: 1.85; }
+.premium-house-plate-theme .rating { color: #72572f !important; font-weight: 600; }
+.premium-house-plate-theme .product-info h1 { color: #30200f !important; font-weight: 800; }
+.premium-house-plate-theme .stock { color: #286b43 !important; font-weight: 700; }
 .premium-house-plate-theme .option-title,
-.premium-house-plate-theme .quantity-label { color: #3b2812 !important; font-weight: 700; }
+.premium-house-plate-theme .quantity-label { color: #3b2812 !important; font-weight: 800; letter-spacing: .2px; }
+.premium-house-plate-theme .premium-house-size-options .size-option { min-width: 112px; padding: 13px 16px; border-radius: 7px; font-size: 14px; font-weight: 700; box-shadow: 0 2px 5px rgba(94,61,17,.08); }
+.premium-house-plate-theme .premium-house-size-options .size-option.active { box-shadow: 0 3px 9px rgba(120,78,16,.18); }
+.premium-house-plate-theme .calculator h3 { font-weight: 800; }
+.premium-house-plate-theme .calculator-note,
+.premium-house-plate-theme .minimum-note,
+.premium-house-plate-theme .personalisation-note { font-weight: 600; }
+.premium-house-plate-theme .size-fields label,
+.premium-house-plate-theme .personalisation-field label { font-weight: 800; }
+.premium-house-plate-theme .price-row { font-weight: 600; }
+.premium-house-plate-theme .total-row strong { font-weight: 800; }
 .premium-house-plate-theme .option-note,
 .premium-house-plate-theme .calculator-note,
 .premium-house-plate-theme .minimum-note,
@@ -411,8 +421,10 @@ specialOptions = `
 <div class="option-title">Available Sizes</div>
 <div class="size-options premium-house-size-options">
 <button type="button" class="size-option active" data-w="18" data-h="9">18 × 9 Inch <span>(Minimum)</span></button>
+<button type="button" class="size-option" data-w="24" data-h="12">24 × 12 Inch</button>
+<button type="button" class="size-option" data-w="30" data-h="15">30 × 15 Inch</button>
 </div>
-<p class="option-note premium-house-size-note">18 × 9 inches is the minimum available size. Use the custom size calculator below for larger sizes.</p>`;
+<p class="option-note premium-house-size-note">Choose one of the available sizes, or enter a larger custom size below. Minimum order size is 18 × 9 inches.</p>`;
 } else if (productSizes.length > 0) {
 const kashmiriPiecesHTML = isKashmiriLeaf ? `
 <div class="option-title">Pieces</div><div class="piece-options kashmiri-piece-options">
