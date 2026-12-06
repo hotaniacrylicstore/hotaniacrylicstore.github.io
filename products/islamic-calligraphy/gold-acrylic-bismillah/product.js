@@ -21,6 +21,11 @@
 
         image: "products/islamic-calligraphy/gold-acrylic-bismillah/images/main.jpg",
 
+        images: [
+            "products/islamic-calligraphy/gold-acrylic-bismillah/images/image-2.jpg",
+            "products/islamic-calligraphy/gold-acrylic-bismillah/images/image-3.jpg"
+        ],
+
         sizes: [
             "6 x 24 Inch",
             "8 x 32 Inch"
