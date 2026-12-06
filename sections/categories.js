@@ -46,6 +46,11 @@
             id: "custom-led-frames",
             name: "Custom LED Frames",
             link: "/pages/collections.html?category=custom-led-frames"
+        },
+        {
+            id: "wall-sign-boards",
+            name: "Wall Sign Boards",
+            link: "/pages/collections.html?category=wall-sign-boards"
         }
 
     ];
