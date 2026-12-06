@@ -4,6 +4,7 @@
 
     const scripts = [
         "data/products.js",
+        "data/product-reviews.js",
         "products/islamic-calligraphy/gold-acrylic-bismillah/product.js",
         "products/islamic-calligraphy/round-ayatul-kursi/product.js",
         "products/islamic-calligraphy/mashaallah-gold-acrylic/product.js",
@@ -49,7 +50,9 @@
         "sections/footer.js",
         "sections/cart.js",
         "sections/card-scroll-animation.js",
-        "sections/grand-opening-celebration.js"
+        "sections/grand-opening-celebration.js",
+        "sections/offer-box-confetti.js",
+        "sections/store-engagement.js"
     ];
 
     let progress = 0;
