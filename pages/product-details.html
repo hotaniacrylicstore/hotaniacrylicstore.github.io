@@ -207,6 +207,7 @@ main.container { background: transparent !important; }
 <!-- CUSTOM NAME PLATES -->
 <script src="../products/custom-plates/name-plates/black-white-acrylic-house-name-plate/product.js"></script>
 <script src="../products/custom-plates/name-plates/3D Custom Acrylic House Name Plate – Black & Yellow Premium Design/product.js"></script>
+<script src="../products/custom-plates/name-plates/Premium Black & White Acrylic 3D House Number Plate/product.js"></script>
 <!-- CUSTOM LED FRAMES -->
 <script src="../products/custom-led-frames/custom-led-wall-frame/product.js"></script>
 <!-- SHARED STORE HEADER, NAVIGATION AND CART -->
@@ -251,6 +252,7 @@ const isBigCircle = product.id === "acrylic-big-circle-decor-mirrors-set";
 const isKashmiriLeaf = product.id === "kashmiri-leaf-wall-decor";
 const isCustomNamePlate = product.id === "black-white-acrylic-house-name-plate";
 const is3DNamePlate = product.id === "3d-custom-acrylic-house-name-plate-black-yellow-premium-design";
+const isPremiumBlackWhitePlate = product.id === "premium-black-white-acrylic-3d-house-number-plate";
 const isCustomLEDFrame = product.id === "custom-led-wall-frame";
 
 const offerInfo = window.HOTANI_GET_OFFER ? window.HOTANI_GET_OFFER(product) : {
@@ -258,6 +260,7 @@ active: false, name: "GRAND OPENING OFFER", endDate: 0,
 originalPrice: Number(product.price), offerPrice: Number(product.price), hasDiscount: false
 };
 let campaignActive = offerInfo.active && offerInfo.hasDiscount;
+if (isPremiumBlackWhitePlate) campaignActive = true;
 const productSizes = Array.isArray(product.sizes) ? product.sizes.filter(Boolean) : [];
 
 function parseProductSize(size) {
@@ -293,12 +296,12 @@ return campaignActive ? offer : regular;
 }
 let basePrice = isCustomLEDFrame
 ? getLEDPrice(selectedLEDSize)
-: (campaignActive ? Number(product.offerPrice) : Number(product.price));
+: (isPremiumBlackWhitePlate ? Number(product.offerPrice) : (campaignActive ? Number(product.offerPrice) : Number(product.price)));
 if (!isCustomLEDFrame && Number(productSizes[0]?.price) > 0 && !campaignActive) basePrice = Number(productSizes[0].price);
 
 function getPriceScale() { return originalPrice > 0 ? basePrice / originalPrice : 1; }
-let customBaseWidth = firstProductSize ? firstProductSize.width : 12;
-let customBaseHeight = firstProductSize ? firstProductSize.height : 12;
+let customBaseWidth = firstProductSize ? firstProductSize.width : (isPremiumBlackWhitePlate ? 18 : 12);
+let customBaseHeight = firstProductSize ? firstProductSize.height : (isPremiumBlackWhitePlate ? 9 : 12);
 function getCustomPieceRate() {
 let rate = Number(product.customPieces?.pricePerPiece);
 if (isKashmiriLeaf && rate > 0) {
@@ -316,23 +319,25 @@ const rate = Number(product.customPieces?.pricePerPiece);
 return rate > 0 ? rate : 270;
 }
 const parsedProductSizes = productSizes.map(parseProductSize).filter(Boolean);
-const smallestPresetWidth = parsedProductSizes.length ? Math.min(...parsedProductSizes.map(size => size.width)) : 1;
-const smallestPresetHeight = parsedProductSizes.length ? Math.min(...parsedProductSizes.map(size => size.height)) : 1;
+const smallestPresetWidth = parsedProductSizes.length ? Math.min(...parsedProductSizes.map(size => size.width)) : (isPremiumBlackWhitePlate ? 18 : 1);
+const smallestPresetHeight = parsedProductSizes.length ? Math.min(...parsedProductSizes.map(size => size.height)) : (isPremiumBlackWhitePlate ? 9 : 1);
 const customSizeSettings = product.customSize && typeof product.customSize === "object" ? product.customSize : {};
 const customMinimumWidth = Number(product.customMinWidth) > 0 ? Number(product.customMinWidth) :
 (Number(customSizeSettings.minimumWidth) > 0 ? Number(customSizeSettings.minimumWidth) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1) : smallestPresetWidth);
 const customMinimumHeight = Number(product.customMinHeight) > 0 ? Number(product.customMinHeight) :
 (Number(customSizeSettings.minimumHeight) > 0 ? Number(customSizeSettings.minimumHeight) * (/feet|foot|ft/i.test(customSizeSettings.unit || "") ? 12 : 1) : smallestPresetHeight);
 
-const hasCustomSize = !is3DNamePlate && (
+const hasCustomSize = isPremiumBlackWhitePlate || (!is3DNamePlate && (
 productSizes.length > 0 || product.customSize === true || customSizeSettings.enabled === true || isSilverGoldLeaf
-);
+));
 const hasCustomPieces = isAcrylicWallDecor || isBigCircle || isKashmiriLeaf;
 const hasZZPieces = isZZMirrors;
 const hasPersonalisation = false; // Existing products keep their original personalisation behaviour.
 
 document.title = `${product.name} | HOTANI ACRYLIC STORE`;
-const seoDescription = is3DNamePlate
+const seoDescription = isPremiumBlackWhitePlate
+? "Premium Black & White Acrylic 3D House Number Plate in Pakistan. Personalized 4mm acrylic name plate with an 18 × 9 inch minimum size, layered black-and-white design and four mounting spacers."
+: is3DNamePlate
 ? product.description
 : isCustomNamePlate
 ? "Personalized black and white acrylic house name plate. Send your picture on WhatsApp after placing your order; our team will confirm the picture and design before production."
@@ -345,8 +350,8 @@ document.querySelector('meta[property="og:description"]').content = seoDescripti
 
 let quantity = 1;
 let unit = "inch";
-let width = firstProductSize ? firstProductSize.width : 1;
-let height = firstProductSize ? firstProductSize.height : 1;
+let width = firstProductSize ? firstProductSize.width : (isPremiumBlackWhitePlate ? 18 : 1);
+let height = firstProductSize ? firstProductSize.height : (isPremiumBlackWhitePlate ? 9 : 1);
 let calculatedPrice = basePrice;
 let selectedPieces = isZZMirrors ? 4 : 10;
 let customLabel = "";
@@ -431,8 +436,8 @@ zzHTML = `<div class="option-title">Choose Pieces</div><div class="piece-options
 /* CUSTOM SIZE CALCULATOR */
 let calculatorHTML = "";
 if (hasCustomSize) {
-const initialWidth = firstProductSize ? firstProductSize.width : 1;
-const initialHeight = firstProductSize ? firstProductSize.height : 1;
+const initialWidth = firstProductSize ? firstProductSize.width : (isPremiumBlackWhitePlate ? 18 : 1);
+const initialHeight = firstProductSize ? firstProductSize.height : (isPremiumBlackWhitePlate ? 9 : 1);
 calculatorHTML = `<div class="calculator"><h3>Custom Size Calculator</h3>
 <div class="calculator-note">Price is calculated according to the selected area. Base price: ${money(basePrice)} for ${customBaseWidth} × ${customBaseHeight} inches.</div>
 <div class="unit-options"><button type="button" id="inch-unit" class="active">Inches</button><button type="button" id="feet-unit">Feet</button></div>
@@ -447,6 +452,9 @@ calculatorHTML = `<div class="calculator"><h3>Custom Size Calculator</h3>
 
 /* PERSONALISATION */
 let personalisationHTML = "";
+if (isPremiumBlackWhitePlate) {
+personalisationHTML = `<div class="personalisation-box"><div class="personalisation-heading"><span>HOUSE NUMBER & TEXT PERSONALISATION</span><span class="free-personalisation">Included</span></div><p class="personalisation-note">Enter the exact house number and custom text you want on your plate.</p><div class="personalisation-field"><label for="custom-name">House Number</label><input type="text" id="custom-name" placeholder="e.g. 602" maxlength="24" required></div><div class="personalisation-field"><label for="custom-message">Your Text</label><input type="text" id="custom-message" placeholder="e.g. SWEET HOME" maxlength="40" required></div></div>`;
+}
 if (hasPersonalisation) {
 personalisationHTML = `<div class="personalisation-box">
 <div class="personalisation-heading"><span>PERSONALISATION</span><span class="free-personalisation">Free</span></div>
@@ -488,6 +496,10 @@ const offerHTML = campaignActive ? `<div class="grand-opening-offer" id="grand-o
 <div class="grand-opening-time"><strong id="offer-seconds">00</strong><small>SECONDS</small></div></div></div>` : "";
 
 function priceMarkup() {
+if (isPremiumBlackWhitePlate) {
+const multiplier = (width * height) / (customBaseWidth * customBaseHeight);
+return `<span class="sale-price">${money(3649 * multiplier)}</span><span class="old-price">${money(7298 * multiplier)}</span><span class="discount">50% OFF</span>`;
+}
 if (is3DNamePlate) {
 const size = productSizes[selected3DSizeIndex] || productSizes[0];
 return `<span class="sale-price">${money(size.offerPrice)}</span><span class="old-price">${money(size.price)}</span><span class="discount">50% OFF</span>`;
@@ -517,7 +529,9 @@ container.innerHTML = `<div class="product-layout"><div>
 <div class="thumbnails" id="thumbnails"></div></div>
 <div class="product-info"><div class="rating"><span class="stars">★★★★★</span>&nbsp; Rated 4.8/5 By Happy Customers</div>
 <h1>${product.name}</h1><div class="prices" id="product-prices">${priceMarkup()}</div>${offerHTML}
-<p class="description">${is3DNamePlate
+<p class="description">${isPremiumBlackWhitePlate
+? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
+: is3DNamePlate
 ? product.description + "<br><br>" + product.features.map(feature => "• " + feature).join("<br>")
 : isCustomNamePlate
 ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
@@ -895,6 +909,7 @@ document.getElementById("minus").onclick=function(){if(quantity>1)quantity--;doc
 document.getElementById("plus").onclick=function(){quantity++;document.getElementById("quantity").textContent=quantity;};
 
 function getPersonalisation(){
+if(isPremiumBlackWhitePlate){const number=document.getElementById("custom-name").value.trim();const text=document.getElementById("custom-message").value.trim();if(!number){alert("Please enter the house number.");document.getElementById("custom-name").focus();return false;}if(!text){alert("Please enter your custom text.");document.getElementById("custom-message").focus();return false;}return {name:number,message:text,artworkName:""};}
 if(is3DNamePlate){const name=document.getElementById("custom-name").value.trim();const number=document.getElementById("custom-message").value.trim();if(!name){alert("Please enter the house name.");document.getElementById("custom-name").focus();return false;}if(!number){alert("Please enter the house number.");document.getElementById("custom-message").focus();return false;}return {name:name,message:number,artworkName:""};}
 if(!hasPersonalisation)return null;
 const name=document.getElementById("custom-name").value.trim();
@@ -912,6 +927,7 @@ return {name:name,message:message,artworkName:file?file.name:"",artworkFile:file
 
 function prepareOrder(){
 updateOfferCountdown();
+if(isPremiumBlackWhitePlate){return updateSizePrice();}
 if(is3DNamePlate){const selected=productSizes[selected3DSizeIndex]||productSizes[0];calculatedPrice=Number(selected.offerPrice)||Number(selected.price);return true;}
 if(hasCustomSize&&!updateSizePrice())return false;
 if(isCustomLEDFrame&&!hasCustomSize){calculatedPrice=getLEDPrice(selectedLEDSize);}
@@ -921,6 +937,7 @@ if(!isCustomLEDFrame&&!hasCustomSize&&!hasCustomPieces&&!hasZZPieces){calculated
 return true;
 }
 function selectionText(){
+if(isPremiumBlackWhitePlate)return "Selected Size: "+sizeText()+" (Minimum: 18 × 9 inches)";
 if(is3DNamePlate){const selected=productSizes[selected3DSizeIndex]||productSizes[0];return "Size: "+productSizeLabel(selected);}
 if(isCustomLEDFrame && hasCustomSize) {
 return `Custom Size: ${sizeText()} (Base: ${productSizeLabel(selectedLEDSize)})`;
@@ -941,7 +958,8 @@ const personalisation=getPersonalisation();if(personalisation===false)return;
 let cart=[];try{cart=JSON.parse(localStorage.getItem("hotani_cart"))||[];}catch(error){cart=[];}
 const selection=selectionText();
 let customDetails=personalisation?{
-name:personalisation.name,message:personalisation.message,artworkName:personalisation.artworkName
+name:personalisation.name,message:personalisation.message,artworkName:personalisation.artworkName,
+...(isPremiumBlackWhitePlate ? {houseNumber:personalisation.name,customText:personalisation.message} : {})
 }:null;
 if(isCustomLEDFrame)customDetails={pictureNote:"Customer will send picture in this WhatsApp chat.",instruction:"Please confirm the picture and design before production."};
 const cartId=product.id+"-"+Date.now();
@@ -961,11 +979,13 @@ if(!prepareOrder())return;
 const personalisation=getPersonalisation();if(personalisation===false)return;
 const total=Math.round(calculatedPrice)*quantity;
 let message="Assalam o Alaikum! I want to order:\n\n"+
-"Product: "+product.name+"\n"+selectionText()+"\n"+
+"Product: "+product.name+"\n"+
+"Product Link: "+window.location.origin+"/pages/product-details.html?id="+encodeURIComponent(product.id)+"\n"+selectionText()+"\n"+
 "Quantity: "+quantity+"\nUnit Price: "+money(calculatedPrice)+"\nTotal: "+money(total);
 if(personalisation){
 message+="\n\nPERSONALISATION DETAILS:";
-if(is3DNamePlate){
+if(isPremiumBlackWhitePlate){message+="\nHouse Number: "+personalisation.name+"\nCustom Text: "+personalisation.message;}
+else if(is3DNamePlate){
 message+="\nHouse Name: "+personalisation.name;
 message+="\nHouse Number: "+personalisation.message;
 message+="\nPlease confirm the spelling and layout before production.";
