@@ -33,22 +33,25 @@
         var footer = document.querySelector("#site-footer .footer-bottom") ||
                      document.querySelector(".product-footer") ||
                      document.querySelector("footer");
-        if (!footer || document.getElementById("hotani-visitor-counter")) return;
+        var widget = document.getElementById("hotani-visitor-counter");
 
-        var widget = document.createElement("div");
-        widget.id = "hotani-visitor-counter";
-        widget.innerHTML = '<span aria-hidden="true">👥</span><span>Store visitors</span><strong>—</strong>';
-        footer.appendChild(widget);
+        if (footer && !widget) {
+            widget = document.createElement("div");
+            widget.id = "hotani-visitor-counter";
+            widget.innerHTML = '<span aria-hidden="true">👥</span><span>Store visitors</span><strong>—</strong><a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color:#e7c985;font-size:10px;text-decoration:underline">Counter</a>';
+            footer.appendChild(widget);
+        }
 
+        // Track page visits even on utility pages that do not have a footer.
         var pageKey = "page-" + (window.location.pathname || "/").toLowerCase().replace(/[^a-z0-9]+/g, "-");
         requestCounter("view", pageKey, false).catch(function () {});
         requestCounter("view", "any", true, "unique=true").then(function (data) {
-            var value = widget.querySelector("strong");
+            var value = widget && widget.querySelector("strong");
             if (value && Number.isFinite(Number(data.value))) {
                 value.textContent = Number(data.value).toLocaleString();
             }
         }).catch(function () {
-            var value = widget.querySelector("strong");
+            var value = widget && widget.querySelector("strong");
             if (value) value.textContent = "Unavailable";
         });
     }
