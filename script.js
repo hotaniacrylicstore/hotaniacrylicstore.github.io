@@ -55,7 +55,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261206-fix3";
+    const BUILD_VERSION = "20261206-fix4";
 
     let progress = 0;
     let revealed = false;
