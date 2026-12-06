@@ -44,8 +44,11 @@
 
         // Track page visits even on utility pages that do not have a footer.
         var pageKey = "page-" + (window.location.pathname || "/").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        requestCounter("view", pageKey, false).catch(function () {});
-        requestCounter("view", "any", true, "unique=true").then(function (data) {
+        requestCounter("view", pageKey, false).catch(function () {
+            return null;
+        }).then(function () {
+            return requestCounter("view", "any", true, "unique=true");
+        }).then(function (data) {
             var value = widget && widget.querySelector("strong");
             if (value && Number.isFinite(Number(data.value))) {
                 value.textContent = Number(data.value).toLocaleString();
