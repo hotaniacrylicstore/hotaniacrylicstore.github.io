@@ -769,7 +769,10 @@ ${isPremiumBlackWhitePlate
 ? "After placing your order, send your picture in the WhatsApp chat. Our team will confirm the picture and design with you before production."
 : "Contact us on WhatsApp for product customization information."}</div></details></div>
 <section class="fbt-section" id="frequently-bought-together" style="display:none;"></section>
-<h2 class="reviews-title">What Our Customers Say</h2>`;
+<section class="hotani-product-engagement" id="hotani-product-engagement" aria-label="Product feedback">
+<div id="hotani-product-votes"></div>
+<div id="hotani-product-reviews"></div>
+</section>`;
 const premiumDescriptionToggle = document.getElementById("premium-see-more");
 const premiumDescriptionMore = document.getElementById("premium-description-more");
 if (premiumDescriptionToggle && premiumDescriptionMore) {
@@ -1241,6 +1244,9 @@ updateOfferCountdown();
 setInterval(updateOfferCountdown,1000);
 })();
 </script>
+<script src="../data/product-reviews.js"></script>
+<script src="../sections/offer-box-confetti.js"></script>
+<script src="../sections/store-engagement.js"></script>
 
 </body>
 </html>
