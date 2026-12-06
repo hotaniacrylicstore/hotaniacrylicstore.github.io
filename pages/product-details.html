@@ -208,6 +208,142 @@ main.container { background: transparent !important; }
 .premium-house-plate-theme .premium-description-more li { margin: 3px 0; }
 .premium-house-plate-theme .premium-see-more { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 3px 0; border: 0; background: transparent; color: #80500f; font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .premium-house-plate-theme .premium-see-more:hover { color: #4f3008; }
+
+/* STORE-WIDE PRODUCT DETAIL THEME — WARM CREAM & GOLD
+   Shared template: applies consistently to every product detail page. */
+.product-info {
+  color: #3b2a16;
+}
+.product-info h1,
+.product-info h2,
+.product-info h3,
+.product-info .option-title,
+.product-info .quantity-label {
+  color: #39250e;
+  font-weight: 800;
+}
+.product-info .rating,
+.product-info .description,
+.product-info .calculator-note,
+.product-info .option-note,
+.product-info .minimum-note,
+.product-info .personalisation-note {
+  color: #59401f;
+}
+.product-info .description {
+  font-weight: 600;
+  line-height: 1.8;
+}
+.product-info .sale-price {
+  color: #70450d;
+}
+.product-info .old-price {
+  color: #8b7655;
+}
+.product-info .discount {
+  background: #68420f;
+  color: #fff9e9;
+  font-weight: 800;
+}
+.product-info .calculator,
+.product-info .custom-box,
+.product-info .personalisation-box {
+  background: #fff9e9;
+  border: 1px solid #d9ae55;
+  color: #3b2a16;
+  border-radius: 8px;
+}
+.product-info .calculator h3,
+.product-info .custom-box h3,
+.product-info .personalisation-heading {
+  color: #39250e;
+  font-weight: 800;
+}
+.product-info .size-option,
+.product-info .piece-option,
+.product-info .unit-options button {
+  color: #513716;
+  background: #fffdf7;
+  border: 1px solid #cba75f;
+  font-weight: 700;
+}
+.product-info .size-option.active,
+.product-info .piece-option.active,
+.product-info .unit-options button.active {
+  color: #fff9e9;
+  background: #68420f;
+  border: 2px solid #68420f;
+}
+.product-info .size-fields label,
+.product-info .personalisation-field label {
+  color: #4a3218;
+  font-weight: 800;
+}
+.product-info .size-fields input,
+.product-info .personalisation-field input {
+  color: #30200f;
+  background: #fff;
+  border: 1px solid #c9aa70;
+}
+.product-info .price-row,
+.product-info .total-row {
+  color: #654a25;
+}
+.product-info .total-row strong {
+  color: #6e430d;
+  font-weight: 800;
+}
+
+/* Product Information: each opened accordion has its own soft text panel. */
+.section h2,
+.reviews-title {
+  color: #39250e;
+  font-weight: 800;
+}
+.accordion {
+  border: 1px solid #e5d2aa;
+  border-radius: 8px;
+  margin: 0 0 12px;
+  overflow: hidden;
+  background: rgba(255, 249, 233, .28);
+}
+.accordion summary {
+  padding: 15px 17px;
+  color: #3b2a16;
+  font-weight: 800;
+  background: rgba(255, 249, 233, .34);
+  transition: background .2s ease, color .2s ease;
+}
+.accordion summary:hover,
+.accordion[open] summary {
+  color: #68420f;
+  background: #ffedc2;
+}
+.accordion-content {
+  margin: 0 12px 12px;
+  padding: 15px 17px;
+  border: 1px solid #ead8b6;
+  border-radius: 7px;
+  background: #fff9e9;
+  color: #59401f;
+  font-size: 13px;
+  line-height: 1.85;
+  box-shadow: 0 2px 8px rgba(91, 62, 22, .06);
+}
+.accordion-content strong {
+  color: #39250e;
+  font-weight: 800;
+}
+@media (max-width: 600px) {
+  .accordion-content {
+    margin: 0 8px 8px;
+    padding: 13px 14px;
+  }
+  .accordion summary {
+    padding: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
