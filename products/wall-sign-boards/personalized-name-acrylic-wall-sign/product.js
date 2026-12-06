@@ -4,7 +4,7 @@
     id: "personalized-name-acrylic-wall-sign",
     name: "Personalized Name Acrylic Wall Sign",
     category: "wall-sign-boards",
-    description: "Give your space a personal touch with a premium gold-finish acrylic wall sign. Its elegant circular frame, flowing lettering and decorative details make it a beautiful feature for living rooms, bedrooms, entrances and gift occasions. Made to order by HOTANI ACRYLIC STORE. Custom name and layout can be discussed with our team before production.",
+    description: "Create a striking first impression with the Personalized Name Acrylic Wall Sign by HOTANI ACRYLIC STORE. This premium circular wall sign features a polished gold-mirror acrylic finish, elegant custom-style lettering and a decorative heart with flowing curves. Designed to add a personal touch to living rooms, bedrooms, entrances, offices, salons, studios and reception spaces. Its reflective finish catches the light beautifully, while the raised acrylic lettering gives the sign a refined, dimensional look. Ideal for home décor, business branding, housewarming gifts and special occasions. Made to order; contact our team to discuss the name and layout before production. Please confirm spelling and final artwork with our team before manufacturing.",
     price: 4900,
     offerPrice: 2450,
     badge: "GRAND OPENING OFFER",
@@ -19,7 +19,7 @@
       { name: "14 × 14 Inch", width: 14, height: 14, price: 6400, offerPrice: 3200 },
       { name: "16 × 16 Inch", width: 16, height: 16, price: 7900, offerPrice: 3950 }
     ],
-    featured: false
+    featured: true
   };
   window.HOTANI_PRODUCTS_DATA = window.HOTANI_PRODUCTS_DATA || {};
   window.HOTANI_PRODUCTS_DATA.products = window.HOTANI_PRODUCTS_DATA.products || [];
