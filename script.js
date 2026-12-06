@@ -44,6 +44,7 @@
         "sections/wall-clocks.js",
         "sections/custom-led-frames.js",
         "sections/custom-plates.js",
+        "sections/wall-sign-boards.js",
         "sections/stock-announcement.js",
         "sections/reviews.js",
         "sections/why-choose-us.js",
@@ -57,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261206-stainless-sign-1";
+    const BUILD_VERSION = "20261206-stainless-sign-2";
 
     let progress = 0;
     let revealed = false;
