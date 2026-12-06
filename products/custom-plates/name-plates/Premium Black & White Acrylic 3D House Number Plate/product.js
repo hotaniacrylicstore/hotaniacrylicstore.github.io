@@ -6,7 +6,7 @@
   "code": "HOTANI-CNP-BW001",
   "name": "Premium Black & White Acrylic 3D House Number Plate",
   "category": "custom-plates",
-  "description": "Create a clear, refined first impression at your entrance with the Premium Black & White Acrylic 3D House Number Plate from HOTANI ACRYLIC STORE. It features a glossy black front panel layered over a clean white acrylic backing, with raised 3D lettering for a crisp, modern finish. Made from premium 4mm acrylic, the plate includes four mounting spacers for a neat, floating wall-mounted look. Personalize it with your house number and preferred text. Suitable for house entrances, villas, apartments and office buildings.",
+  "description": "Give your entrance a refined, modern look with this glossy black 3D acrylic house number plate, layered over a contrasting white backing panel. Made from premium 4mm acrylic and finished with four mounting spacers. Personalize it with your house number and preferred text.",
   "features": [
     "Material: Premium 4mm acrylic",
     "Backing panel: White acrylic, 18 × 9 inches",
