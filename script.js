@@ -55,6 +55,8 @@
         "sections/store-engagement.js"
     ];
 
+    const BUILD_VERSION = "20261206-fix3";
+
     let progress = 0;
     let revealed = false;
     const bar = document.getElementById("hotani-progress-bar");
@@ -85,7 +87,7 @@
 
         const tasks = scripts.map(src => new Promise(resolve => {
             const script = document.createElement("script");
-            script.src = new URL(src, document.baseURI).href;
+            script.src = new URL(src + "?v=" + BUILD_VERSION, document.baseURI).href;
             script.async = false;
 
             const finish = (ok) => {

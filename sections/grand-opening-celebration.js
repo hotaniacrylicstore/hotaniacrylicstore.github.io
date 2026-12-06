@@ -391,81 +391,8 @@
         setTimeout(() => popper.remove(), 1700);
 
 
-        // CONFETTI BURST
-
-        for (let i = 0; i < 180; i++) {
-
-            const piece = document.createElement("span");
-
-            piece.className = "hotani-burst-piece";
-
-            const angle = Math.random() * Math.PI * 2;
-
-            const distance = 150 + Math.random() * 550;
-
-            const x = Math.cos(angle) * distance;
-            const y = Math.sin(angle) * distance;
-
-            piece.style.background =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            const shape = Math.random();
-
-            if (shape < 0.30) {
-                piece.classList.add("circle");
-            } else if (shape < 0.55) {
-                piece.classList.add("ribbon");
-            }
-
-            piece.style.setProperty("--x", x + "px");
-            piece.style.setProperty("--y", y + "px");
-
-            piece.style.setProperty(
-                "--rotation",
-                (Math.random() * 1600 - 800) + "deg"
-            );
-
-            piece.style.setProperty(
-                "--duration",
-                (2.2 + Math.random() * 2) + "s"
-            );
-
-            piece.style.setProperty(
-                "--delay",
-                (Math.random() * 0.25) + "s"
-            );
-
-            layer.appendChild(piece);
-
-            setTimeout(() => piece.remove(), 5000);
-
-        }
-
-
-        // FALLING CONFETTI
-
-        for (let i = 0; i < 90; i++) {
-
-            const piece = document.createElement("span");
-
-            piece.className = "hotani-falling-piece";
-
-            piece.style.left = Math.random() * 100 + "%";
-
-            piece.style.background =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            piece.style.animationDelay =
-                Math.random() * 1.5 + "s";
-
-            piece.style.animationDuration =
-                (3 + Math.random() * 2) + "s";
-
-            layer.appendChild(piece);
-
-            setTimeout(() => piece.remove(), 6000);
-
-        }
+        // Confetti is restricted to the Grand Opening banner.
+        // Keep the center party popper and fireworks sound.
 
         window.dispatchEvent(new Event("hotani:celebration-burst"));
 

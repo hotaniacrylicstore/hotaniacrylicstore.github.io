@@ -73,8 +73,8 @@
                 '<h2 class="hotani-engagement-heading">Your Opinion Matters</h2>' +
                 '<p class="hotani-engagement-subtitle">Would you recommend this product? Cast one vote for this product.</p>' +
                 '<div class="hotani-vote-actions">' +
-                    '<button type="button" class="hotani-vote-button" data-vote="like" aria-pressed="false">👍 Like <strong data-count="like">—</strong></button>' +
-                    '<button type="button" class="hotani-vote-button" data-vote="dislike" aria-pressed="false">👎 Dislike <strong data-count="dislike">—</strong></button>' +
+                    '<button type="button" class="hotani-vote-button" data-vote="like" aria-pressed="false">👍 Like <strong data-count="like">0</strong></button>' +
+                    '<button type="button" class="hotani-vote-button" data-vote="dislike" aria-pressed="false">👎 Dislike <strong data-count="dislike">0</strong></button>' +
                 '</div>' +
                 '<p class="hotani-vote-status" aria-live="polite">' + (savedVote ? "Your vote has already been recorded on this browser." : "One vote per product on this browser.") + '</p>' +
             '</div>';
@@ -94,7 +94,7 @@
                 if (target && Number.isFinite(Number(data.value))) target.textContent = Number(data.value).toLocaleString();
             }).catch(function () {
                 var target = host.querySelector('[data-count="' + action + '"]');
-                if (target) target.textContent = "—";
+                if (target) target.textContent = "0";
             });
         }
 
@@ -196,14 +196,87 @@
         renderReviews(product);
     }
 
-    function init() {
-        addVisitorCounter();
-        renderProductEngagement();
+    function ensureVisitorCounter() {
+        var footer = document.querySelector("#site-footer .footer-bottom") ||
+                     document.querySelector(".product-footer") ||
+                     document.querySelector("footer");
+        var widget = document.getElementById("hotani-visitor-counter");
+
+        if (!widget && footer) {
+            widget = document.createElement("div");
+            widget.id = "hotani-visitor-counter";
+            widget.innerHTML = '<span aria-hidden="true">👥</span><span>Store visitors</span><strong>—</strong><a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color:#e7c985;font-size:10px;text-decoration:underline">Counter</a>';
+            footer.appendChild(widget);
+        }
+
+        if (!window.__HOTANI_VISITOR_TRACKED__) {
+            window.__HOTANI_VISITOR_TRACKED__ = true;
+            var pageKey = "page-" + (window.location.pathname || "/").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            requestCounter("view", pageKey, false).catch(function () { return null; }).then(function () {
+                return requestCounter("view", "any", true, "unique=true");
+            }).then(function (data) {
+                var value = widget && widget.querySelector("strong");
+                if (value && Number.isFinite(Number(data.value))) {
+                    value.textContent = Number(data.value).toLocaleString();
+                }
+            }).catch(function () {
+                var value = widget && widget.querySelector("strong");
+                if (value) value.textContent = "Unavailable";
+            });
+        }
+        return Boolean(widget);
     }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init, { once: true });
-    } else {
-        init();
+    function renderProductEngagementWithRetry(attempt) {
+        var params = new URLSearchParams(window.location.search);
+        var productId = params.get("id");
+        var product = productId && typeof window.HOTANI_GET_PRODUCT === "function"
+            ? window.HOTANI_GET_PRODUCT(productId)
+            : null;
+        var anchor = document.getElementById("hotani-product-engagement");
+
+        if (product && !anchor) {
+            var productContainer = document.getElementById("product-details");
+            if (productContainer) {
+                anchor = document.createElement("section");
+                anchor.className = "hotani-product-engagement";
+                anchor.id = "hotani-product-engagement";
+                anchor.setAttribute("aria-label", "Product feedback");
+                anchor.innerHTML = '<div id="hotani-product-votes"></div><div id="hotani-product-reviews"></div>';
+                productContainer.appendChild(anchor);
+            }
+        }
+
+        if (product && anchor) {
+            renderVotes(product);
+            renderReviews(product);
+            return;
+        }
+
+        if (attempt < 40) {
+            window.setTimeout(function () {
+                renderProductEngagementWithRetry(attempt + 1);
+            }, 250);
+        }
     }
+
+    function init() {
+        ensureVisitorCounter();
+        renderProductEngagementWithRetry(0);
+    }
+
+    function startWhenReady() {
+        var isHome = window.location.pathname === "/" || window.location.pathname.endsWith("/index.html");
+        if (isHome) {
+            window.addEventListener("hotani:site-ready", init, { once: true });
+            if (document.documentElement.classList.contains("hotani-site-loaded")) init();
+            window.setTimeout(init, 2200);
+        } else if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", init, { once: true });
+        } else {
+            init();
+        }
+    }
+
+    startWhenReady();
 })();
