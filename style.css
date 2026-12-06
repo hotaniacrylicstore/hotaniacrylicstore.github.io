@@ -1901,7 +1901,7 @@ body {
 .product-card-content { padding: 15px; }
 .product-card h3 { color: #302012; line-height: 1.5; font-weight: 600; }
 .product-price { color: #4a2e12; }
-.sale-price { color: #a33a2a; }
+.sale-price { color: #d00000 !important; }
 .add-to-cart-btn { border-radius: 4px; background: #3a2614; border-color: #3a2614; }
 .add-to-cart-btn:hover { background: #a66d25; border-color: #a66d25; }
 
