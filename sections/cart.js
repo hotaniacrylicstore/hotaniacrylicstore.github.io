@@ -77,8 +77,8 @@
         if (!details) return null;
 
         return {
-            name: details.name || "",
-            message: details.message || ""
+            name: details.houseNumber || details.name || "",
+            message: details.customText || details.message || ""
         };
     }
 
@@ -240,19 +240,9 @@
 
                         personalisationHTML = `
                             <div class="cart-personalisation">
-
                                 <strong>Personalisation:</strong>
-
-                                <p>
-                                    Name:
-                                    ${escapeHTML(personalisation.name || "Not provided")}
-                                </p>
-
-                                <p>
-                                    Message:
-                                    ${escapeHTML(personalisation.message || "Not provided")}
-                                </p>
-
+                                <p>${item.productId === "premium-black-white-acrylic-3d-house-number-plate" ? "House Number:" : "Name:"} ${escapeHTML(personalisation.name || "Not provided")}</p>
+                                <p>${item.productId === "premium-black-white-acrylic-3d-house-number-plate" ? "Custom Text:" : "Message:"} ${escapeHTML(personalisation.message || "Not provided")}</p>
                             </div>
                         `;
                     }
@@ -570,16 +560,13 @@
             ) {
 
                 message += "\nPERSONALISATION DETAILS:\n";
-
-                message +=
-                    "Name or Short Text: " +
-                    (personalisation.name || "Not provided") +
-                    "\n";
-
-                message +=
-                    "Your Message: " +
-                    (personalisation.message || "Not provided") +
-                    "\n";
+                if (item.productId === "premium-black-white-acrylic-3d-house-number-plate") {
+                    message += "House Number: " + (personalisation.name || "Not provided") + "\n";
+                    message += "Custom Text: " + (personalisation.message || "Not provided") + "\n";
+                } else {
+                    message += "Name or Short Text: " + (personalisation.name || "Not provided") + "\n";
+                    message += "Your Message: " + (personalisation.message || "Not provided") + "\n";
+                }
             }
 
             message += "\n";
