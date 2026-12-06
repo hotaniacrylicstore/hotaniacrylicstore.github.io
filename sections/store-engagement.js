@@ -1,6 +1,6 @@
 /* HOTANI ACRYLIC STORE — PRODUCT REVIEWS, VOTES & VISITOR COUNTER
-   Shared public counters: CounterAPI. Reviews are submitted to WhatsApp
-   for manual order verification; only manually approved entries are displayed.
+   Shared public counters: CounterAPI. Reviews are emailed for manual verification;
+   only manually approved entries are displayed.
 */
 (function () {
     "use strict";
@@ -93,7 +93,7 @@
                 if (target && Number.isFinite(Number(data.value))) target.textContent = Number(data.value).toLocaleString();
             }).catch(function () {
                 var target = host.querySelector('[data-count="' + action + '"]');
-                if (target) target.textContent = "0";
+                if (target) target.textContent = "—";
             });
         }
 
