@@ -19,7 +19,8 @@
         "custom-plates-products": "custom-plates",
         "custom-led-frames-products": "custom-led-frames",
         "accessories-products": "accessories",
-        "wall-decor-products": "wall-decor"
+        "wall-decor-products": "wall-decor",
+        "wall-sign-boards-products": "wall-sign-boards"
     };
 
     const states = {};
@@ -32,7 +33,8 @@
         "custom-plates": "pages/custom-plates.html",
         "custom-led-frames": "pages/collections.html?category=custom-led-frames",
         "accessories": "pages/collections.html?category=accessories",
-        "wall-decor": "pages/collections.html?category=wall-decor"
+        "wall-decor": "pages/collections.html?category=wall-decor",
+        "wall-sign-boards": "pages/collections.html?category=wall-sign-boards"
     };
 
     function formatPrice(price) {
