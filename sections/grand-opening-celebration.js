@@ -79,6 +79,7 @@
         }
         .hotani-grand-opening {
             position: absolute; left: 50%; top: 22%; transform: translate(-50%,-50%) scale(.82);
+            display:flex; flex-direction:column; align-items:center; gap:7px;
             white-space: nowrap; text-align: center; opacity: 0;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(27px,6vw,68px); font-weight: 700; letter-spacing: .12em;
@@ -136,8 +137,8 @@
         soundButton.type = "button";
         document.body.appendChild(soundButton);
     }
-    soundButton.textContent = "🎆 Replay Fireworks";
-    soundButton.setAttribute("aria-label","Replay fireworks and enable sound");
+    soundButton.textContent = "🎆 Celebration";
+    soundButton.setAttribute("aria-label","Celebration: replay fireworks");
 
     const palette = [
         { name:"red", color:"#ff334f", glow:"rgba(255,45,80,.9)" },
@@ -157,11 +158,11 @@
     let audioScheduledForRun = -1;
 
     const rocketPlan = [
-        { launch:250, flight:1380, y:.205, color:palette[1], count:150, hero:true },
-        { launch:3400, flight:1050, y:.255, color:palette[0], count:82 },
-        { launch:4850, flight:1080, y:.215, color:palette[2], count:86 },
-        { launch:6300, flight:1080, y:.245, color:palette[4], count:86 },
-        { launch:7750, flight:1120, y:.22, color:palette[3], count:90 }
+        { launch:250, flight:1380, y:.205, x:.50, color:palette[1], count:170, hero:true },
+        { launch:3400, flight:1050, y:.255, x:.22, color:palette[0], count:88 },
+        { launch:4850, flight:1080, y:.215, x:.79, color:palette[2], count:92 },
+        { launch:6300, flight:1080, y:.245, x:.43, color:palette[4], count:92 },
+        { launch:7750, flight:1120, y:.22, x:.72, color:palette[3], count:96 }
     ];
 
     function later(fn, delay, token) {
@@ -253,11 +254,11 @@
         }
     }
 
-    function explodeAt(y,color,count,hero,token) {
+    function explodeAt(y,xOffset,color,count,hero,token) {
         if(token!==runToken) return;
         const burst=document.createElement("div");
         burst.className="hotani-firework-burst";
-        burst.style.left="50%"; burst.style.top=y+"px";
+        burst.style.left="calc(50% + "+xOffset+"px)"; burst.style.top=y+"px";
         layer.appendChild(burst);
         const total=count;
         for(let i=0;i<total;i++) {
@@ -296,7 +297,9 @@
         if(hero) {
             const title=document.createElement("div");
             title.className="hotani-grand-opening";
-            title.textContent="GRAND OPENING";
+            const headline=document.createElement("span"); headline.textContent="GRAND OPENING";
+            const brandline=document.createElement("span"); brandline.textContent="HOTANI ACRYLIC";
+            title.append(headline,brandline);
             layer.appendChild(title);
             window.__hotaniGrandOpeningTitle=title;
         }
@@ -305,9 +308,10 @@
     function launchRocket(rocket,token) {
         if(token!==runToken) return;
         const y=Math.max(75,Math.min(window.innerHeight*.42,window.innerHeight*rocket.y));
+        const xOffset=(rocket.x-.5)*window.innerWidth;
         const node=document.createElement("div");
         node.className="hotani-rocket"+(rocket.hero?" hero":"");
-        node.style.setProperty("--rocket-x","0px");
+        node.style.setProperty("--rocket-x",xOffset+"px");
         node.style.setProperty("--rocket-y",(-window.innerHeight+y)+"px");
         node.style.setProperty("--flight-time",rocket.flight+"ms");
         node.style.setProperty("--rocket-color",rocket.color.color);
@@ -319,17 +323,16 @@
         const smokeTimer=window.setInterval(()=>{
             if(token!==runToken||!node.isConnected){window.clearInterval(smokeTimer);return;}
             const progress=Math.min(1,(performance.now()-start)/rocket.flight);
-            addSmoke(0,window.innerHeight-progress*(window.innerHeight-y),token);
+            addSmoke(xOffset*progress,window.innerHeight-progress*(window.innerHeight-y),token);
         },120);
         later(()=>{
             window.clearInterval(smokeTimer);
             node.remove();
-            explodeAt(y,rocket.color,rocket.count,!!rocket.hero,token);
+            explodeAt(y,xOffset,rocket.color,rocket.count,!!rocket.hero,token);
         },rocket.flight,token);
     }
 
     function startShow(fromButton) {
-        if(active) return;
         active=true;
         runToken++;
         const token=runToken;
@@ -338,8 +341,8 @@
         clearRunTimers();
         layer.replaceChildren();
         window.__hotaniGrandOpeningTitle=null;
-        soundButton.disabled=true;
-        soundButton.textContent="🎆 Fireworks Playing…";
+        soundButton.disabled=false;
+        soundButton.textContent="🎆 Celebration";
         scheduleRunAudio(token);
 
         rocketPlan.forEach(rocket=>{
@@ -359,7 +362,7 @@
             layer.replaceChildren();
             active=false;
             soundButton.disabled=false;
-            soundButton.textContent=soundEnabled?"🔊 Replay Fireworks":"🔊 Enable Sound / Replay Fireworks";
+            soundButton.textContent="🎆 Celebration";
         },finishAt,token);
     }
 
@@ -373,16 +376,14 @@
             if(ctx.state==="running") {
                 soundEnabled=true;
                 soundButton.classList.add("enabled");
-                soundButton.textContent="🔊 Fireworks Sound On — Replay";
-                if(active) scheduleRunAudio(runToken);
-                else startShow(true);
+                soundButton.textContent="🎆 Celebration";
+                startShow(true);
             }
         }).catch(()=>{});
     }
 
     soundButton.addEventListener("click",()=>{
         if(!soundEnabled) enableSoundAndReplay();
-        else if(active) return;
         else startShow(true);
     });
 
