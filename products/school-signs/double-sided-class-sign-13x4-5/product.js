@@ -2,7 +2,7 @@
 (function () {
   const product = {
     id: "double-sided-class-sign-13x4-5",
-    name: "8",
+    name: "Double-Sided Class Sign – 13 × 4.5 Inch",
     category: "school-signs",
     description: "A suspended double-sided acrylic sign designed to display classroom information from both directions. It is suitable for corridor or doorway locations where visibility from either side is useful. Size: 13 × 4.5 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: screws / hanging bracket. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 1100,
