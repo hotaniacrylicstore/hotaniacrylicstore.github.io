@@ -58,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-celebration-replay-2";
+    const BUILD_VERSION = "20261207-celebration-text-chrome-3";
 
     let progress = 0;
     let revealed = false;
