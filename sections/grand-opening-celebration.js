@@ -59,25 +59,61 @@
             border-radius: 50%;
             opacity: 0;
             background: linear-gradient(to top, #ff4b00 0%, #ff9d16 24%, #fff1a1 64%, #ffffff 100%);
-            box-shadow: 0 0 6px 2px #ffb51f, 0 0 15px 4px rgba(255,190,75,.98);
-            animation: hotani-fountain-rise var(--spark-time) cubic-bezier(.12,.78,.2,1) var(--spark-delay) both;
+            box-shadow: 0 0 7px 2px #ffb51f, 0 0 17px 5px rgba(255,190,75,.98);
+            animation: hotani-fountain-flight var(--spark-time) cubic-bezier(.16,.72,.2,1) var(--spark-delay) both;
             will-change: transform, opacity;
         }
         .hotani-fountain-spark.hot {
             background: linear-gradient(to top, #ff5100 0%, #ffb72e 30%, #fff3b0 68%, #ffffff 100%);
-            box-shadow: 0 0 9px 3px #ffc13a, 0 0 22px 6px rgba(255,230,170,1);
+            box-shadow: 0 0 10px 3px #ffc13a, 0 0 23px 6px rgba(255,230,170,1);
         }
         .hotani-fountain-spark.core {
             width: 2px !important;
             height: var(--spark-height);
             background: linear-gradient(to top, rgba(255,150,30,.2), #fff4b5 28%, #ffffff 82%);
-            box-shadow: 0 0 5px 2px rgba(255,248,210,.95), 0 0 13px 4px rgba(255,220,150,.85);
+            box-shadow: 0 0 6px 2px rgba(255,248,210,.98), 0 0 15px 4px rgba(255,220,150,.9);
         }
-        @keyframes hotani-fountain-rise {
-            0% { opacity: 0; transform: translate(0,0) scale(.35) rotate(0); }
-            5% { opacity: 1; }
-            72% { opacity: 1; }
-            100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.12) rotate(var(--spark-rotation)); }
+        .hotani-fountain-spark.blue {
+            background: linear-gradient(to top, #154cff, #26bfff 48%, #e8fbff 100%);
+            box-shadow: 0 0 9px 3px #269cff, 0 0 21px 5px rgba(45,155,255,.95);
+        }
+        .hotani-fountain-spark.pink {
+            background: linear-gradient(to top, #ff247e, #ff83c2 52%, #fff0fa 100%);
+            box-shadow: 0 0 9px 3px #ff4eaa, 0 0 21px 5px rgba(255,65,160,.9);
+        }
+        .hotani-fountain-spark.green {
+            background: linear-gradient(to top, #00a85a, #6cff9c 55%, #f0fff5 100%);
+            box-shadow: 0 0 9px 3px #26dc78, 0 0 21px 5px rgba(30,220,120,.9);
+        }
+        .hotani-fountain-spark.purple {
+            background: linear-gradient(to top, #7135ff, #bd8aff 55%, #f7efff 100%);
+            box-shadow: 0 0 9px 3px #945aff, 0 0 21px 5px rgba(135,75,255,.9);
+        }
+        .hotani-fountain-spark.white {
+            background: linear-gradient(to top, #a7b8d8, #eef6ff 55%, #ffffff 100%);
+            box-shadow: 0 0 9px 3px #d7e8ff, 0 0 20px 5px rgba(220,238,255,.95);
+        }
+        @keyframes hotani-fountain-flight {
+            0% {
+                opacity: 0;
+                transform: translate(0,0) scale(.22) rotate(0);
+            }
+            8% {
+                opacity: 1;
+                transform: translate(0,0) scale(1);
+            }
+            42% {
+                opacity: 1;
+                transform: translate(var(--spark-x), var(--spark-y)) scale(1.08) rotate(var(--spark-rotation));
+            }
+            58% {
+                opacity: .98;
+                transform: translate(var(--spark-x), var(--spark-y)) scale(.92) rotate(var(--spark-rotation));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--spark-fall-x), var(--spark-fall-y)) scale(.16) rotate(calc(var(--spark-rotation) * 1.8));
+            }
         }
 
         .hotani-center-popper {
@@ -421,45 +457,48 @@
         base.className = "hotani-fountain " + side;
         layer.appendChild(base);
 
-        // A realistic 5-second flower-pot fountain:
-        // brief ignition, dense white-hot central jet, outward orange sparks,
-        // then a fast taper. Particle travel stays quick rather than blinking.
-        const total = 250;
+        // Dense, synchronized fountain body: many sparks ignite together,
+        // rise as a continuous plume, arc outward, then rain back down and fade.
+        const total = 500;
+        const colors = ["blue", "pink", "green", "purple", "white", "hot"];
         for (let i = 0; i < total; i++) {
             const spark = document.createElement("span");
             const p = Math.random();
             let delay;
 
-            if (p < 0.08) {
-                delay = Math.random() * 0.22;              // ignition
-            } else if (p < 0.88) {
-                delay = 0.18 + Math.random() * 3.15;       // dense main spray
+            if (p < 0.16) {
+                delay = Math.random() * 0.16;                 // quick ignition
+            } else if (p < 0.91) {
+                delay = 0.08 + Math.random() * 0.72;          // dense synchronized plume
             } else {
-                delay = 3.25 + Math.random() * 0.95;      // quick dying tail
+                delay = 0.8 + Math.random() * 0.5;            // short taper
             }
 
-            const height = 190 + Math.random() * Math.min(470, window.innerHeight * 0.68);
-            const spread = 12 + (height / Math.max(1, window.innerHeight)) * 185;
+            const height = 250 + Math.random() * Math.min(480, window.innerHeight * 0.66);
+            const spread = 20 + (height / Math.max(1, window.innerHeight)) * 215;
             const drift = (Math.random() - 0.5) * spread;
-            const isCore = Math.random() < 0.42;
-            const isHot = !isCore && Math.random() < 0.42;
+            const isCore = Math.random() < 0.34;
+            const colorClass = colors[Math.floor(Math.random() * colors.length)];
+            const fallX = drift * (1.35 + Math.random() * 0.65) + (Math.random() - 0.5) * 65;
+            const fallY = 35 + Math.random() * Math.min(260, window.innerHeight * 0.34);
 
             spark.className = "hotani-fountain-spark" +
-                (isCore ? " core" : (isHot ? " hot" : ""));
-            spark.style.left = (50 + (Math.random() - 0.5) * (isCore ? 13 : 38)) + "%";
-            spark.style.setProperty("--spark-x", (drift + (Math.random() - 0.5) * 28) + "px");
+                (isCore ? " core" : " " + colorClass);
+            spark.style.left = (50 + (Math.random() - 0.5) * (isCore ? 12 : 34)) + "%";
+            spark.style.setProperty("--spark-x", (drift * 0.42) + "px");
             spark.style.setProperty("--spark-y", (-height) + "px");
-            spark.style.setProperty("--spark-time", (0.48 + Math.random() * 0.62) + "s");
+            spark.style.setProperty("--spark-fall-x", fallX + "px");
+            spark.style.setProperty("--spark-fall-y", fallY + "px");
+            spark.style.setProperty("--spark-time", (2.7 + Math.random() * 1.15) + "s");
             spark.style.setProperty("--spark-delay", delay + "s");
-            spark.style.setProperty("--spark-width", (isCore ? 1.5 : 1.8 + Math.random() * 2.8) + "px");
-            spark.style.setProperty("--spark-height", (isCore ? 24 + Math.random() * 35 : 7 + Math.random() * 17) + "px");
+            spark.style.setProperty("--spark-width", (isCore ? 1.5 : 2 + Math.random() * 3.2) + "px");
+            spark.style.setProperty("--spark-height", (isCore ? 24 + Math.random() * 42 : 8 + Math.random() * 19) + "px");
             spark.style.setProperty("--spark-rotation", (Math.random() * 760 - 380) + "deg");
             base.appendChild(spark);
-            window.setTimeout(() => spark.remove(), 5000);
+            window.setTimeout(() => spark.remove(), 5200);
         }
 
-        // Short, bright base flare gives the impression of a real ignited pot.
-        window.setTimeout(() => base.remove(), 5100);
+        window.setTimeout(() => base.remove(), 5400);
     }
 
     function launchConfetti() {
