@@ -2,7 +2,7 @@
 (function () {
   const product = {
     id: "changeable-class-name-sign-12x4-5",
-    name: "7",
+    name: "Changeable Class Name Sign – 12 × 4.5 Inch",
     category: "school-signs",
     description: "A class sign with a separate replaceable name panel. The class label can be changed when classroom assignments or class details need updating, without replacing the complete sign. Size: 12 × 4.5 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: double tape, screws or spacers. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 950,
