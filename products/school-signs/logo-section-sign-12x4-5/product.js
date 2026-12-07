@@ -1,8 +1,8 @@
-/* HOTANI ACRYLIC STORE — LOGO + SECTION SIGN – 12 × 4.5 INCH */
+/* HOTANI ACRYLIC STORE — PRODUCT 6 */
 (function () {
   const product = {
     id: "logo-section-sign-12x4-5",
-    name: "Logo + Section Sign – 12 × 4.5 Inch",
+    name: "6",
     category: "school-signs",
     description: "A combined school-identity and classroom sign featuring the school logo, class name and section name. The information is organised into distinct areas for quick identification. Size: 12 × 4.5 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: double tape, screws or spacers. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 850,
