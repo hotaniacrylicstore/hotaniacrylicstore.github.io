@@ -153,6 +153,8 @@
     let runToken = 0;
     let runTimers = [];
     let audioBuffers = null;
+    let runStartedAt = 0;
+    let audioScheduledForRun = -1;
 
     const rocketPlan = [
         { launch:250, flight:1380, y:.205, color:palette[1], count:150, hero:true },
@@ -222,17 +224,19 @@
     }
 
     function scheduleRunAudio(token) {
-        if (!soundEnabled || token !== runToken) return;
+        if (!soundEnabled || token !== runToken || audioScheduledForRun === token) return;
         const ctx=getAudioContext(); if (!ctx) return;
         ctx.resume().then(() => {
-            if (ctx.state!=="running" || token!==runToken || !active) return;
-            const start=ctx.currentTime+.08;
-            rocketPlan.forEach((rocket,index) => {
-                const launch=start+rocket.launch/1000;
-                const burst=launch+rocket.flight/1000;
-                const power=rocket.hero?1.45:1;
-                playLaunchSound(ctx,launch,rocket.hero?1.35:1);
-                playExplosionSound(ctx,burst,power);
+            if (ctx.state!=="running" || token!==runToken || !active || audioScheduledForRun===token) return;
+            audioScheduledForRun=token;
+            const elapsed=performance.now()-runStartedAt;
+            const start=ctx.currentTime+.06;
+            rocketPlan.forEach((rocket) => {
+                const launchDelay=rocket.launch-elapsed;
+                const burstDelay=rocket.launch+rocket.flight-elapsed;
+                const power=rocket.hero?1.55:1;
+                if(launchDelay>=0) playLaunchSound(ctx,start+launchDelay/1000,rocket.hero?1.4:1);
+                if(burstDelay>=0) playExplosionSound(ctx,start+burstDelay/1000,power);
             });
         }).catch(()=>{});
     }
@@ -329,6 +333,8 @@
         active=true;
         runToken++;
         const token=runToken;
+        runStartedAt=performance.now();
+        audioScheduledForRun=-1;
         clearRunTimers();
         layer.replaceChildren();
         window.__hotaniGrandOpeningTitle=null;
@@ -367,14 +373,16 @@
             if(ctx.state==="running") {
                 soundEnabled=true;
                 soundButton.classList.add("enabled");
-                startShow(true);
+                soundButton.textContent="🔊 Fireworks Sound On — Replay";
+                if(active) scheduleRunAudio(runToken);
+                else startShow(true);
             }
         }).catch(()=>{});
     }
 
     soundButton.addEventListener("click",()=>{
-        if(active) return;
         if(!soundEnabled) enableSoundAndReplay();
+        else if(active) return;
         else startShow(true);
     });
 
