@@ -79,6 +79,11 @@ window.HOTANI_PRODUCTS_DATA = {
             id: "wall-sign-boards",
             name: "Wall Sign Boards",
             slug: "wall-sign-boards"
+        },
+        {
+            id: "school-signs",
+            name: "School Signs",
+            slug: "school-signs"
         }
 
     ],
