@@ -9,8 +9,8 @@
     offerPrice: 0,
     badge: "SCHOOL SIGNS",
     stock: 10,
-    image: "products/school-signs/images/9.jpg",
-    images: [],
+    image: "products/school-signs/changeable-double-sided-sign-13x4-5/images/9.jpg",
+    images: ["products/school-signs/changeable-double-sided-sign-13x4-5/images/9.jpg"],
     featured: false
   };
 
