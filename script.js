@@ -58,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-emerald-gold-grand-opening-4";
+    const BUILD_VERSION = "20261207-emerald-gold-slide-out-5";
 
     let progress = 0;
     let revealed = false;
