@@ -120,14 +120,17 @@
             border-top: 1px solid rgba(255,231,165,.85); border-bottom: 1px solid rgba(255,231,165,.75);
             filter: drop-shadow(0 0 7px #ffc44d); opacity: .8;
         }
-        .hotani-grand-opening.fade-out { animation: hotani-grand-fade 1.1s ease forwards; }
+        .hotani-grand-opening.fade-out { animation: hotani-grand-fade 2.4s cubic-bezier(.22,.72,.25,1) forwards; }
         @keyframes hotani-grand-appear {
             0% { opacity: 0; transform: translate(-50%,-50%) scale(.65); letter-spacing: .22em; }
             70% { opacity: 1; transform: translate(-50%,-50%) scale(1.06); }
             100% { opacity: 1; transform: translate(-50%,-50%) scale(1); letter-spacing: .12em; }
         }
         @keyframes hotani-grand-fade {
-            to { opacity: 0; transform: translate(-50%,-65%) scale(1.08); filter: blur(5px); }
+            0% { opacity:1; transform:translate(-50%,-50%) scale(1); filter:blur(0); }
+            35% { opacity:.92; transform:translate(-43%,-53%) scale(.98); filter:blur(.3px); }
+            72% { opacity:.48; transform:translate(-18%,-62%) scale(.91); filter:blur(2px); }
+            100% { opacity:0; transform:translate(34%,-76%) scale(.78); filter:blur(7px); }
         }
         #hotani-fireworks-sound {
             position: fixed; left: 18px; bottom: 18px; z-index: 100001;
@@ -394,7 +397,7 @@
             if(title) title.classList.add("fade-out");
         },titleFadeAt,token);
 
-        const finishAt=titleFadeAt+1150;
+        const finishAt=titleFadeAt+2450;
         later(()=>{
             if(token!==runToken) return;
             layer.replaceChildren();
