@@ -20,7 +20,8 @@
         "custom-led-frames-products": "custom-led-frames",
         "accessories-products": "accessories",
         "wall-decor-products": "wall-decor",
-        "wall-sign-boards-products": "wall-sign-boards"
+        "wall-sign-boards-products": "wall-sign-boards",
+        "school-signs-products": "school-signs"
     };
 
     const states = {};
