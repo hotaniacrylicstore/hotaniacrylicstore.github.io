@@ -150,6 +150,39 @@
             100% { opacity: 0; transform: scale(.05); }
         }
 
+        #hotani-fireworks-sound {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            z-index: 100001;
+            border: 1px solid rgba(255,255,255,.28);
+            border-radius: 28px;
+            padding: 11px 17px;
+            background: rgba(8, 35, 55, .94);
+            color: #fff;
+            font: 700 13px/1.2 Arial, sans-serif;
+            letter-spacing: .2px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.28), 0 0 14px rgba(60,150,255,.2);
+            cursor: pointer;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #hotani-fireworks-sound:focus-visible {
+            outline: 3px solid #ffd34e;
+            outline-offset: 3px;
+        }
+        #hotani-fireworks-sound.enabled {
+            background: rgba(5, 105, 73, .96);
+        }
+        @media (max-width: 600px) {
+            #hotani-fireworks-sound {
+                left: 12px;
+                bottom: 12px;
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+        }
+
         @media (max-width: 600px) {
             .hotani-rocket-trail { height: 76px; }
             .hotani-firework-particle { box-shadow: 0 0 4px 1px var(--particle-color), 0 0 9px 2px var(--particle-glow); }
@@ -165,6 +198,14 @@
     layer.id = "hotani-fireworks-layer";
     document.body.appendChild(layer);
 
+    // A visible user-gesture control reliably unlocks browser audio.
+    const soundButton = document.createElement("button");
+    soundButton.id = "hotani-fireworks-sound";
+    soundButton.type = "button";
+    soundButton.textContent = "🔊 Enable Fireworks Sound";
+    soundButton.setAttribute("aria-label", "Enable fireworks sound");
+    document.body.appendChild(soundButton);
+
     const palette = [
         { name: "red", color: "#ff334f", glow: "rgba(255,45,80,.85)" },
         { name: "gold", color: "#ffd34e", glow: "rgba(255,190,45,.9)" },
@@ -177,10 +218,11 @@
     let soundUnlocked = false;
     const startedAt = performance.now();
     const rocketPlan = [
-        { launch: 350, flight: 1050, x: -7, y: .30, color: palette[0], count: 64 },
-        { launch: 1850, flight: 980, x: 6, y: .24, color: palette[1], count: 72 },
-        { launch: 3350, flight: 1120, x: -3, y: .19, color: palette[2], count: 68 },
-        { launch: 4900, flight: 1020, x: 8, y: .27, color: palette[3], count: 76 }
+        { launch: 350, flight: 1050, x: 0, y: .30, color: palette[0], count: 64 },
+        { launch: 1750, flight: 1020, x: 0, y: .24, color: palette[1], count: 72 },
+        { launch: 3150, flight: 1100, x: 0, y: .19, color: palette[2], count: 68 },
+        { launch: 4550, flight: 1040, x: 0, y: .27, color: palette[3], count: 76 },
+        { launch: 5950, flight: 1080, x: 0, y: .22, color: palette[4], count: 80 }
     ];
 
     function getAudioContext() {
@@ -256,12 +298,15 @@
         boom.stop(when + .5);
     }
 
+    let soundSequenceScheduled = false;
+
     function scheduleSoundForRemainingRockets() {
         const ctx = getAudioContext();
-        if (!ctx) return;
+        if (!ctx || soundSequenceScheduled) return;
         ctx.resume().then(() => {
-            if (ctx.state !== "running") return;
+            if (ctx.state !== "running" || soundSequenceScheduled) return;
             soundUnlocked = true;
+            soundSequenceScheduled = true;
             const elapsed = performance.now() - startedAt;
             const now = ctx.currentTime;
             rocketPlan.forEach((rocket) => {
@@ -270,17 +315,29 @@
                 if (launchIn >= 0) playLaunchSound(now + launchIn / 1000);
                 if (burstIn >= 0) playExplosionSound(now + burstIn / 1000, 1);
             });
+            soundButton.textContent = "🔊 Fireworks Sound On";
+            soundButton.classList.add("enabled");
+            soundButton.setAttribute("aria-label", "Fireworks sound enabled");
         }).catch(() => {});
     }
 
-    // Try autoplay once. If blocked, the first tap/click/key unlocks audio;
-    // the visual show continues independently and never waits for sound.
+    // Autoplay is attempted; if blocked, the visible button unlocks sound
+    // with a genuine tap/click. Visual rockets never wait for audio.
     scheduleSoundForRemainingRockets();
+    soundButton.addEventListener("click", function () {
+        scheduleSoundForRemainingRockets();
+        if (!soundUnlocked) {
+            const ctx = getAudioContext();
+            if (ctx) {
+                ctx.resume().then(() => {
+                    if (ctx.state === "running") scheduleSoundForRemainingRockets();
+                }).catch(() => {});
+            }
+        }
+    });
     ["pointerdown", "touchstart", "keydown"].forEach((eventName) => {
         window.addEventListener(eventName, function unlockAudio() {
-            if (soundUnlocked) return;
-            scheduleSoundForRemainingRockets();
-            if (audioContext && audioContext.state === "running") soundUnlocked = true;
+            if (!soundUnlocked) scheduleSoundForRemainingRockets();
         }, { once: true, passive: true });
     });
 
@@ -383,6 +440,7 @@
         rocketPlan[rocketPlan.length - 1].flight + 2900;
     window.setTimeout(() => {
         layer.remove();
+        soundButton.remove();
         style.remove();
         window.__hotaniReloadFireworksStarted = false;
     }, finalEnd);
