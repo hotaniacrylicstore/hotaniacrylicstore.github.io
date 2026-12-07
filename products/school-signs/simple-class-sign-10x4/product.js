@@ -2,7 +2,7 @@
 (function () {
   const product = {
     id: "simple-class-sign-10x4",
-    name: "1",
+    name: "Simple Class Sign – 10 × 4 Inch",
     category: "school-signs",
     description: "A clean acrylic classroom sign displaying the class name only. Its simple layout keeps the wording clear and easy to read at classroom entrances and along school corridors. Size: 10 × 4 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: double tape or screws. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 500,
