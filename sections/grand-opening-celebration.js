@@ -78,46 +78,46 @@
             100% { opacity: 0; transform: scale(.05); }
         }
         .hotani-grand-opening {
-            position: absolute; left: 50%; top: 22%; transform: translate(-50%,-50%) scale(.82);
+            position:absolute; left:50%; top:22%; transform:translate(-50%,-50%) scale(.82);
             display:flex; flex-direction:column; align-items:center; gap:8px;
-            white-space: nowrap; text-align: center; opacity: 0;
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(27px,6vw,68px); font-weight: 900; letter-spacing: .12em;
-            animation: hotani-grand-appear .9s cubic-bezier(.16,1,.3,1) forwards;
-            isolation:isolate;
+            white-space:nowrap; text-align:center; opacity:0;
+            font-family:Georgia, 'Times New Roman', serif;
+            font-size:clamp(27px,6vw,68px); font-weight:900; letter-spacing:.12em;
+            animation:hotani-grand-appear .9s cubic-bezier(.16,1,.3,1) forwards;
+            isolation:isolate; padding:10px 24px;
         }
         .hotani-grand-opening-line {
             position:relative; display:block; padding:2px 12px;
-            color:#fff;
-            background:linear-gradient(110deg,#050505 0%,#fff 18%,#111 34%,#fff 50%,#050505 67%,#fff 84%,#080808 100%);
-            background-size:240% 100%; background-position:0% 50%;
+            background:linear-gradient(105deg,#8d5b12 0%,#f8df91 15%,#fffdf0 28%,#c18b2e 42%,#fff4c5 55%,#9b6a1b 72%,#fff0b0 88%,#b77d20 100%);
+            background-size:260% 100%; background-position:0% 50%;
             -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-            -webkit-text-stroke:1px rgba(255,255,255,.48);
-            filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(255,190,55,.98)) drop-shadow(0 0 20px rgba(255,160,20,.8));
-            animation:hotani-text-chrome 2.2s linear infinite, hotani-gold-edge 1.15s ease-in-out infinite alternate;
+            -webkit-text-stroke:1px rgba(255,246,205,.65);
+            filter:drop-shadow(0 2px 1px #123c32) drop-shadow(0 0 5px rgba(255,255,235,.9)) drop-shadow(0 0 13px rgba(255,190,65,.95)) drop-shadow(0 0 25px rgba(5,48,38,.9));
+            animation:hotani-theme-shimmer 3s ease-in-out infinite, hotani-theme-glow 1.6s ease-in-out infinite alternate;
         }
         .hotani-grand-opening-line.brand { font-size:.58em; letter-spacing:.2em; }
-        @keyframes hotani-text-chrome {
+        @keyframes hotani-theme-shimmer {
             0% { background-position:0% 50%; }
-            100% { background-position:240% 50%; }
+            50% { background-position:130% 50%; }
+            100% { background-position:260% 50%; }
         }
-        @keyframes hotani-gold-edge {
-            from { filter:drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,190,55,.75)); }
-            to { filter:drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 15px rgba(255,170,20,1)) drop-shadow(0 0 27px rgba(255,210,90,.8)); }
+        @keyframes hotani-theme-glow {
+            from { filter:drop-shadow(0 2px 1px #123c32) drop-shadow(0 0 4px rgba(255,255,235,.72)) drop-shadow(0 0 10px rgba(255,190,65,.72)); }
+            to { filter:drop-shadow(0 2px 1px #123c32) drop-shadow(0 0 8px rgba(255,255,245,1)) drop-shadow(0 0 18px rgba(255,190,65,1)) drop-shadow(0 0 28px rgba(5,48,38,.95)); }
         }
         .hotani-title-spark {
             position:absolute; width:5px; height:5px; border-radius:50%;
-            background:#fff; box-shadow:0 0 7px 3px #fff,0 0 17px 7px #ffc43b,0 0 28px 10px #e99a16;
+            background:#fffef0; box-shadow:0 0 7px 3px #fff,0 0 17px 7px #ffc43b,0 0 28px 10px #e99a16;
             animation:hotani-title-spark 1.15s ease-in-out infinite alternate;
             pointer-events:none;
         }
         @keyframes hotani-title-spark {
-            from { opacity:.25; transform:scale(.45); }
-            to { opacity:1; transform:scale(1.5); }
+            from { opacity:.2; transform:scale(.4); }
+            to { opacity:1; transform:scale(1.6); }
         }
         .hotani-grand-opening::after {
             content: ''; position: absolute; inset: -12px -24px;
-            border-top: 1px solid rgba(255,220,140,.75); border-bottom: 1px solid rgba(255,220,140,.65);
+            border-top: 1px solid rgba(255,231,165,.85); border-bottom: 1px solid rgba(255,231,165,.75);
             filter: drop-shadow(0 0 7px #ffc44d); opacity: .8;
         }
         .hotani-grand-opening.fade-out { animation: hotani-grand-fade 1.1s ease forwards; }
