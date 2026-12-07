@@ -58,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-fountain-real-2";
+    const BUILD_VERSION = "20261207-fountain-real-3";
 
     let progress = 0;
     let revealed = false;
