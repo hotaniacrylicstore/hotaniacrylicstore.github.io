@@ -12,6 +12,7 @@
                 <li><a href="#acrylic-mirrors-collection">Acrylic Mirrors</a></li>
                 <li><a href="#wall-clocks-collection">Wall Clocks</a></li>
                 <li><a href="#custom-design">Custom Designs</a></li>
+                <li><a href="pages/collections.html?category=school-signs">School Signs</a></li>
                 <li><a href="pages/contact.html">Contact</a></li>
             </ul>
         </div>
