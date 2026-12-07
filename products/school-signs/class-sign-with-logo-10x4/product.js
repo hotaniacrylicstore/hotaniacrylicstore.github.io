@@ -1,8 +1,8 @@
-/* HOTANI ACRYLIC STORE — CLASS SIGN WITH SCHOOL LOGO – 10 × 4 INCH */
+/* HOTANI ACRYLIC STORE — PRODUCT 2 */
 (function () {
   const product = {
     id: "class-sign-with-logo-10x4",
-    name: "Class Sign with School Logo – 10 × 4 Inch",
+    name: "2",
     category: "school-signs",
     description: "A branded classroom sign combining the school logo with the class name. The logo area and class wording are arranged together on one 3mm acrylic sign for a coordinated school identity. Size: 10 × 4 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: double tape or screws. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 550,
