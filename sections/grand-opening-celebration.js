@@ -327,7 +327,7 @@
                 );
 
                 whooshGain.gain.linearRampToValueAtTime(
-                    0.22,
+                    0.14,
                     ctx.currentTime + 0.25
                 );
 
