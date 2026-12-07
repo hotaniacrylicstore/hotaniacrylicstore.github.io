@@ -68,7 +68,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-school-signs-products-1";
+    const BUILD_VERSION = "20261207-school-signs-individual-images-2";
 
     let progress = 0;
     let revealed = false;
