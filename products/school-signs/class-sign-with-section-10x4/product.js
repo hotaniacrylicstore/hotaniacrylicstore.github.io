@@ -1,8 +1,8 @@
-/* HOTANI ACRYLIC STORE — CLASS SIGN WITH SECTION – 10 × 4 INCH */
+/* HOTANI ACRYLIC STORE — PRODUCT 3 */
 (function () {
   const product = {
     id: "class-sign-with-section-10x4",
-    name: "Class Sign with Section – 10 × 4 Inch",
+    name: "3",
     category: "school-signs",
     description: "A classroom sign showing both the class name and its section name. The separate section area helps students and visitors identify the correct class or group quickly. Size: 10 × 4 inches. Material: acrylic with embossed letters. Thickness: 3mm. Installation: double tape or screws. Available colours: Blue, Green, Red, Yellow, Black, Orange and White.",
     price: 600,
