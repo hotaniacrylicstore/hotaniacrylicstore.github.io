@@ -542,6 +542,8 @@ const seoDescription = isPremiumBlackWhitePlate
 ? "Personalized black and white acrylic house name plate. Send your picture on WhatsApp after placing your order; our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Choose your size and send your picture on WhatsApp after placing your order."
+: isSchoolSign
+? product.description
 : `Buy ${product.name} from HOTANI ACRYLIC STORE. Premium quality acrylic wall decor. Order online in Pakistan.`;
 document.querySelector('meta[name="description"]').content = seoDescription;
 document.querySelector('meta[property="og:title"]').content = document.title;
