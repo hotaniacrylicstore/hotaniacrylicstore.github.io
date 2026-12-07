@@ -41,36 +41,39 @@
 
         .hotani-fountain {
             position: absolute;
-            bottom: -12px;
-            width: 16px;
-            height: 16px;
+            bottom: 24px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
-            background: radial-gradient(circle, #fff9d6 0 18%, #ffc83d 38%, rgba(255,150,20,0) 72%);
-            filter: drop-shadow(0 0 12px #ffbd32);
-            animation: hotani-fountain-base .75s ease-in-out infinite alternate;
+            background: radial-gradient(circle, #ffffff 0 14%, #fff2a6 25%, #ffb51f 48%, rgba(255,120,10,0) 76%);
+            filter: drop-shadow(0 0 18px #ffb51f) drop-shadow(0 0 30px rgba(255,130,15,.9));
+            animation: hotani-fountain-base .55s ease-in-out infinite alternate;
+            z-index: 2;
         }
-        .hotani-fountain.left { left: 7%; }
-        .hotani-fountain.right { right: 7%; }
+        .hotani-fountain.left { left: 8%; }
+        .hotani-fountain.right { right: 8%; }
         .hotani-fountain-spark {
             position: absolute;
-            bottom: 0;
-            width: 5px;
-            height: 10px;
-            border-radius: 5px;
+            bottom: 8px;
+            width: 8px;
+            height: 17px;
+            border-radius: 6px;
             opacity: 0;
-            background: linear-gradient(to top, #ff7a18, #fff6b0);
-            box-shadow: 0 0 8px #ffbd32, 0 0 15px rgba(255,170,40,.8);
-            animation: hotani-fountain-rise var(--spark-time) ease-out var(--spark-delay) forwards;
+            background: linear-gradient(to top, #ff5b00 0%, #ffbd32 38%, #fffde0 100%);
+            border: 1px solid rgba(255,255,220,.85);
+            box-shadow: 0 0 9px 3px #ffb51f, 0 0 20px 5px rgba(255,130,15,.95);
+            animation: hotani-fountain-rise var(--spark-time) cubic-bezier(.12,.72,.2,1) var(--spark-delay) forwards;
+            will-change: transform, opacity;
         }
         @keyframes hotani-fountain-base {
             from { transform: scale(.8); opacity: .75; }
             to { transform: scale(1.25); opacity: 1; }
         }
         @keyframes hotani-fountain-rise {
-            0% { opacity: 0; transform: translate(0,0) scale(.4) rotate(0); }
-            12% { opacity: 1; }
-            78% { opacity: 1; }
-            100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.15) rotate(220deg); }
+            0% { opacity: 0; transform: translate(0,0) scale(.45) rotate(0); }
+            10% { opacity: 1; }
+            72% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.2) rotate(300deg); }
         }
 
         .hotani-center-popper {
@@ -344,11 +347,11 @@
                 // FIREWORK CRACKERS
 
                 const bursts = [
-                    { time: 0.35, frequency: 85, volume: 0.30 },
-                    { time: 0.55, frequency: 120, volume: 0.24 },
-                    { time: 0.78, frequency: 95, volume: 0.28 },
-                    { time: 1.00, frequency: 150, volume: 0.22 },
-                    { time: 1.20, frequency: 110, volume: 0.25 }
+                    { time: 0.35, frequency: 85, volume: 0.19 },
+                    { time: 0.55, frequency: 120, volume: 0.16 },
+                    { time: 0.78, frequency: 95, volume: 0.18 },
+                    { time: 1.00, frequency: 150, volume: 0.15 },
+                    { time: 1.20, frequency: 110, volume: 0.17 }
                 ];
 
                 bursts.forEach(function (burst) {
@@ -413,18 +416,20 @@
         const base = document.createElement("div");
         base.className = "hotani-fountain " + side;
         layer.appendChild(base);
-        for (let i = 0; i < 34; i++) {
+
+        // Dense, longer-lasting sparks that rise high enough to be clearly seen.
+        for (let i = 0; i < 78; i++) {
             const spark = document.createElement("span");
             spark.className = "hotani-fountain-spark";
-            spark.style.left = "50%";
-            spark.style.setProperty("--spark-x", ((Math.random() - 0.5) * 150) + "px");
-            spark.style.setProperty("--spark-y", (-180 - Math.random() * 250) + "px");
-            spark.style.setProperty("--spark-time", (1.25 + Math.random() * 1.1) + "s");
-            spark.style.setProperty("--spark-delay", (Math.random() * 0.55) + "s");
+            spark.style.left = (20 + Math.random() * 60) + "%";
+            spark.style.setProperty("--spark-x", ((Math.random() - 0.5) * 210) + "px");
+            spark.style.setProperty("--spark-y", (-280 - Math.random() * Math.min(430, window.innerHeight * 0.58)) + "px");
+            spark.style.setProperty("--spark-time", (2.4 + Math.random() * 1.5) + "s");
+            spark.style.setProperty("--spark-delay", (Math.random() * 1.35) + "s");
             base.appendChild(spark);
-            window.setTimeout(() => spark.remove(), 3100);
+            window.setTimeout(() => spark.remove(), 5100);
         }
-        window.setTimeout(() => base.remove(), 3300);
+        window.setTimeout(() => base.remove(), 5600);
     }
 
     function launchConfetti() {
