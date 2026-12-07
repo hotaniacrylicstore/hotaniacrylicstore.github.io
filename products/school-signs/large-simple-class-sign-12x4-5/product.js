@@ -9,8 +9,8 @@
     offerPrice: 0,
     badge: "SCHOOL SIGNS",
     stock: 10,
-    image: "products/school-signs/images/4.jpg",
-    images: [],
+    image: "products/school-signs/large-simple-class-sign-12x4-5/images/4.jpg",
+    images: ["products/school-signs/large-simple-class-sign-12x4-5/images/4.jpg"],
     featured: false
   };
 
