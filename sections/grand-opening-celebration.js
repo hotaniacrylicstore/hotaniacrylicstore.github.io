@@ -79,15 +79,41 @@
         }
         .hotani-grand-opening {
             position: absolute; left: 50%; top: 22%; transform: translate(-50%,-50%) scale(.82);
-            display:flex; flex-direction:column; align-items:center; gap:7px;
+            display:flex; flex-direction:column; align-items:center; gap:8px;
             white-space: nowrap; text-align: center; opacity: 0;
             font-family: Georgia, 'Times New Roman', serif;
-            font-size: clamp(27px,6vw,68px); font-weight: 700; letter-spacing: .12em;
-            color: #ffe7a0;
-            background: linear-gradient(180deg,#fff8d7 0%,#f8d878 26%,#b77916 53%,#fff0ad 72%,#d49a2c 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 5px rgba(255,202,75,.95)) drop-shadow(0 0 17px rgba(255,164,32,.85));
+            font-size: clamp(27px,6vw,68px); font-weight: 900; letter-spacing: .12em;
             animation: hotani-grand-appear .9s cubic-bezier(.16,1,.3,1) forwards;
+            isolation:isolate;
+        }
+        .hotani-grand-opening-line {
+            position:relative; display:block; padding:2px 12px;
+            color:#fff;
+            background:linear-gradient(110deg,#050505 0%,#fff 18%,#111 34%,#fff 50%,#050505 67%,#fff 84%,#080808 100%);
+            background-size:240% 100%; background-position:0% 50%;
+            -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+            -webkit-text-stroke:1px rgba(255,255,255,.48);
+            filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(255,190,55,.98)) drop-shadow(0 0 20px rgba(255,160,20,.8));
+            animation:hotani-text-chrome 2.2s linear infinite, hotani-gold-edge 1.15s ease-in-out infinite alternate;
+        }
+        .hotani-grand-opening-line.brand { font-size:.58em; letter-spacing:.2em; }
+        @keyframes hotani-text-chrome {
+            0% { background-position:0% 50%; }
+            100% { background-position:240% 50%; }
+        }
+        @keyframes hotani-gold-edge {
+            from { filter:drop-shadow(0 0 2px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,190,55,.75)); }
+            to { filter:drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 15px rgba(255,170,20,1)) drop-shadow(0 0 27px rgba(255,210,90,.8)); }
+        }
+        .hotani-title-spark {
+            position:absolute; width:5px; height:5px; border-radius:50%;
+            background:#fff; box-shadow:0 0 7px 3px #fff,0 0 17px 7px #ffc43b,0 0 28px 10px #e99a16;
+            animation:hotani-title-spark 1.15s ease-in-out infinite alternate;
+            pointer-events:none;
+        }
+        @keyframes hotani-title-spark {
+            from { opacity:.25; transform:scale(.45); }
+            to { opacity:1; transform:scale(1.5); }
         }
         .hotani-grand-opening::after {
             content: ''; position: absolute; inset: -12px -24px;
@@ -297,9 +323,21 @@
         if(hero) {
             const title=document.createElement("div");
             title.className="hotani-grand-opening";
-            const headline=document.createElement("span"); headline.textContent="GRAND OPENING";
-            const brandline=document.createElement("span"); brandline.textContent="HOTANI ACRYLIC";
+            const headline=document.createElement("span");
+            headline.className="hotani-grand-opening-line";
+            headline.textContent="GRAND OPENING";
+            const brandline=document.createElement("span");
+            brandline.className="hotani-grand-opening-line brand";
+            brandline.textContent="HOTANI ACRYLIC";
             title.append(headline,brandline);
+            for(let i=0;i<14;i++) {
+                const spark=document.createElement("i");
+                spark.className="hotani-title-spark";
+                spark.style.left=(Math.random()*112-6)+"%";
+                spark.style.top=(Math.random()*125-12)+"%";
+                spark.style.animationDelay=(Math.random()*.9)+"s";
+                title.appendChild(spark);
+            }
             layer.appendChild(title);
             window.__hotaniGrandOpeningTitle=title;
         }
