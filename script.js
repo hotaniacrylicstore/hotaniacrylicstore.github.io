@@ -54,6 +54,7 @@
         "sections/custom-led-frames.js",
         "sections/custom-plates.js",
         "sections/wall-sign-boards.js",
+        "sections/school-signs.js",
         "sections/stock-announcement.js",
         "sections/reviews.js",
         "sections/why-choose-us.js",
