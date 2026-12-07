@@ -58,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-celebration-text-chrome-3";
+    const BUILD_VERSION = "20261207-emerald-gold-grand-opening-4";
 
     let progress = 0;
     let revealed = false;
