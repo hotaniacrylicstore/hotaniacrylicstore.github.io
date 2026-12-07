@@ -51,6 +51,11 @@
             id: "wall-sign-boards",
             name: "Acrylic Wall Sign",
             link: "/pages/collections.html?category=wall-sign-boards"
+        },
+        {
+            id: "school-signs",
+            name: "School Signs",
+            link: "/pages/collections.html?category=school-signs"
         }
 
     ];
