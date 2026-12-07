@@ -58,7 +58,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-fountain-colorfall-1";
+    const BUILD_VERSION = "20261207-no-fountain-1";
 
     let progress = 0;
     let revealed = false;
