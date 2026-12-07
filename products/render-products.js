@@ -35,7 +35,8 @@
         "custom-led-frames": "pages/collections.html?category=custom-led-frames",
         "accessories": "pages/collections.html?category=accessories",
         "wall-decor": "pages/collections.html?category=wall-decor",
-        "wall-sign-boards": "pages/collections.html?category=wall-sign-boards"
+        "wall-sign-boards": "pages/collections.html?category=wall-sign-boards",
+        "school-signs": "pages/collections.html?category=school-signs"
     };
 
     function formatPrice(price) {
