@@ -2189,23 +2189,3 @@ body {
   }
   #hotani-mobile-header-spacer { display: none !important; }
 }
-
-
-/* Performance: keep the existing HOTANI gold gradient, but avoid continuously
-   repainting the entire page while the visitor is browsing. */
-body {
-    background-size: 100% 100%;
-    background-attachment: scroll;
-    animation: none;
-}
-
-/* Respect system accessibility preferences without changing the store layout. */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
