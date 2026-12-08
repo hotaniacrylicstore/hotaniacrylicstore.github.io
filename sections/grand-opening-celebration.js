@@ -428,8 +428,7 @@
         else startShow(true);
     });
 
-    // Attempt automatic sound on reload. If browser blocks it, button remains
-    // visible and the first click both enables audio and starts the full show.
-    startShow(false);
+    // Keep the celebration opt-in: do not launch a full-screen animation on every page load.
+    // Visitors can still start or replay the fireworks with the Celebration button.
 
 })();
