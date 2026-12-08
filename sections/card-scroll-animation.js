@@ -331,17 +331,9 @@
                     const element = entry.target;
 
                     if (entry.isIntersecting) {
-
-                        element.classList.add(
-                            "hotani-card-visible"
-                        );
-
-                    } else {
-
-                        element.classList.remove(
-                            "hotani-card-visible"
-                        );
-
+                        element.classList.add("hotani-card-visible");
+                        // Reveal once; do not replay the entrance animation on every scroll.
+                        revealObserver.unobserve(element);
                     }
 
                 });
