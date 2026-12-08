@@ -93,7 +93,7 @@
             -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
             -webkit-text-stroke:1px rgba(255,246,205,.65);
             filter:drop-shadow(0 2px 1px #123c32) drop-shadow(0 0 5px rgba(255,255,235,.9)) drop-shadow(0 0 13px rgba(255,190,65,.95)) drop-shadow(0 0 25px rgba(5,48,38,.9));
-            animation:hotani-theme-shimmer 3s ease-in-out infinite, hotani-theme-glow 1.6s ease-in-out infinite alternate;
+            animation:none;
         }
         .hotani-grand-opening-line.brand { font-size:.58em; letter-spacing:.2em; }
         @keyframes hotani-theme-shimmer {
@@ -108,7 +108,7 @@
         .hotani-title-spark {
             position:absolute; width:5px; height:5px; border-radius:50%;
             background:#fffef0; box-shadow:0 0 7px 3px #fff,0 0 17px 7px #ffc43b,0 0 28px 10px #e99a16;
-            animation:hotani-title-spark 1.15s ease-in-out infinite alternate;
+            animation:none;
             pointer-events:none;
         }
         @keyframes hotani-title-spark {
@@ -186,12 +186,13 @@
     let runStartedAt = 0;
     let audioScheduledForRun = -1;
 
+    // A shorter, lighter sequence: evenly spaced bursts with fewer DOM particles.
     const rocketPlan = [
-        { launch:250, flight:1380, y:.205, x:.50, color:palette[1], count:170, hero:true },
-        { launch:3400, flight:1050, y:.255, x:.22, color:palette[0], count:88 },
-        { launch:4850, flight:1080, y:.215, x:.79, color:palette[2], count:92 },
-        { launch:6300, flight:1080, y:.245, x:.43, color:palette[4], count:92 },
-        { launch:7750, flight:1120, y:.22, x:.72, color:palette[3], count:96 }
+        { launch:180, flight:900, y:.205, x:.50, color:palette[1], count:105, hero:true },
+        { launch:1450, flight:820, y:.255, x:.22, color:palette[0], count:58 },
+        { launch:2700, flight:840, y:.215, x:.79, color:palette[2], count:58 },
+        { launch:3950, flight:840, y:.245, x:.43, color:palette[4], count:58 },
+        { launch:5200, flight:860, y:.22, x:.72, color:palette[3], count:62 }
     ];
 
     function later(fn, delay, token) {
@@ -272,7 +273,7 @@
     }
 
     function addSmoke(x,y,token) {
-        for(let i=0;i<4;i++) {
+        for(let i=0;i<2;i++) {
             const smoke=document.createElement("span");
             smoke.className="hotani-rocket-smoke";
             smoke.style.left="calc(50% + "+x+"px)";
@@ -333,14 +334,7 @@
             brandline.className="hotani-grand-opening-line brand";
             brandline.textContent="HOTANI ACRYLIC";
             title.append(headline,brandline);
-            for(let i=0;i<14;i++) {
-                const spark=document.createElement("i");
-                spark.className="hotani-title-spark";
-                spark.style.left=(Math.random()*112-6)+"%";
-                spark.style.top=(Math.random()*125-12)+"%";
-                spark.style.animationDelay=(Math.random()*.9)+"s";
-                title.appendChild(spark);
-            }
+            // Keep the title clean and steady; no flashing decorative sparkles.
             layer.appendChild(title);
             window.__hotaniGrandOpeningTitle=title;
         }
@@ -365,7 +359,7 @@
             if(token!==runToken||!node.isConnected){window.clearInterval(smokeTimer);return;}
             const progress=Math.min(1,(performance.now()-start)/rocket.flight);
             addSmoke(xOffset*progress,window.innerHeight-progress*(window.innerHeight-y),token);
-        },120);
+        },180);
         later(()=>{
             window.clearInterval(smokeTimer);
             node.remove();
@@ -391,7 +385,7 @@
         });
 
         const last=rocketPlan[rocketPlan.length-1];
-        const titleFadeAt=last.launch+last.flight+2100;
+        const titleFadeAt=last.launch+last.flight+1050;
         later(()=>{
             const title=window.__hotaniGrandOpeningTitle;
             if(title) title.classList.add("fade-out");
