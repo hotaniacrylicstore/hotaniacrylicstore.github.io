@@ -601,7 +601,7 @@ if (!dimensions) return "";
 return `<button type="button" class="size-option ${index===0?"active":""}"
 data-size-index="${index}" data-w="${dimensions.width}" data-h="${dimensions.height}"
 ${(isCustomLEDFrame || is3DNamePlate) ? `data-price="${Number(size.price)||0}" data-offer-price="${Number(size.offerPrice)||0}"` : ""}>
-${(isCustomLEDFrame || is3DNamePlate) ? `${size.name || "Size"} — ${money(Number(size.offerPrice)||Number(size.price))}` : productSizeLabel(size)}
+${productSizeLabel(size)}
 </button>`;
 }).join("")}
 </div>
@@ -963,7 +963,7 @@ if (offerBox) offerBox.style.display = "none";
 if (isCustomLEDFrame) {
 document.querySelectorAll(".size-option[data-size-index]").forEach(btn=>{
 const s = productSizes[Number(btn.dataset.sizeIndex)];
-if (s) btn.innerHTML = `${productSizeLabel(s)} — ${money(Number(s.price)||originalPrice)}`;
+if (s) btn.innerHTML = productSizeLabel(s);
 });
 }
 updateAllCalculatedPrices();
