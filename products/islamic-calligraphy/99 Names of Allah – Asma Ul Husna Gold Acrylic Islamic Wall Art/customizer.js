@@ -340,13 +340,13 @@
             productName: product.name,
             sku: product.sku,
             size: customSizeActive
-                ? "Custom size: " + customWidthInput.value + \" x \" + customHeightInput.value + " inches"
+                ? "Custom size: " + customWidthInput.value + " x " + customHeightInput.value + " inches"
                 : selectedSize + " inches",
             customSize: customSizeActive,
             colour: selectedColour.label,
             pieces: Number(pieceSelect.value),
             selectedNames: selectedNameLines(),
-            originalPrice: getPrice().original,
+            originalPrice: getPrice() ? getPrice().original : null,
             salePrice: currentPrice,
             totalPrice: currentPrice
         };
@@ -373,7 +373,9 @@
         message += "Product: " + product.name + "\nSKU: " + product.sku + "\n";
         message += "Size: " + details.size + "\nColour: " + details.colour + "\nPieces: " + details.pieces + "\n";
         message += "Selected Names of Allah (" + details.selectedNames.length + "):\n" + details.selectedNames.join("\n") + "\n";
-        message += "Total: " + formatMoney(currentPrice) + "\n";
+        message += customSizeActive
+            ? "Price: Please provide a quotation for this custom size.\n"
+            : "Total: " + formatMoney(currentPrice) + "\n";
         message += "Product Link: " + window.location.href + "\n\nPlease confirm my order. JazakAllah.";
         window.open("https://wa.me/923336461771?text=" + encodeURIComponent(message), "_blank");
     }
