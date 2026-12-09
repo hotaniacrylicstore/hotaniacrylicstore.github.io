@@ -97,9 +97,13 @@
     /* SAVE CART */
 
     function saveCart(cart) {
-
-        localStorage.setItem(CART_KEY, JSON.stringify(cart));
-
+        try {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (error) {
+            console.error('HOTANI cart storage failed:', error);
+            alert('Your browser is blocking cart storage. Please allow site data for this website and try again.');
+            throw error;
+        }
         renderCart();
     }
 
