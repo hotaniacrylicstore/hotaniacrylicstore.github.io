@@ -415,7 +415,7 @@
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
         const canOrder = match && customDimensionsValid && (!!price || customSizeActive);
-        addButton.textContent = price ? "ADD TO CART" : (customSizeActive ? "REQUEST CUSTOM SIZE QUOTE" : "REQUEST PRICE ON WHATSAPP");
+        addButton.textContent = !match ? "SELECT " + Math.max(0, Number(pieceSelect.value) - selectedNames.size) + " NAME(S) TO ADD TO CART" : (price ? "ADD TO CART" : (customSizeActive ? "REQUEST CUSTOM SIZE QUOTE" : "REQUEST PRICE ON WHATSAPP"));
         addButton.disabled = !match || !customDimensionsValid;
         addButton.classList.toggle("asma-order-disabled", addButton.disabled);
         buyButton.disabled = !canOrder;
@@ -463,21 +463,37 @@
     }
     function addToCart() {
         const details = orderDetails();
-        const nameText = details.selectedNames.join("\n");
-        if (!details.salePrice) { buyOnWhatsApp(); return; }
-        if (typeof window.HOTANI_ADD_TO_CART !== "function") { alert("Cart is currently unavailable. Please use WhatsApp ordering."); return; }
-        window.HOTANI_ADD_TO_CART({
-            id: product.id + "-" + Date.now(),
-            productId: product.id,
-            name: product.name,
-            price: currentPrice,
-            image: product.image,
-            quantity: details.orderQuantity,
-            customSize: details.size + " • " + details.pieces + " pieces • " + details.colour,
-            productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(product.id),
-            customDetails: null,
-            customOptions: details
-        });
+        if (details.selectedNames.length !== details.pieces) {
+            matchText.textContent = 'Please select exactly ' + details.pieces + ' name(s) before adding to cart.';
+            matchText.classList.remove('is-valid');
+            return;
+        }
+        if (!details.salePrice) {
+            if (customSizeActive) { buyOnWhatsApp(); return; }
+            alert('Price is not configured for this selected size. Please contact HOTANI.');
+            return;
+        }
+        if (typeof window.HOTANI_ADD_TO_CART !== 'function') {
+            alert('Cart system did not load. Please refresh the page and try again.');
+            return;
+        }
+        try {
+            window.HOTANI_ADD_TO_CART({
+                id: product.id + '-' + Date.now(),
+                productId: product.id,
+                name: product.name,
+                price: currentPrice,
+                image: product.image,
+                quantity: details.orderQuantity,
+                customSize: details.size + ' • ' + details.pieces + ' pieces • ' + details.colour,
+                productUrl: window.location.origin + '/pages/product-details.html?id=' + encodeURIComponent(product.id),
+                customDetails: null,
+                customOptions: details
+            });
+        } catch (error) {
+            console.error('HOTANI cart add failed:', error);
+            alert('Product could not be added to cart. Please refresh and try again, or order on WhatsApp.');
+        }
     }
     function buyOnWhatsApp() {
         const details = orderDetails();
