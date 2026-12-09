@@ -35,12 +35,12 @@
         price: 0,
         offerPrice: 0,
         badge: "",
-        image: "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/main.jpg",
+        image: "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/99 Name of Allah.jpg",
         images: [
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image1.jpg",
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image2.jpg",
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image3.jpg",
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/99 Name of Allah.jpg"
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/Elegant Beige Living Room Mockup.png",
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/HOTANI-Allah-gold-transparent.png",
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/HOTANI-Allah-silver-transparent.png",
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/HOTANI-Allah-black-transparent.png"
         ],
         sizes: ["12 Inch", "18 Inch", "30 Inch"],
         stock: "Made to order",
