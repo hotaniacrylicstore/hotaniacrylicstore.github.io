@@ -387,6 +387,10 @@
                 existingItem.customSize = item.customSize;
             }
 
+            if (item.customOptions) {
+                existingItem.customOptions = item.customOptions;
+            }
+
             if (personalisation) {
 
                 existingItem.personalisation = {
@@ -422,7 +426,9 @@
 
                 personalisation: personalisation,
 
-                customDetails: personalisation
+                customDetails: personalisation,
+
+                customOptions: item.customOptions || null
 
             });
 
