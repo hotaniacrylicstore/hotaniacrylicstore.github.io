@@ -33,6 +33,7 @@
         ".asma-price-value{font-size:23px;font-weight:700;color:#b38b59}.asma-price-note{font-size:12px;color:#777;margin-top:5px}",
         ".asma-custom-size{display:none;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.asma-custom-size.is-visible{display:grid}.asma-custom-size label{font-size:12px;color:#666}.asma-custom-size input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;margin-top:5px;font:inherit}",
         ".asma-match{font-size:12px;margin-top:8px;color:#8a5b22}.asma-match.is-valid{color:#277447}",
+        ".asma-quantity-control{display:flex;align-items:center}.asma-quantity-control button{width:42px;height:42px;border:1px solid #c9aa70;background:#fffdf7;color:#513716;font-size:20px;cursor:pointer}.asma-quantity-control input{width:64px;height:42px;border:1px solid #c9aa70;border-left:0;border-right:0;text-align:center;font:inherit;background:#fff}.asma-unit-select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #c9aa70;background:#fff;font:inherit}",
         ".asma-art-preview{margin:16px 0 18px;padding:14px;border:1px solid #e8e1d7;background:#fbf9f6;border-radius:6px}.asma-art-preview-title{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6f665a;margin-bottom:10px}.asma-art-stage{position:relative;width:100%;aspect-ratio:1920/1261;overflow:hidden;background:#e9dfd0;border:1px solid #eee7dc}.asma-room-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.asma-art-overlay-wrap{position:absolute;left:50%;top:18%;height:var(--asma-art-height,9.36%);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;transition:height .35s ease;filter:drop-shadow(0 5px 7px rgba(0,0,0,.22))}.asma-art-overlay-wrap img{display:block;height:100%;width:auto;max-width:38vw;object-fit:contain}.asma-art-measure{position:absolute;left:calc(50% + 7%);top:18%;height:var(--asma-art-height,9.36%);border-left:1px solid rgba(45,39,31,.8);transition:height .35s ease;pointer-events:none}.asma-art-measure:before,.asma-art-measure:after{content:"";position:absolute;left:-4px;width:7px;border-top:1px solid rgba(45,39,31,.8)}.asma-art-measure:before{top:0}.asma-art-measure:after{bottom:0}.asma-art-measure-label{position:absolute;left:calc(50% + 8%);top:18%;transform:translateY(-50%);padding:3px 6px;background:rgba(255,255,255,.9);color:#40382e;font-size:11px;font-weight:600;white-space:nowrap}.asma-art-dimensions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:#655b50}.asma-art-dimensions strong{font-size:15px;color:#a17a48}.asma-art-note{font-size:11px;color:#8b8378;margin-top:5px}",
         ".asma-selected-preview{font-size:12px;line-height:1.7;color:#5f513f;margin-top:8px;padding:8px;background:#fbf8f3;border-radius:4px;white-space:pre-line}",
         ".asma-clear{border:0;background:none;color:#8b673b;text-decoration:underline;cursor:pointer;padding:0;font:inherit;font-size:12px}",
@@ -48,12 +49,12 @@
     if (!gallery || !info) return;
 
     const assetBase = "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/";
-    const imagePaths = [product.image].concat(product.images || [], [
+    const imagePaths = Array.from(new Set([product.image].concat(product.images || [], [
         assetBase + "Elegant Beige Living Room Mockup.png",
         assetBase + "HOTANI-Allah-gold-transparent.png",
         assetBase + "HOTANI-Allah-silver-transparent.png",
         assetBase + "HOTANI-Allah-black-transparent.png"
-    ]);
+    ])));
     const mainImage = gallery.querySelector("#main-product-image");
     if (mainImage) {
         mainImage.src = "../" + imagePaths[0];
@@ -124,8 +125,9 @@
         '<div class="asma-name-panel"><div class="asma-name-search-row"><input class="asma-search" id="asma-search" type="search" placeholder="Search names" aria-label="Search the 99 Names of Allah"><button class="asma-clear" id="asma-clear" type="button">Clear all</button></div>',
         '<div class="asma-match" id="asma-match" aria-live="polite">Select the names you want on your product.</div>',
         '<div class="asma-name-list" id="asma-name-list"></div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div></div></div>',
-        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width (inches)<input id="asma-custom-width" type="number" min="6" max="60" step="0.5" placeholder="Width"></label><label>Custom height (inches)<input id="asma-custom-height" type="number" min="6" max="60" step="0.5" placeholder="Height"></label></div></div>',
+        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width<input id="asma-custom-width" type="number" min="0.1" max="152.4" step="0.5" placeholder="Width"></label><label>Custom height<input id="asma-custom-height" type="number" min="0.1" max="152.4" step="0.5" placeholder="Height"></label><label style="grid-column:1/-1">Measurement unit<select class="asma-unit-select" id="asma-custom-unit"><option value="inches">Inches</option><option value="cm">Centimetres (cm)</option></select></label></div></div>',
         '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">See It On Your Wall — Live Size Preview</span><div class="asma-art-stage"><img class="asma-room-background" src="../' + assetBase + 'Elegant Beige Living Room Mockup.png" alt="Living room with sofa and person for artwork size comparison"><div class="asma-art-overlay-wrap"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><span class="asma-art-measure"></span><span class="asma-art-measure-label" id="asma-art-measure-label">12 inches</span></div><div class="asma-art-dimensions"><span>Artwork dimensions</span><strong id="asma-art-dimensions">12 × 12 inches</strong></div><div class="asma-art-note">Choose 12, 18, 30 inches or enter a custom size. The artwork scales against the person and sofa in the room preview.</div></section>',
+        '<div class="asma-field"><label class="asma-field-title" for="asma-order-quantity">Order Quantity</label><div class="asma-quantity-control"><button type="button" id="asma-quantity-minus" aria-label="Decrease quantity">−</button><input id="asma-order-quantity" type="number" min="1" max="10" value="1"><button type="button" id="asma-quantity-plus" aria-label="Increase quantity">+</button></div></div>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
         '<button class="action-button buy-button asma-order-disabled" id="asma-buy-now" type="button" disabled>BUY IT NOW — ORDER ON WHATSAPP</button>',
@@ -141,6 +143,8 @@
     const customSizeBox = document.getElementById("asma-custom-size");
     const customWidthInput = document.getElementById("asma-custom-width");
     const customHeightInput = document.getElementById("asma-custom-height");
+    const customUnitSelect = document.getElementById("asma-custom-unit");
+    const orderQuantityInput = document.getElementById("asma-order-quantity");
     const colourBox = document.getElementById("asma-colours");
     const pieceSelect = document.getElementById("asma-pieces");
     const pieceButtons = document.getElementById("asma-piece-buttons");
@@ -269,6 +273,17 @@
         }
     }
 
+    function dimensionInches(value) {
+        return customUnitSelect && customUnitSelect.value === "cm" ? Number(value) / 2.54 : Number(value);
+    }
+
+    function getOrderQuantity() {
+        const value = Math.round(Number(orderQuantityInput && orderQuantityInput.value) || 1);
+        const safe = Math.min(10, Math.max(1, value));
+        if (orderQuantityInput) orderQuantityInput.value = String(safe);
+        return safe;
+    }
+
     function updateArtworkPreview() {
         if (!artworkPreviewImage || !artworkDimensions || !artworkStage) return;
         const colourAssets = {
@@ -281,8 +296,10 @@
         let heightInches;
         if (customSizeActive) {
             const width = Number(customWidthInput.value);
-            heightInches = Number(customHeightInput.value);
-            artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (heightInches > 0 ? heightInches : "—") + " inches";
+            const height = Number(customHeightInput.value);
+            heightInches = dimensionInches(height);
+            const unit = customUnitSelect.value === "cm" ? "cm" : "inches";
+            artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (height > 0 ? height : "—") + " " + unit;
         } else {
             heightInches = Number(selectedSize);
             artworkDimensions.textContent = selectedSize + " × " + selectedSize + " inches";
@@ -291,7 +308,7 @@
         const visualHeight = Math.max(4.68, Math.min(46.8, safeHeight * 0.78));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         const measureLabel = document.getElementById("asma-art-measure-label");
-        if (measureLabel) measureLabel.textContent = (Number.isFinite(heightInches) && heightInches > 0 ? heightInches : "Enter height") + " inches";
+        if (measureLabel) measureLabel.textContent = customSizeActive ? (customHeightInput.value || "Enter height") + " " + (customUnitSelect.value === "cm" ? "cm" : "inches") : heightInches + " inches";
     }
 
     function getPrice() {
@@ -335,8 +352,8 @@
         const price = getPrice();
         const customMin = config.customSize ? config.customSize.minimumInches : 6;
         const customMax = config.customSize ? config.customSize.maximumInches : 60;
-        const width = Number(customWidthInput.value);
-        const height = Number(customHeightInput.value);
+        const width = dimensionInches(customWidthInput.value);
+        const height = dimensionInches(customHeightInput.value);
         const customDimensionsValid = !customSizeActive || (width >= customMin && width <= customMax && height >= customMin && height <= customMax);
         currentPrice = price ? price.current : null;
         if (price) {
@@ -352,16 +369,21 @@
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
         const canOrder = match && customDimensionsValid && (!!price || customSizeActive);
-        addButton.disabled = !canOrder;
+        addButton.disabled = !match || !customDimensionsValid;
         addButton.classList.toggle("asma-order-disabled", addButton.disabled);
         buyButton.disabled = !canOrder;
         buyButton.classList.toggle("asma-order-disabled", !canOrder);
     }
 
     searchInput.addEventListener("input", renderNames);
-    [customWidthInput, customHeightInput].forEach(function (input) {
+    [customWidthInput, customHeightInput, customUnitSelect].forEach(function (input) {
         input.addEventListener("input", function () { updateArtworkPreview(); updatePriceAndValidity(); });
     });
+    orderQuantityInput.addEventListener("change", function () { getOrderQuantity(); updatePriceAndValidity(); });
+    orderQuantityInput.addEventListener("input", updatePriceAndValidity);
+    document.getElementById("asma-quantity-minus").addEventListener("click", function () { orderQuantityInput.value = String(Math.max(1, getOrderQuantity() - 1)); updatePriceAndValidity(); });
+    document.getElementById("asma-quantity-plus").addEventListener("click", function () { orderQuantityInput.value = String(Math.min(10, getOrderQuantity() + 1)); updatePriceAndValidity(); });
+
     pieceSelect.addEventListener("change", function () {
         updateSelection();
     });
@@ -380,9 +402,10 @@
             productName: product.name,
             sku: product.sku,
             size: customSizeActive
-                ? "Custom size: " + customWidthInput.value + " x " + customHeightInput.value + " inches"
+                ? "Custom size: " + customWidthInput.value + " x " + customHeightInput.value + " " + (customUnitSelect.value === "cm" ? "cm" : "inches")
                 : selectedSize + " x " + selectedSize + " inches",
             customSize: customSizeActive,
+            orderQuantity: getOrderQuantity(),
             colour: selectedColour.label,
             pieces: Number(pieceSelect.value),
             selectedNames: selectedNameLines(),
@@ -402,7 +425,7 @@
             name: product.name,
             price: currentPrice,
             image: product.image,
-            quantity: Number(document.getElementById("quantity")?.value || 1),
+            quantity: details.orderQuantity,
             customSize: details.size + " • " + details.pieces + " pieces • " + details.colour,
             productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(product.id),
             customDetails: null,
@@ -411,7 +434,7 @@
     }
     function buyOnWhatsApp() {
         const details = orderDetails();
-        const orderQuantity = Number(document.getElementById("quantity")?.value || 1);
+        const orderQuantity = details.orderQuantity;
         let message = "Assalam-o-Alaikum HOTANI ACRYLIC STORE!\n\nI would like to order:\n";
         message += "Product: " + product.name + "\nSKU: " + product.sku + "\n";
         message += "Size: " + details.size + "\nColour: " + details.colour + "\nPieces: " + details.pieces + "\nOrder quantity: " + orderQuantity + "\n";
