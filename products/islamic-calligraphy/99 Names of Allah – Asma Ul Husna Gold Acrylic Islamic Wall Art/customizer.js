@@ -148,6 +148,7 @@
 
     style.textContent += ".asma-art-overlay-wrap{top:var(--asma-art-top,18%);z-index:4;max-height:72%}.asma-art-measure{top:var(--asma-art-top,18%);z-index:5;min-height:10%;border-left:2px solid #49351c}.asma-art-measure-label{top:var(--asma-art-top,18%);z-index:6;border:1px solid #d7c6a5}.asma-person-measure{position:absolute;left:7.5%;top:25%;height:55%;border-left:2px solid #49351c;z-index:3}.asma-person-measure-label{position:absolute;left:4%;top:23%;z-index:6;padding:3px 6px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-sofa-measure{position:absolute;left:30%;width:43%;bottom:13%;border-top:2px solid #49351c;z-index:3}.asma-sofa-measure-label{position:absolute;left:48%;bottom:8%;z-index:6;transform:translateX(-50%);padding:3px 7px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-price-old{color:#8c8173;text-decoration:line-through;font-size:15px;margin-right:10px}.asma-price-sale{color:#30200f;font-size:24px}.asma-price-off{margin-left:9px;padding:4px 7px;background:#d9f0d5;color:#236331;border-radius:4px;font-size:11px;font-weight:800}.asma-choice{min-width:100px;min-height:44px;border:1px solid #c9b184;border-radius:5px;font-weight:600}.asma-choice.is-active{border:2px solid #3b2a16;background:#fff0c8}.asma-field-title{font-weight:700;color:#4e3a20}";
 
+    style.textContent += ".asma-dimension-controls{display:none;margin:12px 0 0;padding:12px 14px;background:#fffdf8;border:1px solid #e4d8c2;border-radius:6px}.asma-dimension-controls .asma-field{margin:8px 0 14px}.asma-dimension-controls .asma-field:last-child{margin-bottom:4px}.asma-dimension-controls .asma-field-title{display:block;margin-bottom:9px}.asma-dimension-controls .asma-options{display:flex;flex-wrap:wrap;gap:8px}.asma-dimension-controls .asma-choice{min-width:72px;padding:9px 12px}.asma-dimension-controls .asma-colour-choice{min-width:38px;padding:3px}.asma-dimension-controls .asma-custom-size{max-width:100%}@media(max-width:700px){.asma-dimension-controls{padding:10px}.asma-dimension-controls .asma-choice{min-width:64px;padding:8px 10px}.asma-dimension-controls .asma-field{margin:8px 0 12px}}";
     const gallery = root.querySelector(".gallery-main");
     const info = root.querySelector(".product-info");
     if (!gallery || !info) return;
@@ -267,12 +268,14 @@
             dimensionThumb.addEventListener("click", function () {
                 livePreview.style.display = "block";
                 mainImage.style.display = "none";
+                if (typeof showDimensionControls === "function") showDimensionControls();
                 thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.toggle("active", item === dimensionThumb); });
             });
             thumbBox.querySelectorAll(".thumb:not(.asma-dimension-thumb)").forEach(function(item) {
                 item.addEventListener("click", function () {
                     livePreview.style.display = "none";
                     mainImage.style.display = "block";
+                    if (typeof restoreDimensionControls === "function") restoreDimensionControls();
                 });
             });
         }
@@ -304,6 +307,30 @@
     const artworkPreviewImage = document.getElementById("asma-art-preview-image");
     const artworkDimensions = document.getElementById("asma-art-dimensions");
     const artworkStage = root.querySelector(".asma-art-stage");
+    const colourField = colourBox ? colourBox.closest(".asma-field") : null;
+    const sizeField = sizeBox ? sizeBox.closest(".asma-field") : null;
+    const dimensionControls = document.createElement("div");
+    dimensionControls.className = "asma-dimension-controls";
+    dimensionControls.style.display = "none";
+    let showDimensionControls = function () {};
+    let restoreDimensionControls = function () {};
+    if (livePreview && artworkStage && colourField && sizeField) {
+        const colourMarker = document.createComment("HOTANI colour field position");
+        const sizeMarker = document.createComment("HOTANI size field position");
+        colourField.parentNode.insertBefore(colourMarker, colourField);
+        sizeField.parentNode.insertBefore(sizeMarker, sizeField);
+        livePreview.appendChild(dimensionControls);
+        showDimensionControls = function () {
+            dimensionControls.appendChild(colourField);
+            dimensionControls.appendChild(sizeField);
+            dimensionControls.style.display = "block";
+        };
+        restoreDimensionControls = function () {
+            if (colourMarker.parentNode) colourMarker.parentNode.insertBefore(colourField, colourMarker.nextSibling);
+            if (sizeMarker.parentNode) sizeMarker.parentNode.insertBefore(sizeField, sizeMarker.nextSibling);
+            dimensionControls.style.display = "none";
+        };
+    }
 
     config.sizes.forEach(function (size) {
         const button = document.createElement("button");
