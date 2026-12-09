@@ -44,13 +44,15 @@
         "@media(max-width:700px){.asma-name-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:310px}.asma-name-tile{min-height:72px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:9px}.asma-field{margin:15px 0}}"
     ].join("");
     document.head.appendChild(style);
+    style.textContent += ".asma-art-overlay-wrap{top:var(--asma-art-top,18%);z-index:4;max-height:72%}.asma-art-measure{top:var(--asma-art-top,18%);z-index:5;min-height:10%;border-left:2px solid #49351c}.asma-art-measure-label{top:var(--asma-art-top,18%);z-index:6;border:1px solid #d7c6a5}.asma-person-measure{position:absolute;left:7.5%;top:25%;height:55%;border-left:2px solid #49351c;z-index:3}.asma-person-measure-label{position:absolute;left:4%;top:23%;z-index:6;padding:3px 6px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-sofa-measure{position:absolute;left:30%;width:43%;bottom:13%;border-top:2px solid #49351c;z-index:3}.asma-sofa-measure-label{position:absolute;left:48%;bottom:8%;z-index:6;transform:translateX(-50%);padding:3px 7px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-price-old{color:#8c8173;text-decoration:line-through;font-size:15px;margin-right:10px}.asma-price-sale{color:#30200f;font-size:24px}.asma-price-off{margin-left:9px;padding:4px 7px;background:#d9f0d5;color:#236331;border-radius:4px;font-size:11px;font-weight:800}.asma-choice{min-width:100px;min-height:44px;border:1px solid #c9b184;border-radius:5px;font-weight:600}.asma-choice.is-active{border:2px solid #3b2a16;background:#fff0c8}.asma-field-title{font-weight:700;color:#4e3a20}";
 
     const gallery = root.querySelector(".gallery-main");
     const info = root.querySelector(".product-info");
     if (!gallery || !info) return;
 
     const assetBase = "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/";
-    const imagePaths = Array.from(new Set([product.image].concat(product.images || [])));
+    const dimensionImagePath = assetBase + "99 Name of Allah.jpg";
+    const imagePaths = Array.from(new Set([product.image].concat(product.images || [], [dimensionImagePath])));
     const mainImage = gallery.querySelector("#main-product-image");
     if (mainImage) {
         mainImage.src = "../" + imagePaths[0];
@@ -79,6 +81,7 @@
         });
     }
 
+    if (gallery && thumbBox && imagePaths.length > 1) { gallery.style.position = "relative"; const nav = document.createElement("div"); nav.className = "asma-gallery-nav"; nav.innerHTML = '<button type="button" data-step="-1" aria-label="Previous image">‹</button><button type="button" data-step="1" aria-label="Next image">›</button>'; gallery.appendChild(nav); nav.querySelectorAll("button").forEach(function(btn){ btn.style.cssText="pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;color:#49351c;font-size:25px;cursor:pointer"; btn.addEventListener("click",function(){ const items=Array.from(thumbBox.querySelectorAll(".thumb")); const active=items.findIndex(function(x){return x.classList.contains("active")}); const step=Number(btn.dataset.step); items[(active+step+items.length)%items.length].click(); }); }); nav.style.cssText="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none;z-index:8"; nav.querySelectorAll("button").forEach(function(btn){btn.style.pointerEvents="auto"}); }
     const lightbox = document.createElement("div");
     lightbox.className = "asma-lightbox";
     lightbox.innerHTML = '<button type="button" aria-label="Close image">×</button><img alt="Product image enlarged">';
@@ -149,7 +152,8 @@
         livePreview.querySelector(".asma-art-dimensions").style.display = "none";
         livePreview.querySelector(".asma-art-note").style.display = "none";
         gallery.insertBefore(livePreview, mainImage);
-        mainImage.style.display = "none";
+        mainImage.style.display = "block";
+        livePreview.style.display = "none";
         const dimensionThumb = document.createElement("button");
         dimensionThumb.type = "button";
         dimensionThumb.className = "thumb active asma-dimension-thumb";
@@ -157,7 +161,7 @@
         dimensionThumb.innerHTML = '<span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:10px;color:#4a3215;background:#fff8e8">Dimensions</span>';
         if (thumbBox) {
             thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.remove("active"); });
-            thumbBox.insertBefore(dimensionThumb, thumbBox.firstChild);
+            thumbBox.appendChild(dimensionThumb);
             dimensionThumb.addEventListener("click", function () {
                 livePreview.style.display = "block";
                 mainImage.style.display = "none";
@@ -242,6 +246,7 @@
             colourBox.querySelectorAll("button").forEach(function (item) {
                 item.classList.toggle("is-active", item === button);
             });
+            if (livePreview && mainImage) { livePreview.style.display = "block"; mainImage.style.display = "none"; if (thumbBox) thumbBox.querySelectorAll(".thumb").forEach(function(item) { item.classList.toggle("active", item.classList.contains("asma-dimension-thumb")); }); }
         });
         colourBox.appendChild(button);
     });
@@ -345,8 +350,9 @@
             artworkDimensions.textContent = selectedSize + '" height';
         }
         const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 12;
-        const visualHeight = Math.max(4.68, Math.min(46.8, safeHeight * 0.78));
+        const visualHeight = Math.max(10, Math.min(38, 10 + ((safeHeight - 12) / 48) * 28));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
+        artworkStage.style.setProperty("--asma-art-top", "18%");
         const measureLabel = document.getElementById("asma-art-measure-label");
         if (measureLabel) measureLabel.textContent = customSizeActive ? (customHeightInput.value || "Enter height") + " " + (customUnitSelect.value === "cm" ? "cm" : "inches") : heightInches + '"';
     }
@@ -397,7 +403,7 @@
         const customDimensionsValid = !customSizeActive || (width >= customMin && width <= customMax && height >= customMin && height <= customMax);
         currentPrice = price ? price.current : null;
         if (price) {
-            priceText.textContent = formatMoney(price.current);
+            priceText.innerHTML = price.original ? '<span class="asma-price-old">' + formatMoney(price.original) + '</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong><span class="asma-price-off">25% OFF</span>' : '<strong class="asma-price-sale">' + formatMoney(price.current) + '</strong>';
             priceNote.textContent = price.original
                 ? "Original price: " + formatMoney(price.original) + " • Sale price: " + formatMoney(price.current)
                 : "Configured price for " + selectedSize + " x " + selectedSize + " inches (" + pieceSelect.value + " piece(s)).";
