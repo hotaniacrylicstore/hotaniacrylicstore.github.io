@@ -6,12 +6,12 @@
 (function () {
     "use strict";
 
-    const sizes = ["12", "18", "30"];
+    const sizes = ["12x24", "18x36", "24x48"];
     const quantities = Array.from({ length: 15 }, (_, index) => String(index + 1));
     const basePrices = {
-        "12": { originalPrice: 2000, salePrice: 1500 },
-        "18": { originalPrice: 4500, salePrice: 3375 },
-        "30": { originalPrice: 12500, salePrice: 9375 }
+        "12x24": { originalPrice: 4000, salePrice: 3000 },
+        "18x36": { originalPrice: 9000, salePrice: 6750 },
+        "24x48": { originalPrice: 16000, salePrice: 12000 }
     };
     const pricing = {};
 
@@ -39,7 +39,7 @@
             "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image1.jpg",
             "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image2.jpg"
         ],
-        sizes: ["12 Inch", "18 Inch", "30 Inch"],
+        sizes: ["12 × 24 Inch", "18 × 36 Inch", "24 × 48 Inch"],
         stock: "Made to order",
         asmaUlHusnaCustomizer: {
             enabled: true,
