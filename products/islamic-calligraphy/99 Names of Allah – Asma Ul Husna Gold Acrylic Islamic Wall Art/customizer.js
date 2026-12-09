@@ -43,6 +43,26 @@
         ".asma-lightbox.is-open{display:flex}.asma-lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.asma-lightbox button{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}",
         "@media(max-width:700px){.asma-name-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:310px}.asma-name-tile{min-height:72px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:9px}.asma-field{margin:15px 0}}"
     ].join("");
+
+    // Keep the artwork measurement line outside the artwork at every size.
+    style.textContent += `
+      #product-details .asma-art-measure {
+        left: 70% !important;
+        z-index: 7 !important;
+      }
+      #product-details .asma-art-measure-label {
+        left: calc(70% + 10px) !important;
+        z-index: 8 !important;
+      }
+      @media (max-width: 700px) {
+        #product-details .asma-art-measure {
+          left: 73% !important;
+        }
+        #product-details .asma-art-measure-label {
+          left: calc(73% + 8px) !important;
+        }
+      }
+    `;
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
