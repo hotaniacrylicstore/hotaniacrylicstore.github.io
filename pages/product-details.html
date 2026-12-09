@@ -571,7 +571,7 @@ const schema = {
 "@context": "https://schema.org/", "@type": "Product", "name": product.name,
 "image": productImages, "description": seoDescription,
 "brand": { "@type": "Brand", "name": "HOTANI ACRYLIC STORE" },
-"offers": { "@type": "Offer", "url": window.location.href, "priceCurrency": "PKR", "price": basePrice.toString(), "availability": "https://schema.org/InStock" }
+"offers": { "@type": "Offer", "url": window.location.href, "priceCurrency": "PKR", "price": product.asmaUlHusnaCustomizer ? undefined : basePrice.toString(), "availability": "https://schema.org/InStock" }
 };
 const schemaScript = document.createElement("script");
 schemaScript.type = "application/ld+json"; schemaScript.textContent = JSON.stringify(schema); document.head.appendChild(schemaScript);
