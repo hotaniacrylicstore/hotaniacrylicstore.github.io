@@ -8,10 +8,11 @@
 
     const sizes = ["12", "18", "30"];
     const quantities = Array.from({ length: 15 }, (_, index) => String(index + 1));
+    // Prices remain unset until the store owner confirms production rates.
     const basePrices = {
-        "12": { originalPrice: 2000, salePrice: 1500 },
-        "18": { originalPrice: 4500, salePrice: 3375 },
-        "30": { originalPrice: 12500, salePrice: 9375 }
+        "12": { originalPrice: null, salePrice: null },
+        "18": { originalPrice: null, salePrice: null },
+        "30": { originalPrice: null, salePrice: null }
     };
     const pricing = {};
 
@@ -30,7 +31,7 @@
         sku: "HOTANI-IC-AN001",
         name: "99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art",
         category: "islamic-calligraphy",
-        description: "Personalize your Asma Ul Husna wall art by choosing the size, acrylic colour, number of pieces and the 99 Names of Allah.",
+        description: "A premium Asma Ul Husna wall art set, made to order in your selected acrylic finish. Choose the number of names, select individual names, and pick a standard or custom dimension.",
         price: 0,
         offerPrice: 0,
         badge: "",
@@ -47,13 +48,14 @@
             enabled: true,
             sizes: sizes,
             colors: [
-                { id: "gold", label: "Gold", hex: "#c49a45" },
-                { id: "silver", label: "Silver", hex: "#bfc3c7" },
-                { id: "black", label: "Black", hex: "#222222" }
+                { id: "gold", label: "Gold Acrylic", hex: "#c49a45" },
+                { id: "silver", label: "Silver Acrylic", hex: "#bfc3c7" },
+                { id: "black", label: "Black Painted", hex: "#222222" }
             ],
             minimumPieces: 1,
             maximumPieces: 15,
-            customSize: { enabled: true, minimumInches: 6, maximumInches: 60, quoteOnly: true },
+            orderQuantity: { minimum: 1, maximum: 10 },
+            customSize: { enabled: true, minimumInches: 6, maximumInches: 60, quoteOnly: true, units: ["inches", "cm"] },
             pricing: pricing
         }
     };
