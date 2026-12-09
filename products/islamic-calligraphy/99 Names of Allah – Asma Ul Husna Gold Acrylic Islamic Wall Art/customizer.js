@@ -140,6 +140,43 @@
         '</div>'
     ].join("");
 
+    // Put the live dimension visual in the main product gallery, as in the reference.
+    const livePreview = info.querySelector(".asma-art-preview");
+    if (livePreview && gallery && mainImage) {
+        livePreview.classList.add("asma-gallery-dimension-preview");
+        livePreview.style.display = "block";
+        livePreview.style.margin = "0";
+        livePreview.style.padding = "0";
+        livePreview.style.border = "0";
+        livePreview.style.background = "transparent";
+        livePreview.style.borderRadius = "0";
+        livePreview.querySelector(".asma-art-preview-title").style.display = "none";
+        livePreview.querySelector(".asma-art-dimensions").style.display = "none";
+        livePreview.querySelector(".asma-art-note").style.display = "none";
+        gallery.insertBefore(livePreview, mainImage);
+        mainImage.style.display = "none";
+        const dimensionThumb = document.createElement("button");
+        dimensionThumb.type = "button";
+        dimensionThumb.className = "thumb active asma-dimension-thumb";
+        dimensionThumb.setAttribute("aria-label", "Show live dimensions preview");
+        dimensionThumb.innerHTML = '<span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:10px;color:#4a3215;background:#fff8e8">Dimensions</span>';
+        if (thumbBox) {
+            thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.remove("active"); });
+            thumbBox.insertBefore(dimensionThumb, thumbBox.firstChild);
+            dimensionThumb.addEventListener("click", function () {
+                livePreview.style.display = "block";
+                mainImage.style.display = "none";
+                thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.toggle("active", item === dimensionThumb); });
+            });
+            thumbBox.querySelectorAll(".thumb:not(.asma-dimension-thumb)").forEach(function(item) {
+                item.addEventListener("click", function () {
+                    livePreview.style.display = "none";
+                    mainImage.style.display = "block";
+                });
+            });
+        }
+    }
+
     let selectedSize = config.sizes[0];
     let customSizeActive = false;
     let selectedColour = config.colors[0];
