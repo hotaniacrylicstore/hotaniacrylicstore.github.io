@@ -30,6 +30,7 @@
         ".asma-name-en{font-size:12px;color:#555}.asma-price-box{border:1px solid #e8e1d7;background:#fbf9f6;padding:14px;border-radius:6px;margin:18px 0}",
         ".asma-price-value{font-size:23px;font-weight:700;color:#b38b59}.asma-price-note{font-size:12px;color:#777;margin-top:5px}",
         ".asma-match{font-size:12px;margin-top:8px;color:#8a5b22}.asma-match.is-valid{color:#277447}",
+        ".asma-selected-preview{font-size:12px;line-height:1.7;color:#5f513f;margin-top:8px;padding:8px;background:#fbf8f3;border-radius:4px;white-space:pre-line}",
         ".asma-clear{border:0;background:none;color:#8b673b;text-decoration:underline;cursor:pointer;padding:0;font:inherit;font-size:12px}",
         ".asma-order-disabled{opacity:.5;cursor:not-allowed!important}",
         ".asma-gallery-main{cursor:zoom-in}.asma-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}",
@@ -113,7 +114,7 @@
         '<div class="asma-field"><span class="asma-field-title">Choose the 99 Names of Allah</span>',
         '<div class="asma-name-panel"><div class="asma-name-summary"><span id="asma-selected-count">0 selected</span><button class="asma-clear" id="asma-clear" type="button">Clear selection</button></div>',
         '<input class="asma-search" id="asma-search" type="search" placeholder="Search Arabic name or English transliteration…" aria-label="Search the 99 Names of Allah">',
-        '<div class="asma-match" id="asma-match" aria-live="polite">Select the same number of names as pieces.</div>',
+        '<div class="asma-match" id="asma-match" aria-live="polite">Select the same number of names as pieces.</div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div>',
         '<div class="asma-name-list" id="asma-name-list"></div></div></div>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
@@ -132,6 +133,7 @@
     const searchInput = document.getElementById("asma-search");
     const countText = document.getElementById("asma-selected-count");
     const matchText = document.getElementById("asma-match");
+    const selectedPreview = document.getElementById("asma-selected-preview");
     const priceText = document.getElementById("asma-price");
     const priceNote = document.getElementById("asma-price-note");
     const addButton = document.getElementById("asma-add-cart");
@@ -186,6 +188,11 @@
             checkbox.type = "checkbox";
             checkbox.checked = selectedNames.has(item.number);
             checkbox.addEventListener("change", function () {
+                if (checkbox.checked && selectedNames.size >= Number(pieceSelect.value)) {
+                    checkbox.checked = false;
+                    matchText.textContent = "You can select only " + pieceSelect.value + " name(s) for this order.";
+                    return;
+                }
                 if (checkbox.checked) selectedNames.add(item.number);
                 else selectedNames.delete(item.number);
                 updateSelection();
@@ -239,6 +246,12 @@
             ? "Selection complete — " + count + " names for " + required + " pieces."
             : "Select exactly " + required + " names. " + Math.max(0, required - count) + " more needed.";
         matchText.classList.toggle("is-valid", matches);
+        if (selectedPreview) {
+            const selected = names.filter(function (item) { return selectedNames.has(item.number); });
+            selectedPreview.textContent = selected.length
+                ? selected.map(function (item) { return item.number + ". " + item.arabic + " — " + item.transliteration; }).join("\n")
+                : "Your selected names will appear here.";
+        }
         updatePriceAndValidity();
     }
     function updatePriceAndValidity() {
