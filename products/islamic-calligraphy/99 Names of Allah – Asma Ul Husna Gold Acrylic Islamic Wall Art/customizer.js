@@ -17,8 +17,8 @@
         ".asma-customizer{margin-top:18px;color:#292929}",
         ".asma-field{margin:17px 0}.asma-field-title{display:block;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#70757a;margin:0 0 10px}",
         ".asma-options{display:flex;flex-wrap:wrap;gap:9px}",
-        ".asma-choice{border:1px solid #e1ddd6;background:#fff;border-radius:0;padding:10px 16px;cursor:pointer;font:inherit;font-size:13px;min-width:86px}",
-        ".asma-choice.is-active{border:2px solid #252525;background:#fff;font-weight:600;padding:9px 15px}",
+        ".asma-choice{border:1px solid #cfae70;background:#fffdf7;color:#463318;border-radius:4px;padding:11px 16px;cursor:pointer;font:inherit;font-size:13px;min-width:86px}",
+        ".asma-choice.is-active{border:2px solid #8b5b13;background:#ffedc0;color:#35230e;font-weight:700;padding:10px 15px}",
         ".asma-colour-dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:8px;border:1px solid #aaa}",
         ".asma-piece-select{display:none}.asma-search{width:calc(100% - 92px);padding:10px;border:1px solid #e1dfda;border-radius:0;background:#fff;font:inherit;min-width:0}",
         ".asma-name-panel{border:0;padding:0;background:#fff}",
@@ -352,7 +352,7 @@
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
         const canOrder = match && customDimensionsValid && (!!price || customSizeActive);
-        addButton.disabled = !match || !price;
+        addButton.disabled = !canOrder;
         addButton.classList.toggle("asma-order-disabled", addButton.disabled);
         buyButton.disabled = !canOrder;
         buyButton.classList.toggle("asma-order-disabled", !canOrder);
@@ -394,13 +394,15 @@
     function addToCart() {
         const details = orderDetails();
         const nameText = details.selectedNames.join("\n");
+        if (!details.salePrice) { buyOnWhatsApp(); return; }
+        if (typeof window.HOTANI_ADD_TO_CART !== "function") { alert("Cart is currently unavailable. Please use WhatsApp ordering."); return; }
         window.HOTANI_ADD_TO_CART({
             id: product.id + "-" + Date.now(),
             productId: product.id,
             name: product.name,
             price: currentPrice,
             image: product.image,
-            quantity: 1,
+            quantity: Number(document.getElementById("quantity")?.value || 1),
             customSize: details.size + " • " + details.pieces + " pieces • " + details.colour,
             productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(product.id),
             customDetails: null,
@@ -409,13 +411,14 @@
     }
     function buyOnWhatsApp() {
         const details = orderDetails();
+        const orderQuantity = Number(document.getElementById("quantity")?.value || 1);
         let message = "Assalam-o-Alaikum HOTANI ACRYLIC STORE!\n\nI would like to order:\n";
         message += "Product: " + product.name + "\nSKU: " + product.sku + "\n";
-        message += "Size: " + details.size + "\nColour: " + details.colour + "\nPieces: " + details.pieces + "\n";
+        message += "Size: " + details.size + "\nColour: " + details.colour + "\nPieces: " + details.pieces + "\nOrder quantity: " + orderQuantity + "\n";
         message += "Selected Names of Allah (" + details.selectedNames.length + "):\n" + details.selectedNames.join("\n") + "\n";
         message += customSizeActive
             ? "Price: Please provide a quotation for this custom size.\n"
-            : "Total: " + formatMoney(currentPrice) + "\n";
+            : "Unit price: " + formatMoney(currentPrice) + "\nTotal: " + formatMoney(currentPrice * orderQuantity) + "\n";
         message += "Product Link: " + window.location.href + "\n\nPlease confirm my order. JazakAllah.";
         window.open("https://wa.me/923336461771?text=" + encodeURIComponent(message), "_blank");
     }
