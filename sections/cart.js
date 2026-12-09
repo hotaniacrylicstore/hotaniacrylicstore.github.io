@@ -570,7 +570,18 @@
 
             message += "Total: " + formatPrice(total) + "\n";
 
-            if (item.customOptions && item.productId === "asma-ul-husna-99-names") {\n                const options = item.customOptions;\n                const selected = Array.isArray(options.selectedNames) ? options.selectedNames : [];\n                message += "\\nCUSTOM PRODUCT OPTIONS:\\n";\n                message += "SKU: " + (options.sku || "HOTANI-IC-AN001") + "\\n";\n                message += "Size: " + (options.size || "Not specified") + "\\n";\n                message += "Colour: " + (options.colour || "Not specified") + "\\n";\n                message += "Pieces: " + (options.pieces || selected.length) + "\\n";\n                message += "Selected Names of Allah (" + selected.length + "):\\n" + selected.join("\\n") + "\\n";\n            }\n\n            /* PERSONALISATION DETAILS */
+            if (item.customOptions && item.productId === "asma-ul-husna-99-names") {
+                const options = item.customOptions;
+                const selected = Array.isArray(options.selectedNames) ? options.selectedNames : [];
+                message += "\nCUSTOM PRODUCT OPTIONS:\n";
+                message += "SKU: " + (options.sku || "HOTANI-IC-AN001") + "\n";
+                message += "Size: " + (options.size || "Not specified") + "\n";
+                message += "Colour: " + (options.colour || "Not specified") + "\n";
+                message += "Pieces: " + (options.pieces || selected.length) + "\n";
+                message += "Selected Names of Allah (" + selected.length + "):\n" + selected.join("\n") + "\n";
+            }
+
+            /* PERSONALISATION DETAILS */
 
             const personalisation = getPersonalisation(item);
 
