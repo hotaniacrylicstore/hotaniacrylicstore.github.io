@@ -198,6 +198,24 @@
         countElement.textContent = count;
     }
 
+    /* RENDER PRODUCT-SPECIFIC CUSTOM OPTIONS */
+    function renderCustomOptions(item) {
+        const options = item.customOptions;
+        if (!options || item.productId !== "asma-ul-husna-99-names") return "";
+        const selected = Array.isArray(options.selectedNames) ? options.selectedNames : [];
+        return `
+            <div class="cart-personalisation">
+                <strong>Custom order:</strong>
+                <p>SKU: ${escapeHTML(options.sku || "HOTANI-IC-AN001")}</p>
+                <p>Size: ${escapeHTML(options.size || "")}</p>
+                <p>Colour: ${escapeHTML(options.colour || "")}</p>
+                <p>Pieces: ${escapeHTML(options.pieces || "")}</p>
+                <p>Selected Names (${selected.length}):</p>
+                <p>${selected.map(escapeHTML).join("<br>")}</p>
+            </div>
+        `;
+    }
+
     /* RENDER CART ITEMS */
 
     function renderCart() {
@@ -275,6 +293,8 @@
                                 ${customSizeHTML}
 
                                 ${personalisationHTML}
+
+                                ${renderCustomOptions(item)}
 
                                 <div class="cart-item-actions">
 
@@ -550,7 +570,7 @@
 
             message += "Total: " + formatPrice(total) + "\n";
 
-            /* PERSONALISATION DETAILS */
+            if (item.customOptions && item.productId === "asma-ul-husna-99-names") {\n                const options = item.customOptions;\n                const selected = Array.isArray(options.selectedNames) ? options.selectedNames : [];\n                message += "\\nCUSTOM PRODUCT OPTIONS:\\n";\n                message += "SKU: " + (options.sku || "HOTANI-IC-AN001") + "\\n";\n                message += "Size: " + (options.size || "Not specified") + "\\n";\n                message += "Colour: " + (options.colour || "Not specified") + "\\n";\n                message += "Pieces: " + (options.pieces || selected.length) + "\\n";\n                message += "Selected Names of Allah (" + selected.length + "):\\n" + selected.join("\\n") + "\\n";\n            }\n\n            /* PERSONALISATION DETAILS */
 
             const personalisation = getPersonalisation(item);
 
