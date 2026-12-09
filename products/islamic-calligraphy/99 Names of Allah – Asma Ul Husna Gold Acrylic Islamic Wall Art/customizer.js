@@ -150,7 +150,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "asma-choice";
-        button.textContent = size + String.fromCharCode(34);
+        button.textContent = size + " × " + size + " Inch";
         button.addEventListener("click", function () {
             selectedSize = size;
             customSizeActive = false;
@@ -304,7 +304,7 @@
             priceText.textContent = formatMoney(price.current);
             priceNote.textContent = price.original
                 ? "Original price: " + formatMoney(price.original) + " • Sale price: " + formatMoney(price.current)
-                : "Configured price for " + selectedSize + " inches and " + pieceSelect.value + " piece(s).";
+                : "Configured price for " + selectedSize + " x " + selectedSize + " inches (" + pieceSelect.value + " piece(s)).";
         } else if (customSizeActive) {
             priceText.textContent = "Custom size — price on request";
             priceNote.textContent = "We will confirm the custom dimensions and send you a quotation on WhatsApp.";
@@ -341,7 +341,7 @@
             sku: product.sku,
             size: customSizeActive
                 ? "Custom size: " + customWidthInput.value + " x " + customHeightInput.value + " inches"
-                : selectedSize + " inches",
+                : selectedSize + " x " + selectedSize + " inches",
             customSize: customSizeActive,
             colour: selectedColour.label,
             pieces: Number(pieceSelect.value),
