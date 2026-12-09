@@ -403,10 +403,10 @@
         const customDimensionsValid = !customSizeActive || (width >= customMin && width <= customMax && height >= customMin && height <= customMax);
         currentPrice = price ? price.current : null;
         if (price) {
-            priceText.innerHTML = price.original ? '<span class="asma-price-old">' + formatMoney(price.original) + '</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong><span class="asma-price-off">25% OFF</span>' : '<strong class="asma-price-sale">' + formatMoney(price.current) + '</strong>';
-            priceNote.textContent = price.original
-                ? "Original price: " + formatMoney(price.original) + " • Sale price: " + formatMoney(price.current)
-                : "Configured price for " + selectedSize + " x " + selectedSize + " inches (" + pieceSelect.value + " piece(s)).";
+            priceText.innerHTML = price.original
+                ? '<div class="asma-price-line"><span class="asma-price-label">Original Price</span><del class="asma-price-old">' + formatMoney(price.original) + '</del></div><div class="asma-price-line asma-sale-line"><span class="asma-price-label">Sale Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong><span class="asma-price-off">25% OFF</span></div>'
+                : '<div class="asma-price-line asma-sale-line"><span class="asma-price-label">Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong></div>';
+            priceNote.textContent = selectedSize + '" size • ' + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") + (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
         } else if (customSizeActive) {
             priceText.textContent = "Custom size — price on request";
             priceNote.textContent = "We will confirm the custom dimensions and send you a quotation on WhatsApp.";
