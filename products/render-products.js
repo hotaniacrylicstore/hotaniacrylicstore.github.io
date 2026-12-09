@@ -148,6 +148,7 @@
 
         const pricing = getProductPricing(product);
 
+        const isAsmaCustomizer = Boolean(product.asmaUlHusnaCustomizer);
         const price = pricing.salePrice;
 
         const oldPrice = pricing.hasDiscount
@@ -182,10 +183,7 @@
                     </a>
 
                     <div class="product-price">
-                        ${oldPrice}
-                        <span class="sale-price">
-                            ${formatPrice(price)}
-                        </span>
+                        ${isAsmaCustomizer ? '<span class="sale-price">Price on request</span>' : oldPrice + '<span class="sale-price">' + formatPrice(price) + '</span>'}
                     </div>
 
                     <button
@@ -193,7 +191,7 @@
                         data-product-id="${escapeHTML(product.id)}"
                         type="button"
                     >
-                        Add to Cart
+                        ${isAsmaCustomizer ? "Choose Options" : "Add to Cart"}
                     </button>
 
                 </div>
@@ -444,6 +442,11 @@
         const product = window.HOTANI_GET_PRODUCT(productId);
 
         if (!product) return;
+
+        if (product.asmaUlHusnaCustomizer) {
+            window.location.href = getProductLink(product.id);
+            return;
+        }
 
         const pricing = getProductPricing(product);
 
