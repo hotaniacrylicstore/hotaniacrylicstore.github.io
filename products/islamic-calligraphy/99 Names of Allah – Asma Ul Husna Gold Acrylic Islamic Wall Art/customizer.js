@@ -299,11 +299,7 @@
             quantity: 1,
             customSize: details.size + " • " + details.pieces + " pieces • " + details.colour,
             productUrl: window.location.origin + "/pages/product-details.html?id=" + encodeURIComponent(product.id),
-            personalisation: {
-                name: "Colour: " + details.colour,
-                message: "Selected Names of Allah (" + details.selectedNames.length + "):\n" + nameText
-            },
-            customDetails: details,
+            customDetails: null,
             customOptions: details
         });
     }
