@@ -31,6 +31,7 @@
         ".asma-name-ar{font-size:18px;direction:rtl;line-height:1.55;color:#9b8b78;white-space:nowrap}.asma-name-tile.is-selected .asma-name-ar{color:#222}",
         ".asma-name-en{font-size:9px;line-height:1.25;text-transform:uppercase;color:#929292;letter-spacing:.02em}.asma-name-tile.is-selected .asma-name-en{color:#333}.asma-price-box{border:1px solid #e8e1d7;background:#fbf9f6;padding:14px;border-radius:6px;margin:18px 0}",
         ".asma-price-value{font-size:23px;font-weight:700;color:#b38b59}.asma-price-note{font-size:12px;color:#777;margin-top:5px}",
+        ".asma-custom-size{display:none;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.asma-custom-size.is-visible{display:grid}.asma-custom-size label{font-size:12px;color:#666}.asma-custom-size input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;margin-top:5px;font:inherit}",
         ".asma-match{font-size:12px;margin-top:8px;color:#8a5b22}.asma-match.is-valid{color:#277447}",
         ".asma-selected-preview{font-size:12px;line-height:1.7;color:#5f513f;margin-top:8px;padding:8px;background:#fbf8f3;border-radius:4px;white-space:pre-line}",
         ".asma-clear{border:0;background:none;color:#8b673b;text-decoration:underline;cursor:pointer;padding:0;font:inherit;font-size:12px}",
@@ -116,7 +117,7 @@
         '<div class="asma-name-panel"><div class="asma-name-search-row"><input class="asma-search" id="asma-search" type="search" placeholder="Search names" aria-label="Search the 99 Names of Allah"><button class="asma-clear" id="asma-clear" type="button">Clear all</button></div>',
         '<div class="asma-match" id="asma-match" aria-live="polite">Select the names you want on your product.</div>',
         '<div class="asma-name-list" id="asma-name-list"></div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div></div></div>',
-        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div></div>',
+        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width (inches)<input id="asma-custom-width" type="number" min="6" max="60" step="0.5" placeholder="Width"></label><label>Custom height (inches)<input id="asma-custom-height" type="number" min="6" max="60" step="0.5" placeholder="Height"></label></div></div>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
         '<button class="action-button buy-button asma-order-disabled" id="asma-buy-now" type="button" disabled>BUY IT NOW — ORDER ON WHATSAPP</button>',
@@ -124,10 +125,14 @@
     ].join("");
 
     let selectedSize = config.sizes[0];
+    let customSizeActive = false;
     let selectedColour = config.colors[0];
     let selectedNames = new Set();
     let currentPrice = null;
     const sizeBox = document.getElementById("asma-sizes");
+    const customSizeBox = document.getElementById("asma-custom-size");
+    const customWidthInput = document.getElementById("asma-custom-width");
+    const customHeightInput = document.getElementById("asma-custom-height");
     const colourBox = document.getElementById("asma-colours");
     const pieceSelect = document.getElementById("asma-pieces");
     const pieceButtons = document.getElementById("asma-piece-buttons");
@@ -148,6 +153,8 @@
         button.textContent = size + String.fromCharCode(34);
         button.addEventListener("click", function () {
             selectedSize = size;
+            customSizeActive = false;
+            customSizeBox.classList.remove("is-visible");
             sizeBox.querySelectorAll("button").forEach(function (item) {
                 item.classList.toggle("is-active", item === button);
             });
@@ -155,6 +162,18 @@
         });
         sizeBox.appendChild(button);
     });
+    const customSizeButton = document.createElement("button");
+    customSizeButton.type = "button";
+    customSizeButton.className = "asma-choice";
+    customSizeButton.textContent = "Custom Size";
+    customSizeButton.addEventListener("click", function () {
+        customSizeActive = true;
+        selectedSize = "custom";
+        sizeBox.querySelectorAll("button").forEach(function (item) { item.classList.toggle("is-active", item === customSizeButton); });
+        customSizeBox.classList.add("is-visible");
+        updatePriceAndValidity();
+    });
+    sizeBox.appendChild(customSizeButton);
     config.colors.forEach(function (colour) {
         const button = document.createElement("button");
         button.type = "button";
@@ -237,6 +256,7 @@
     }
 
     function getPrice() {
+        if (customSizeActive) return null;
         const row = config.pricing[selectedSize] && config.pricing[selectedSize][pieceSelect.value];
         if (!row) return null;
         const original = Number(row.originalPrice);
@@ -274,24 +294,35 @@
     function updatePriceAndValidity() {
         const match = selectedNames.size === Number(pieceSelect.value);
         const price = getPrice();
+        const customMin = config.customSize ? config.customSize.minimumInches : 6;
+        const customMax = config.customSize ? config.customSize.maximumInches : 60;
+        const width = Number(customWidthInput.value);
+        const height = Number(customHeightInput.value);
+        const customDimensionsValid = !customSizeActive || (width >= customMin && width <= customMax && height >= customMin && height <= customMax);
         currentPrice = price ? price.current : null;
         if (price) {
             priceText.textContent = formatMoney(price.current);
             priceNote.textContent = price.original
                 ? "Original price: " + formatMoney(price.original) + " • Sale price: " + formatMoney(price.current)
                 : "Configured price for " + selectedSize + " inches and " + pieceSelect.value + " piece(s).";
+        } else if (customSizeActive) {
+            priceText.textContent = "Custom size — price on request";
+            priceNote.textContent = "We will confirm the custom dimensions and send you a quotation on WhatsApp.";
         } else {
             priceText.textContent = "Price to be confirmed";
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
-        const enabled = match && !!price;
-        [addButton, buyButton].forEach(function (button) {
-            button.disabled = !enabled;
-            button.classList.toggle("asma-order-disabled", !enabled);
-        });
+        const canOrder = match && customDimensionsValid && (!!price || customSizeActive);
+        addButton.disabled = !match || !price;
+        addButton.classList.toggle("asma-order-disabled", addButton.disabled);
+        buyButton.disabled = !canOrder;
+        buyButton.classList.toggle("asma-order-disabled", !canOrder);
     }
 
     searchInput.addEventListener("input", renderNames);
+    [customWidthInput, customHeightInput].forEach(function (input) {
+        input.addEventListener("input", updatePriceAndValidity);
+    });
     pieceSelect.addEventListener("change", function () {
         updateSelection();
     });
@@ -308,7 +339,10 @@
             productId: product.id,
             productName: product.name,
             sku: product.sku,
-            size: selectedSize + " inches",
+            size: customSizeActive
+                ? "Custom size: " + customWidthInput.value + \" x \" + customHeightInput.value + " inches"
+                : selectedSize + " inches",
+            customSize: customSizeActive,
             colour: selectedColour.label,
             pieces: Number(pieceSelect.value),
             selectedNames: selectedNameLines(),
