@@ -149,6 +149,7 @@
     style.textContent += ".asma-art-overlay-wrap{top:var(--asma-art-top,18%);z-index:4;max-height:72%}.asma-art-measure{top:var(--asma-art-top,18%);z-index:5;min-height:10%;border-left:2px solid #49351c}.asma-art-measure-label{top:var(--asma-art-top,18%);z-index:6;border:1px solid #d7c6a5}.asma-person-measure{position:absolute;left:7.5%;top:25%;height:55%;border-left:2px solid #49351c;z-index:3}.asma-person-measure-label{position:absolute;left:4%;top:23%;z-index:6;padding:3px 6px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-sofa-measure{position:absolute;left:30%;width:43%;bottom:13%;border-top:2px solid #49351c;z-index:3}.asma-sofa-measure-label{position:absolute;left:48%;bottom:8%;z-index:6;transform:translateX(-50%);padding:3px 7px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-price-old{color:#8c8173;text-decoration:line-through;font-size:15px;margin-right:10px}.asma-price-sale{color:#30200f;font-size:24px}.asma-price-off{margin-left:9px;padding:4px 7px;background:#d9f0d5;color:#236331;border-radius:4px;font-size:11px;font-weight:800}.asma-choice{min-width:100px;min-height:44px;border:1px solid #c9b184;border-radius:5px;font-weight:600}.asma-choice.is-active{border:2px solid #3b2a16;background:#fff0c8}.asma-field-title{font-weight:700;color:#4e3a20}";
 
     style.textContent += ".asma-dimension-controls{display:none;margin:12px 0 0;padding:12px 14px;background:#fffdf8;border:1px solid #e4d8c2;border-radius:6px}.asma-dimension-controls .asma-field{margin:8px 0 14px}.asma-dimension-controls .asma-field:last-child{margin-bottom:4px}.asma-dimension-controls .asma-field-title{display:block;margin-bottom:9px}.asma-dimension-controls .asma-options{display:flex;flex-wrap:wrap;gap:8px}.asma-dimension-controls .asma-choice{min-width:72px;padding:9px 12px}.asma-dimension-controls .asma-colour-choice{min-width:38px;padding:3px}.asma-dimension-controls .asma-custom-size{max-width:100%}@media(max-width:700px){.asma-dimension-controls{padding:10px}.asma-dimension-controls .asma-choice{min-width:64px;padding:8px 10px}.asma-dimension-controls .asma-field{margin:8px 0 12px}}";
+    style.textContent += ".asma-size-price-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:116px;padding:8px 10px}.asma-size-choice-title{font-size:13px;font-weight:700;white-space:nowrap}.asma-size-choice-price{font-size:12px;font-weight:700;color:#a33b16;white-space:nowrap}.asma-size-price-choice.is-active{background:#fff0c8;border:2px solid #3b2a16}@media(max-width:700px){.asma-size-price-choice{min-width:94px;padding:7px 8px}.asma-size-choice-title{font-size:12px}.asma-size-choice-price{font-size:11px}}";
     const gallery = root.querySelector(".gallery-main");
     const info = root.querySelector(".product-info");
     if (!gallery || !info) return;
@@ -335,8 +336,10 @@
     config.sizes.forEach(function (size) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "asma-choice";
-        button.textContent = size + '"';
+        button.className = "asma-choice asma-size-price-choice";
+        const sizePrice = config.pricing[size] && config.pricing[size]["1"];
+        button.innerHTML = '<span class="asma-size-choice-title">' + size.replace("x", " × ") + ' INCH</span>' +
+            (sizePrice ? '<span class="asma-size-choice-price">Rs. ' + Number(sizePrice.salePrice).toLocaleString("en-PK") + '</span>' : '');
         button.addEventListener("click", function () {
             selectedSize = size;
             customSizeActive = false;
@@ -475,8 +478,8 @@
             const unit = customUnitSelect.value === "cm" ? "cm" : "inches";
             artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (height > 0 ? height : "—") + " " + unit;
         } else {
-            heightInches = Number(selectedSize);
-            artworkDimensions.textContent = selectedSize + '" height';
+            heightInches = Number(String(selectedSize).split("x")[1] || selectedSize);
+            artworkDimensions.textContent = selectedSize.indexOf("x") >= 0 ? selectedSize.replace("x", " × ") + '" overall size' : selectedSize + '" height';
         }
         const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 12;
         const visualHeight = Math.max(10, Math.min(38, 10 + ((safeHeight - 12) / 48) * 28));
@@ -535,7 +538,7 @@
             priceText.innerHTML = price.original
                 ? '<div class="asma-price-line"><span class="asma-price-label">Original Price</span><del class="asma-price-old">' + formatMoney(price.original) + '</del></div><div class="asma-price-line asma-sale-line"><span class="asma-price-label">Sale Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong><span class="asma-price-off">25% OFF</span></div>'
                 : '<div class="asma-price-line asma-sale-line"><span class="asma-price-label">Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong></div>';
-            priceNote.textContent = selectedSize + '" size • ' + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") + (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
+            priceNote.textContent = selectedSize.replace("x", " × ") + ' inches • ' + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") + (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
         } else if (customSizeActive) {
             priceText.textContent = "Custom size — price on request";
             priceNote.textContent = "We will confirm the custom dimensions and send you a quotation on WhatsApp.";
