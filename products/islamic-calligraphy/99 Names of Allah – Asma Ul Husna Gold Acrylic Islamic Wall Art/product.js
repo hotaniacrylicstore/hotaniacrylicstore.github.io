@@ -8,14 +8,19 @@
 
     const sizes = ["12", "18", "30"];
     const quantities = Array.from({ length: 15 }, (_, index) => String(index + 1));
+    const basePrices = {
+        "12": { originalPrice: 2000, salePrice: 1500 },
+        "18": { originalPrice: 4500, salePrice: 3375 },
+        "30": { originalPrice: 12500, salePrice: 9375 }
+    };
     const pricing = {};
 
     sizes.forEach(function (size) {
         pricing[size] = {};
         quantities.forEach(function (quantity) {
             pricing[size][quantity] = {
-                originalPrice: null,
-                salePrice: null
+                originalPrice: basePrices[size].originalPrice * Number(quantity),
+                salePrice: basePrices[size].salePrice * Number(quantity)
             };
         });
     });
@@ -48,6 +53,7 @@
             ],
             minimumPieces: 1,
             maximumPieces: 15,
+            customSize: { enabled: true, minimumInches: 6, maximumInches: 60, quoteOnly: true },
             pricing: pricing
         }
     };
