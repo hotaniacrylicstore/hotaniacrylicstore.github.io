@@ -33,6 +33,7 @@
         ".asma-price-value{font-size:23px;font-weight:700;color:#b38b59}.asma-price-note{font-size:12px;color:#777;margin-top:5px}",
         ".asma-custom-size{display:none;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.asma-custom-size.is-visible{display:grid}.asma-custom-size label{font-size:12px;color:#666}.asma-custom-size input{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;margin-top:5px;font:inherit}",
         ".asma-match{font-size:12px;margin-top:8px;color:#8a5b22}.asma-match.is-valid{color:#277447}",
+        ".asma-art-preview{margin:16px 0 18px;padding:15px;border:1px solid #e8e1d7;background:#fbf9f6;border-radius:6px}.asma-art-preview-title{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6f665a;margin-bottom:10px}.asma-art-stage{height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#f6f1e8,#fff);border:1px solid #eee7dc}.asma-art-stage img{display:block;max-height:90%;max-width:92%;width:var(--asma-art-width,42%);height:auto;object-fit:contain;transition:width .35s ease,transform .35s ease;filter:drop-shadow(0 7px 9px rgba(0,0,0,.12))}.asma-art-dimensions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:#655b50}.asma-art-dimensions strong{font-size:15px;color:#a17a48}.asma-art-note{font-size:11px;color:#8b8378;margin-top:5px}",
         ".asma-selected-preview{font-size:12px;line-height:1.7;color:#5f513f;margin-top:8px;padding:8px;background:#fbf8f3;border-radius:4px;white-space:pre-line}",
         ".asma-clear{border:0;background:none;color:#8b673b;text-decoration:underline;cursor:pointer;padding:0;font:inherit;font-size:12px}",
         ".asma-order-disabled{opacity:.5;cursor:not-allowed!important}",
@@ -46,7 +47,13 @@
     const info = root.querySelector(".product-info");
     if (!gallery || !info) return;
 
-    const imagePaths = [product.image].concat(product.images || []);
+    const assetBase = "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/";
+    const imagePaths = [product.image].concat(product.images || [], [
+        assetBase + "Elegant Beige Living Room Mockup.png",
+        assetBase + "HOTANI-Allah-gold-transparent.png",
+        assetBase + "HOTANI-Allah-silver-transparent.png",
+        assetBase + "HOTANI-Allah-black-transparent.png"
+    ]);
     const mainImage = gallery.querySelector("#main-product-image");
     if (mainImage) {
         mainImage.src = "../" + imagePaths[0];
@@ -118,6 +125,7 @@
         '<div class="asma-match" id="asma-match" aria-live="polite">Select the names you want on your product.</div>',
         '<div class="asma-name-list" id="asma-name-list"></div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div></div></div>',
         '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width (inches)<input id="asma-custom-width" type="number" min="6" max="60" step="0.5" placeholder="Width"></label><label>Custom height (inches)<input id="asma-custom-height" type="number" min="6" max="60" step="0.5" placeholder="Height"></label></div></div>',
+        '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">Live Artwork Size Preview</span><div class="asma-art-stage"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><div class="asma-art-dimensions"><span>Selected dimensions</span><strong id="asma-art-dimensions">12 × 12 inches</strong></div><div class="asma-art-note">Preview scale changes with the selected size. Final product dimensions are confirmed before production.</div></section>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
         '<button class="action-button buy-button asma-order-disabled" id="asma-buy-now" type="button" disabled>BUY IT NOW — ORDER ON WHATSAPP</button>',
@@ -145,6 +153,9 @@
     const priceNote = document.getElementById("asma-price-note");
     const addButton = document.getElementById("asma-add-cart");
     const buyButton = document.getElementById("asma-buy-now");
+    const artworkPreviewImage = document.getElementById("asma-art-preview-image");
+    const artworkDimensions = document.getElementById("asma-art-dimensions");
+    const artworkStage = root.querySelector(".asma-art-stage");
 
     config.sizes.forEach(function (size) {
         const button = document.createElement("button");
@@ -158,6 +169,7 @@
             sizeBox.querySelectorAll("button").forEach(function (item) {
                 item.classList.toggle("is-active", item === button);
             });
+            updateArtworkPreview();
             updatePriceAndValidity();
         });
         sizeBox.appendChild(button);
@@ -171,6 +183,7 @@
         selectedSize = "custom";
         sizeBox.querySelectorAll("button").forEach(function (item) { item.classList.toggle("is-active", item === customSizeButton); });
         customSizeBox.classList.add("is-visible");
+        updateArtworkPreview();
         updatePriceAndValidity();
     });
     sizeBox.appendChild(customSizeButton);
@@ -181,6 +194,7 @@
         button.innerHTML = '<span class="asma-colour-dot" style="background:' + colour.hex + '"></span>' + colour.label;
         button.addEventListener("click", function () {
             selectedColour = colour;
+            updateArtworkPreview();
             colourBox.querySelectorAll("button").forEach(function (item) {
                 item.classList.toggle("is-active", item === button);
             });
@@ -255,6 +269,28 @@
         }
     }
 
+    function updateArtworkPreview() {
+        if (!artworkPreviewImage || !artworkDimensions || !artworkStage) return;
+        const colourAssets = {
+            gold: "HOTANI-Allah-gold-transparent.png",
+            silver: "HOTANI-Allah-silver-transparent.png",
+            black: "HOTANI-Allah-black-transparent.png"
+        };
+        const asset = colourAssets[selectedColour.id] || colourAssets.gold;
+        artworkPreviewImage.src = "../" + assetBase + asset;
+        if (customSizeActive) {
+            const width = Number(customWidthInput.value);
+            const height = Number(customHeightInput.value);
+            artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (height > 0 ? height : "—") + " inches";
+            const ratio = Math.max(0.28, Math.min(0.92, (width || 12) / 60));
+            artworkStage.style.setProperty("--asma-art-width", (ratio * 100) + "%");
+        } else {
+            artworkDimensions.textContent = selectedSize + " × " + selectedSize + " inches";
+            const scale = { "12": 32, "18": 55, "30": 84 };
+            artworkStage.style.setProperty("--asma-art-width", (scale[selectedSize] || 32) + "%");
+        }
+    }
+
     function getPrice() {
         if (customSizeActive) return null;
         const row = config.pricing[selectedSize] && config.pricing[selectedSize][pieceSelect.value];
@@ -321,7 +357,7 @@
 
     searchInput.addEventListener("input", renderNames);
     [customWidthInput, customHeightInput].forEach(function (input) {
-        input.addEventListener("input", updatePriceAndValidity);
+        input.addEventListener("input", function () { updateArtworkPreview(); updatePriceAndValidity(); });
     });
     pieceSelect.addEventListener("change", function () {
         updateSelection();
@@ -332,6 +368,7 @@
         renderNames();
     });
     renderNames();
+    updateArtworkPreview();
     updateSelection();
 
     function orderDetails() {
