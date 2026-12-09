@@ -15,19 +15,21 @@
     const style = document.createElement("style");
     style.textContent = [
         ".asma-customizer{margin-top:18px;color:#292929}",
-        ".asma-field{margin:19px 0}.asma-field-title{display:block;font-size:14px;font-weight:700;margin:0 0 10px}",
+        ".asma-field{margin:17px 0}.asma-field-title{display:block;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#70757a;margin:0 0 10px}",
         ".asma-options{display:flex;flex-wrap:wrap;gap:9px}",
-        ".asma-choice{border:1px solid #d7d1c7;background:#fff;border-radius:5px;padding:10px 16px;cursor:pointer;font:inherit;font-size:13px}",
-        ".asma-choice.is-active{border:2px solid #b38b59;background:#fbf8f3;font-weight:700;padding:9px 15px}",
-        ".asma-colour-dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:7px;border:1px solid #aaa}",
-        ".asma-piece-select,.asma-search{width:100%;max-width:100%;padding:12px;border:1px solid #d8d8d8;border-radius:5px;background:#fff;font:inherit}",
-        ".asma-name-panel{border:1px solid #e5e0d8;border-radius:7px;padding:13px;background:#fff}",
+        ".asma-choice{border:1px solid #e1ddd6;background:#fff;border-radius:0;padding:10px 16px;cursor:pointer;font:inherit;font-size:13px;min-width:86px}",
+        ".asma-choice.is-active{border:2px solid #252525;background:#fff;font-weight:600;padding:9px 15px}",
+        ".asma-colour-dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:8px;border:1px solid #aaa}",
+        ".asma-piece-select{display:none}.asma-search{width:calc(100% - 92px);padding:10px;border:1px solid #e1dfda;border-radius:0;background:#fff;font:inherit;min-width:0}",
+        ".asma-name-panel{border:0;padding:0;background:#fff}",
+        ".asma-name-search-row{display:flex;gap:7px;align-items:center}.asma-piece-buttons{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px}.asma-piece-button{flex:0 0 auto;border:1px solid #e1ddd6;background:#fff;padding:10px 13px;cursor:pointer;font:inherit;font-size:12px}.asma-piece-button.is-active{border:2px solid #252525;font-weight:600;padding:9px 12px}.asma-clear{white-space:nowrap}",
         ".asma-name-summary{font-size:12px;color:#666;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}",
-        ".asma-name-list{max-height:330px;overflow:auto;margin-top:10px;border-top:1px solid #eee}",
-        ".asma-name-row{display:grid;grid-template-columns:28px 42px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #f0eeeb;font-size:13px}",
-        ".asma-name-row input{width:17px;height:17px;accent-color:#b38b59}",
-        ".asma-name-number{color:#888;font-size:12px}.asma-name-ar{font-size:19px;text-align:right;direction:rtl;line-height:1.7}",
-        ".asma-name-en{font-size:12px;color:#555}.asma-price-box{border:1px solid #e8e1d7;background:#fbf9f6;padding:14px;border-radius:6px;margin:18px 0}",
+        ".asma-name-list{max-height:330px;overflow:auto;margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:2px}",
+        ".asma-name-tile{position:relative;min-height:76px;border:1px solid #e8e6e2;background:#fafafa;color:#555;padding:7px 3px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;text-align:center;font:inherit;overflow:hidden}",
+        ".asma-name-tile.is-selected{border:2px solid #252b30;background:#fff;color:#171717;padding:6px 2px 5px}",
+        ".asma-name-number{position:absolute;top:2px;left:4px;font-size:9px;color:#b8b8b8}",
+        ".asma-name-ar{font-size:18px;direction:rtl;line-height:1.55;color:#9b8b78;white-space:nowrap}.asma-name-tile.is-selected .asma-name-ar{color:#222}",
+        ".asma-name-en{font-size:9px;line-height:1.25;text-transform:uppercase;color:#929292;letter-spacing:.02em}.asma-name-tile.is-selected .asma-name-en{color:#333}.asma-price-box{border:1px solid #e8e1d7;background:#fbf9f6;padding:14px;border-radius:6px;margin:18px 0}",
         ".asma-price-value{font-size:23px;font-weight:700;color:#b38b59}.asma-price-note{font-size:12px;color:#777;margin-top:5px}",
         ".asma-match{font-size:12px;margin-top:8px;color:#8a5b22}.asma-match.is-valid{color:#277447}",
         ".asma-selected-preview{font-size:12px;line-height:1.7;color:#5f513f;margin-top:8px;padding:8px;background:#fbf8f3;border-radius:4px;white-space:pre-line}",
@@ -35,7 +37,7 @@
         ".asma-order-disabled{opacity:.5;cursor:not-allowed!important}",
         ".asma-gallery-main{cursor:zoom-in}.asma-lightbox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px}",
         ".asma-lightbox.is-open{display:flex}.asma-lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.asma-lightbox button{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}",
-        "@media(max-width:700px){.asma-name-row{grid-template-columns:24px 28px minmax(0,1fr) minmax(0,1fr);gap:5px;padding:8px 1px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:11px}.asma-name-list{max-height:290px}.asma-field{margin:16px 0}}"
+        "@media(max-width:700px){.asma-name-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:310px}.asma-name-tile{min-height:72px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:9px}.asma-field{margin:15px 0}}"
     ].join("");
     document.head.appendChild(style);
 
@@ -108,14 +110,13 @@
         '<p class="description">' + product.description + '</p>',
         '<div class="stock"><span class="stock-dot"></span><strong>Made to order</strong></div>',
         '<div class="asma-customizer">',
-        '<div class="asma-field"><span class="asma-field-title">Select Size</span><div class="asma-options" id="asma-sizes"></div></div>',
-        '<div class="asma-field"><span class="asma-field-title">Select Acrylic Colour</span><div class="asma-options" id="asma-colours"></div></div>',
-        '<div class="asma-field"><label class="asma-field-title" for="asma-pieces">Number of Pieces</label><select id="asma-pieces" class="asma-piece-select"></select></div>',
-        '<div class="asma-field"><span class="asma-field-title">Choose the 99 Names of Allah</span>',
-        '<div class="asma-name-panel"><div class="asma-name-summary"><span id="asma-selected-count">0 selected</span><button class="asma-clear" id="asma-clear" type="button">Clear selection</button></div>',
-        '<input class="asma-search" id="asma-search" type="search" placeholder="Search Arabic name or English transliteration…" aria-label="Search the 99 Names of Allah">',
-        '<div class="asma-match" id="asma-match" aria-live="polite">Select the same number of names as pieces.</div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div>',
-        '<div class="asma-name-list" id="asma-name-list"></div></div></div>',
+        '<div class="asma-field"><span class="asma-field-title">Acrylic Colour</span><div class="asma-options" id="asma-colours"></div></div>',
+        '<div class="asma-field"><span class="asma-field-title">Number of Names</span><div class="asma-piece-buttons" id="asma-piece-buttons"></div><select id="asma-pieces" class="asma-piece-select" aria-hidden="true" tabindex="-1"></select></div>',
+        '<div class="asma-field"><div class="asma-name-summary"><span>Choose your names</span><strong id="asma-selected-count">0 / 1 selected</strong></div>',
+        '<div class="asma-name-panel"><div class="asma-name-search-row"><input class="asma-search" id="asma-search" type="search" placeholder="Search names" aria-label="Search the 99 Names of Allah"><button class="asma-clear" id="asma-clear" type="button">Clear all</button></div>',
+        '<div class="asma-match" id="asma-match" aria-live="polite">Select the names you want on your product.</div>',
+        '<div class="asma-name-list" id="asma-name-list"></div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div></div></div>',
+        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div></div>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
         '<button class="action-button buy-button asma-order-disabled" id="asma-buy-now" type="button" disabled>BUY IT NOW — ORDER ON WHATSAPP</button>',
@@ -129,6 +130,7 @@
     const sizeBox = document.getElementById("asma-sizes");
     const colourBox = document.getElementById("asma-colours");
     const pieceSelect = document.getElementById("asma-pieces");
+    const pieceButtons = document.getElementById("asma-piece-buttons");
     const nameList = document.getElementById("asma-name-list");
     const searchInput = document.getElementById("asma-search");
     const countText = document.getElementById("asma-selected-count");
@@ -143,7 +145,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "asma-choice";
-        button.textContent = size + " inches";
+        button.textContent = size + String.fromCharCode(34);
         button.addEventListener("click", function () {
             selectedSize = size;
             sizeBox.querySelectorAll("button").forEach(function (item) {
@@ -174,6 +176,22 @@
         option.value = String(count);
         option.textContent = count + (count === 1 ? " Piece" : " Pieces");
         pieceSelect.appendChild(option);
+        const pieceButton = document.createElement("button");
+        pieceButton.type = "button";
+        pieceButton.className = "asma-piece-button" + (count === 1 ? " is-active" : "");
+        pieceButton.textContent = option.textContent;
+        pieceButton.dataset.count = String(count);
+        pieceButton.addEventListener("click", function () {
+            const nextCount = Number(pieceButton.dataset.count);
+            if (selectedNames.size > nextCount) selectedNames = new Set(Array.from(selectedNames).slice(0, nextCount));
+            pieceSelect.value = String(nextCount);
+            pieceButtons.querySelectorAll("button").forEach(function (item) {
+                item.classList.toggle("is-active", item === pieceButton);
+            });
+            updateSelection();
+            renderNames();
+        });
+        pieceButtons.appendChild(pieceButton);
     }
 
     function renderNames() {
@@ -182,25 +200,14 @@
         names.forEach(function (item) {
             const searchable = (item.number + " " + item.arabic + " " + item.transliteration).toLocaleLowerCase();
             if (query && !searchable.includes(query)) return;
-            const row = document.createElement("label");
-            row.className = "asma-name-row";
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.checked = selectedNames.has(item.number);
-            checkbox.addEventListener("change", function () {
-                if (checkbox.checked && selectedNames.size >= Number(pieceSelect.value)) {
-                    checkbox.checked = false;
-                    matchText.textContent = "You can select only " + pieceSelect.value + " name(s) for this order.";
-                    return;
-                }
-                if (checkbox.checked) selectedNames.add(item.number);
-                else selectedNames.delete(item.number);
-                updateSelection();
-                renderNames();
-            });
+            const tile = document.createElement("button");
+            tile.type = "button";
+            tile.className = "asma-name-tile" + (selectedNames.has(item.number) ? " is-selected" : "");
+            tile.setAttribute("aria-pressed", selectedNames.has(item.number) ? "true" : "false");
+            tile.setAttribute("aria-label", item.number + ". " + item.arabic + ", " + item.transliteration);
             const number = document.createElement("span");
             number.className = "asma-name-number";
-            number.textContent = String(item.number).padStart(2, "0");
+            number.textContent = String(item.number);
             const arabic = document.createElement("span");
             arabic.className = "asma-name-ar";
             arabic.lang = "ar";
@@ -208,8 +215,18 @@
             const english = document.createElement("span");
             english.className = "asma-name-en";
             english.textContent = item.transliteration;
-            row.append(checkbox, number, arabic, english);
-            nameList.appendChild(row);
+            tile.append(number, arabic, english);
+            tile.addEventListener("click", function () {
+                if (selectedNames.has(item.number)) selectedNames.delete(item.number);
+                else if (selectedNames.size < Number(pieceSelect.value)) selectedNames.add(item.number);
+                else {
+                    matchText.textContent = "You can select only " + pieceSelect.value + " name(s). Increase Number of Names to select more.";
+                    return;
+                }
+                updateSelection();
+                renderNames();
+            });
+            nameList.appendChild(tile);
         });
         if (!nameList.children.length) {
             const empty = document.createElement("p");
@@ -240,7 +257,7 @@
     function updateSelection() {
         const count = selectedNames.size;
         const required = Number(pieceSelect.value);
-        countText.textContent = count + " of " + required + " names selected";
+        countText.textContent = count + " / " + required + " selected";
         const matches = count === required;
         matchText.textContent = matches
             ? "Selection complete — " + count + " names for " + required + " pieces."
