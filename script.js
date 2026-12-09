@@ -4,6 +4,7 @@
 
     const scripts = [
         "data/products.js",
+        "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/product.js",
         "data/product-reviews.js",
         "products/islamic-calligraphy/gold-acrylic-bismillah/product.js",
         "products/islamic-calligraphy/round-ayatul-kursi/product.js",
