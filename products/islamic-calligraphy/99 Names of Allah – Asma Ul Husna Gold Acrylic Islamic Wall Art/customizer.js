@@ -150,6 +150,7 @@
 
     style.textContent += ".asma-dimension-controls{display:none;margin:12px 0 0;padding:12px 14px;background:#fffdf8;border:1px solid #e4d8c2;border-radius:6px}.asma-dimension-controls .asma-field{margin:8px 0 14px}.asma-dimension-controls .asma-field:last-child{margin-bottom:4px}.asma-dimension-controls .asma-field-title{display:block;margin-bottom:9px}.asma-dimension-controls .asma-options{display:flex;flex-wrap:wrap;gap:8px}.asma-dimension-controls .asma-choice{min-width:72px;padding:9px 12px}.asma-dimension-controls .asma-colour-choice{min-width:38px;padding:3px}.asma-dimension-controls .asma-custom-size{max-width:100%}@media(max-width:700px){.asma-dimension-controls{padding:10px}.asma-dimension-controls .asma-choice{min-width:64px;padding:8px 10px}.asma-dimension-controls .asma-field{margin:8px 0 12px}}";
     style.textContent += ".asma-size-price-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:116px;padding:8px 10px}.asma-size-choice-title{font-size:13px;font-weight:700;white-space:nowrap}.asma-size-choice-price{font-size:12px;font-weight:700;color:#a33b16;white-space:nowrap}.asma-size-price-choice.is-active{background:#fff0c8;border:2px solid #3b2a16}@media(max-width:700px){.asma-size-price-choice{min-width:94px;padding:7px 8px}.asma-size-choice-title{font-size:12px}.asma-size-choice-price{font-size:11px}}";
+    style.textContent += ".asma-top-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 14px}.asma-top-sale{font-size:26px;font-weight:800;color:#d00000}.asma-top-old{font-size:17px;color:#999}.asma-top-badge{display:inline-block;background:#222;color:#fff;font-size:11px;font-weight:700;padding:7px 10px;border-radius:3px;letter-spacing:.3px}.asma-grand-opening-offer{margin:14px 0 18px;padding:15px;background:#171717;color:#fff;border-radius:6px}.asma-grand-opening-offer .grand-opening-title{font-size:14px;font-weight:bold;letter-spacing:1px;margin-bottom:7px}.asma-grand-opening-offer .grand-opening-message{color:#ddd;font-size:12px;margin-bottom:12px}.asma-grand-opening-offer .grand-opening-timer{display:flex;gap:8px;flex-wrap:wrap}.asma-grand-opening-offer .grand-opening-time{min-width:54px;padding:8px 6px;text-align:center;background:#292929;border-radius:4px}.asma-grand-opening-offer .grand-opening-time strong{display:block;color:#f5c75e;font-size:19px}.asma-grand-opening-offer .grand-opening-time small{display:block;color:#ddd;font-size:9px;margin-top:3px}";
     const gallery = root.querySelector(".gallery-main");
     const info = root.querySelector(".product-info");
     if (!gallery || !info) return;
@@ -219,6 +220,8 @@
     info.innerHTML = [
         '<div class="rating"><span class="stars">★★★★★</span>&nbsp; HOTANI ACRYLIC STORE</div>',
         '<h1>' + product.name + '</h1>',
+        '<div class="asma-top-price" id="asma-top-price"><span class="asma-top-sale">Rs. 3,000</span><del class="asma-top-old">Rs. 4,000</del><span class="asma-top-badge">GRAND OPENING OFFER</span></div>',
+        '<div class="grand-opening-offer asma-grand-opening-offer" id="asma-grand-opening-offer"><div class="grand-opening-title">🎉 GRAND OPENING OFFER</div><div class="grand-opening-message">Special launch prices — offer ends soon!</div><div class="grand-opening-timer"><div class="grand-opening-time"><strong id="asma-offer-days">00</strong><small>DAYS</small></div><div class="grand-opening-time"><strong id="asma-offer-hours">00</strong><small>HOURS</small></div><div class="grand-opening-time"><strong id="asma-offer-minutes">00</strong><small>MINUTES</small></div><div class="grand-opening-time"><strong id="asma-offer-seconds">00</strong><small>SECONDS</small></div></div></div>',
         '<p class="description">' + product.description + '</p>',
         '<div class="stock"><span class="stock-dot"></span><strong>Made to order</strong></div>',
         '<div class="asma-customizer">',
@@ -525,9 +528,32 @@
         }
         updatePriceAndValidity();
     }
+    function updateAsmaTopPrice() {
+        const topPrice = document.getElementById("asma-top-price");
+        if (!topPrice) return;
+        const price = getPrice();
+        if (!price) { topPrice.innerHTML = '<span class="asma-top-sale">Custom size — price on request</span>'; return; }
+        topPrice.innerHTML = '<span class="asma-top-sale">' + formatMoney(price.current) + '</span>' +
+            (price.original ? '<del class="asma-top-old">' + formatMoney(price.original) + '</del>' : '') +
+            '<span class="asma-top-badge">GRAND OPENING OFFER</span>';
+    }
+    function updateAsmaOfferCountdown() {
+        const box = document.getElementById("asma-grand-opening-offer");
+        const offer = window.HOTANI_PRODUCTS_DATA && window.HOTANI_PRODUCTS_DATA.offer;
+        if (!box || !offer) return;
+        const now = Date.now();
+        const start = new Date(offer.startDate).getTime();
+        const end = new Date(offer.endDate).getTime();
+        if (!(now >= start && now <= end)) { box.style.display = "none"; return; }
+        box.style.display = "block";
+        const remaining = Math.max(0, end - now);
+        const values = {"asma-offer-days":Math.floor(remaining/86400000),"asma-offer-hours":Math.floor((remaining%86400000)/3600000),"asma-offer-minutes":Math.floor((remaining%3600000)/60000),"asma-offer-seconds":Math.floor((remaining%60000)/1000)};
+        Object.keys(values).forEach(function(id){const el=document.getElementById(id);if(el)el.textContent=String(values[id]).padStart(2,"0");});
+    }
     function updatePriceAndValidity() {
         const match = selectedNames.size === Number(pieceSelect.value);
         const price = getPrice();
+        updateAsmaTopPrice();
         const customMin = config.customSize ? config.customSize.minimumInches : 12;
         const customMax = config.customSize ? config.customSize.maximumInches : 60;
         const width = dimensionInches(customWidthInput.value);
@@ -573,6 +599,9 @@
     });
     renderNames();
     updateArtworkPreview();
+    updateAsmaTopPrice();
+    updateAsmaOfferCountdown();
+    window.setInterval(updateAsmaOfferCountdown, 1000);
     updateSelection();
 
     function orderDetails() {
