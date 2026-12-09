@@ -19,7 +19,8 @@
         ".asma-options{display:flex;flex-wrap:wrap;gap:9px}",
         ".asma-choice{border:1px solid #cfae70;background:#fffdf7;color:#463318;border-radius:4px;padding:11px 16px;cursor:pointer;font:inherit;font-size:13px;min-width:86px}",
         ".asma-choice.is-active{border:2px solid #8b5b13;background:#ffedc0;color:#35230e;font-weight:700;padding:10px 15px}",
-        ".asma-colour-dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:8px;border:1px solid #aaa}",
+        ".asma-colour-dot{display:block;width:30px;height:30px;border-radius:50%;border:1px solid #aaa;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}",
+        ".asma-colour-options{gap:12px;align-items:center}.asma-colour-choice{width:38px;height:38px;min-width:38px;padding:3px;border:1px solid transparent;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center}.asma-colour-choice.is-active{border:2px solid #292929;background:#fff;padding:2px}.asma-colour-choice .asma-colour-dot{margin:0}",
         ".asma-piece-select{display:none}.asma-search{width:calc(100% - 92px);padding:10px;border:1px solid #e1dfda;border-radius:0;background:#fff;font:inherit;min-width:0}",
         ".asma-name-panel{border:0;padding:0;background:#fff}",
         ".asma-name-search-row{display:flex;gap:7px;align-items:center}.asma-piece-buttons{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px}.asma-piece-button{flex:0 0 auto;border:1px solid #e1ddd6;background:#fff;padding:10px 13px;cursor:pointer;font:inherit;font-size:12px}.asma-piece-button.is-active{border:2px solid #252525;font-weight:600;padding:9px 12px}.asma-clear{white-space:nowrap}",
@@ -119,14 +120,19 @@
         '<p class="description">' + product.description + '</p>',
         '<div class="stock"><span class="stock-dot"></span><strong>Made to order</strong></div>',
         '<div class="asma-customizer">',
-        '<div class="asma-field"><span class="asma-field-title">Acrylic Colour</span><div class="asma-options" id="asma-colours"></div></div>',
+        '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">See It On Your Wall — Live Size Preview</span><div class="asma-art-stage"><img class="asma-room-background" src="../' + assetBase + 'Elegant Beige Living Room Mockup.png" alt="Living room with sofa and person for artwork size comparison"><div class="asma-art-overlay-wrap"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><span class="asma-art-measure"></span><span class="asma-art-measure-label" id="asma-art-measure-label">12 inches</span></div><div class="asma-art-dimensions"><span>Artwork height</span><strong id="asma-art-dimensions">12 inches</strong></div><div class="asma-art-note">Select a size below to see the artwork scale change against the person and sofa.</div></section>',
+        '<div class="asma-field"><span class="asma-field-title">Acrylic Colour</span><div class="asma-options asma-colour-options" id="asma-colours"></div></div>',
         '<div class="asma-field"><span class="asma-field-title">Number of Names</span><div class="asma-piece-buttons" id="asma-piece-buttons"></div><select id="asma-pieces" class="asma-piece-select" aria-hidden="true" tabindex="-1"></select></div>',
+        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width<input id="asma-custom-width" type="number" min="0.1" max="152.4" step="0.5" placeholder="Width"></label><label>Custom height<input id="asma-custom-height" type="number" min="0.1" max="152.4" step="0.5" placeholder="Height"></label><label style="grid-column:1/-1">Measurement unit<select class="asma-unit-select" id="asma-custom-unit"><option value="inches">Inches</option><option value="cm">Centimetres (cm)</option></select></label></div></div>',
         '<div class="asma-field"><div class="asma-name-summary"><span>Choose your names</span><strong id="asma-selected-count">0 / 1 selected</strong></div>',
+
+
+
         '<div class="asma-name-panel"><div class="asma-name-search-row"><input class="asma-search" id="asma-search" type="search" placeholder="Search names" aria-label="Search the 99 Names of Allah"><button class="asma-clear" id="asma-clear" type="button">Clear all</button></div>',
         '<div class="asma-match" id="asma-match" aria-live="polite">Select the names you want on your product.</div>',
         '<div class="asma-name-list" id="asma-name-list"></div><div class="asma-selected-preview" id="asma-selected-preview">Your selected names will appear here.</div></div></div>',
-        '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width<input id="asma-custom-width" type="number" min="0.1" max="152.4" step="0.5" placeholder="Width"></label><label>Custom height<input id="asma-custom-height" type="number" min="0.1" max="152.4" step="0.5" placeholder="Height"></label><label style="grid-column:1/-1">Measurement unit<select class="asma-unit-select" id="asma-custom-unit"><option value="inches">Inches</option><option value="cm">Centimetres (cm)</option></select></label></div></div>',
-        '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">See It On Your Wall — Live Size Preview</span><div class="asma-art-stage"><img class="asma-room-background" src="../' + assetBase + 'Elegant Beige Living Room Mockup.png" alt="Living room with sofa and person for artwork size comparison"><div class="asma-art-overlay-wrap"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><span class="asma-art-measure"></span><span class="asma-art-measure-label" id="asma-art-measure-label">12 inches</span></div><div class="asma-art-dimensions"><span>Artwork dimensions</span><strong id="asma-art-dimensions">12 × 12 inches</strong></div><div class="asma-art-note">Choose 12, 18, 30 inches or enter a custom size. The artwork scales against the person and sofa in the room preview.</div></section>',
+
+
         '<div class="asma-field"><label class="asma-field-title" for="asma-order-quantity">Order Quantity</label><div class="asma-quantity-control"><button type="button" id="asma-quantity-minus" aria-label="Decrease quantity">−</button><input id="asma-order-quantity" type="number" min="1" max="10" value="1"><button type="button" id="asma-quantity-plus" aria-label="Increase quantity">+</button></div></div>',
         '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
@@ -165,7 +171,7 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "asma-choice";
-        button.textContent = size + " × " + size + " Inch";
+        button.textContent = size + '"';
         button.addEventListener("click", function () {
             selectedSize = size;
             customSizeActive = false;
@@ -194,8 +200,10 @@
     config.colors.forEach(function (colour) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "asma-choice";
-        button.innerHTML = '<span class="asma-colour-dot" style="background:' + colour.hex + '"></span>' + colour.label;
+        button.className = "asma-choice asma-colour-choice";
+        button.title = colour.label;
+        button.setAttribute("aria-label", colour.label);
+        button.innerHTML = '<span class="asma-colour-dot" style="background:' + colour.hex + '"></span>';
         button.addEventListener("click", function () {
             selectedColour = colour;
             updateArtworkPreview();
@@ -302,13 +310,13 @@
             artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (height > 0 ? height : "—") + " " + unit;
         } else {
             heightInches = Number(selectedSize);
-            artworkDimensions.textContent = selectedSize + " × " + selectedSize + " inches";
+            artworkDimensions.textContent = selectedSize + '" height';
         }
         const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 12;
         const visualHeight = Math.max(4.68, Math.min(46.8, safeHeight * 0.78));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         const measureLabel = document.getElementById("asma-art-measure-label");
-        if (measureLabel) measureLabel.textContent = customSizeActive ? (customHeightInput.value || "Enter height") + " " + (customUnitSelect.value === "cm" ? "cm" : "inches") : heightInches + " inches";
+        if (measureLabel) measureLabel.textContent = customSizeActive ? (customHeightInput.value || "Enter height") + " " + (customUnitSelect.value === "cm" ? "cm" : "inches") : heightInches + '"';
     }
 
     function getPrice() {
