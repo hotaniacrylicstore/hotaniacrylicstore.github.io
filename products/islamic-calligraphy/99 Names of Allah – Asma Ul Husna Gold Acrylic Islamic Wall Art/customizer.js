@@ -303,7 +303,8 @@
                 name: "Colour: " + details.colour,
                 message: "Selected Names of Allah (" + details.selectedNames.length + "):\n" + nameText
             },
-            customDetails: details
+            customDetails: details,
+            customOptions: details
         });
     }
     function buyOnWhatsApp() {
