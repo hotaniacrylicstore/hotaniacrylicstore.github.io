@@ -8,11 +8,10 @@
 
     const sizes = ["12", "18", "30"];
     const quantities = Array.from({ length: 15 }, (_, index) => String(index + 1));
-    // Prices remain unset until the store owner confirms production rates.
     const basePrices = {
-        "12": { originalPrice: null, salePrice: null },
-        "18": { originalPrice: null, salePrice: null },
-        "30": { originalPrice: null, salePrice: null }
+        "12": { originalPrice: 2000, salePrice: 1500 },
+        "18": { originalPrice: 4500, salePrice: 3375 },
+        "30": { originalPrice: 12500, salePrice: 9375 }
     };
     const pricing = {};
 
