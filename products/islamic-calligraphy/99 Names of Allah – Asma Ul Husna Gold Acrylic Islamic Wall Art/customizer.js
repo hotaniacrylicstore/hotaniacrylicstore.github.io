@@ -44,6 +44,88 @@
         "@media(max-width:700px){.asma-name-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:310px}.asma-name-tile{min-height:72px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:9px}.asma-field{margin:15px 0}}"
     ].join("");
     document.head.appendChild(style);
+    // Mobile-only gallery and dimension preview layout fixes.
+    style.textContent += `
+      @media (max-width: 700px) {
+        #product-details .product-layout {
+          display: grid !important;
+          grid-template-columns: minmax(0, 1fr) !important;
+          gap: 18px !important;
+          width: 100% !important;
+          min-width: 0 !important;
+        }
+        #product-details .gallery-main,
+        #product-details .asma-gallery-dimension-preview {
+          width: 100% !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          box-sizing: border-box !important;
+          overflow: hidden !important;
+        }
+        #product-details .asma-gallery-dimension-preview {
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        #product-details .asma-art-stage {
+          width: 100% !important;
+          max-width: 100% !important;
+          height: auto !important;
+          aspect-ratio: 4 / 3 !important;
+          overflow: hidden !important;
+          box-sizing: border-box !important;
+        }
+        #product-details .asma-art-stage .asma-room-background {
+          position: absolute !important;
+          inset: 0 !important;
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          max-height: none !important;
+          object-fit: contain !important;
+        }
+        #product-details .asma-art-overlay-wrap img {
+          max-width: 25vw !important;
+          max-height: 100% !important;
+        }
+        #product-details .asma-art-measure-label,
+        #product-details .asma-person-measure-label,
+        #product-details .asma-sofa-measure-label {
+          font-size: 10px !important;
+          padding: 3px 5px !important;
+        }
+        #product-details .thumbnails {
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          overflow-x: auto !important;
+          overflow-y: hidden !important;
+          gap: 8px !important;
+          padding: 4px 2px 10px !important;
+          box-sizing: border-box !important;
+          -webkit-overflow-scrolling: touch;
+        }
+        #product-details .thumbnails .thumb {
+          flex: 0 0 76px !important;
+          width: 76px !important;
+          height: 76px !important;
+        }
+        #product-details .product-info {
+          width: 100% !important;
+          min-width: 0 !important;
+          box-sizing: border-box !important;
+        }
+        #product-details .asma-options,
+        #product-details .asma-piece-buttons {
+          max-width: 100% !important;
+        }
+        #product-details {
+          max-width: 100% !important;
+          overflow-x: clip !important;
+        }
+      }
+    `;
+
     style.textContent += ".asma-art-overlay-wrap{top:var(--asma-art-top,18%);z-index:4;max-height:72%}.asma-art-measure{top:var(--asma-art-top,18%);z-index:5;min-height:10%;border-left:2px solid #49351c}.asma-art-measure-label{top:var(--asma-art-top,18%);z-index:6;border:1px solid #d7c6a5}.asma-person-measure{position:absolute;left:7.5%;top:25%;height:55%;border-left:2px solid #49351c;z-index:3}.asma-person-measure-label{position:absolute;left:4%;top:23%;z-index:6;padding:3px 6px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-sofa-measure{position:absolute;left:30%;width:43%;bottom:13%;border-top:2px solid #49351c;z-index:3}.asma-sofa-measure-label{position:absolute;left:48%;bottom:8%;z-index:6;transform:translateX(-50%);padding:3px 7px;background:#fff;border:1px solid #d7c6a5;font-size:11px;font-weight:700}.asma-price-old{color:#8c8173;text-decoration:line-through;font-size:15px;margin-right:10px}.asma-price-sale{color:#30200f;font-size:24px}.asma-price-off{margin-left:9px;padding:4px 7px;background:#d9f0d5;color:#236331;border-radius:4px;font-size:11px;font-weight:800}.asma-choice{min-width:100px;min-height:44px;border:1px solid #c9b184;border-radius:5px;font-weight:600}.asma-choice.is-active{border:2px solid #3b2a16;background:#fff0c8}.asma-field-title{font-weight:700;color:#4e3a20}";
 
     const gallery = root.querySelector(".gallery-main");
