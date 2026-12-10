@@ -64,12 +64,11 @@
         "sections/footer.js",
         "sections/cart.js",
         "sections/card-scroll-animation.js",
-        "sections/grand-opening-celebration.js",
         "sections/offer-box-confetti.js",
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261207-school-signs-individual-images-2";
+    const BUILD_VERSION = "20261210-no-grand-opening-celebration-1";
 
     let progress = 0;
     let revealed = false;
