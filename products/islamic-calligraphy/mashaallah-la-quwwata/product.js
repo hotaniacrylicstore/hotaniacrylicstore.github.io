@@ -11,8 +11,7 @@
         image: "products/islamic-calligraphy/mashaallah-la-quwwata/images/main.jpg",
 
         images: [
-            "products/islamic-calligraphy/mashaallah-la-quwwata/images/image-2.jpg",
-            "products/islamic-calligraphy/mashaallah-la-quwwata/images/image-3.jpg"
+            "products/islamic-calligraphy/mashaallah-la-quwwata/images/image-2.jpg"
         ],
 
         sizes: [
