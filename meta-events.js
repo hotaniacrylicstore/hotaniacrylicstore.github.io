@@ -135,9 +135,26 @@
 
     // InitiateCheckout: cart must contain at least one item.
     document.addEventListener("click", function (event) {
-        const button = event.target.closest("#checkout-button, .place-order-button");
+        const button = event.target.closest("#checkout-button, .place-order-button, #buy-now");
         if (!button) return;
         const cart = readCart();
+
+        if (button.id === "buy-now" && !cart.length) {
+            const productId = new URLSearchParams(window.location.search).get("id");
+            const productName = document.querySelector("h1")?.textContent?.trim() || document.title;
+            const priceText = document.querySelector(".sale-price")?.textContent || "";
+            const price = Number(priceText.replace(/[^0-9.]/g, "")) || 0;
+            track("InitiateCheckout", {
+                content_type: "product",
+                content_ids: productId ? [String(productId)] : [],
+                content_name: productName,
+                num_items: 1,
+                currency: CURRENCY,
+                value: price
+            });
+            return;
+        }
+
         if (!cart.length) return;
         track("InitiateCheckout", {
             content_type: "product",
