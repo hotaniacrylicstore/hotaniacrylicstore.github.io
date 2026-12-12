@@ -451,6 +451,92 @@ footer.product-page-footer{margin-top:35px!important;padding:30px 18px!important
  .benefits{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:28px 0!important;padding:18px 0!important}
 }
 
+
+/* FINAL PRODUCT PAGE POLISH — preserve the existing gold background */
+body{font-family:"DM Sans",Arial,sans-serif!important;color:#302719!important}
+#announcement-bar{min-height:34px!important}
+#site-header{position:relative!important;z-index:30!important}
+#main-navigation{position:relative!important;z-index:29!important}
+main.container{min-height:calc(100vh - 260px)!important;padding-top:30px!important;padding-bottom:64px!important}
+.breadcrumb{font-size:12px!important;letter-spacing:.2px!important;margin-bottom:22px!important}
+#product-details{width:100%!important}
+.product-layout{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)!important;gap:clamp(26px,4vw,54px)!important;align-items:start!important}
+.product-layout>div:first-child{min-width:0}
+.gallery-main{min-height:420px!important;padding:28px!important;background:#fffdf8!important;border:1px solid rgba(139,105,49,.18)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(70,48,14,.09)!important}
+.gallery-main img{width:100%!important;height:auto!important;max-height:620px!important;aspect-ratio:1/1!important;object-fit:contain!important}
+.thumbnails{gap:12px!important;margin-top:15px!important}
+.thumb{width:78px!important;height:78px!important;border:1px solid #e5d7bc!important;border-radius:9px!important;background:#fffdf8!important}
+.thumb.active{border:2px solid #a8792d!important}
+.product-info{padding:30px!important;background:#fffdf8!important;border:1px solid rgba(139,105,49,.2)!important;border-radius:16px!important;box-shadow:0 12px 34px rgba(70,48,14,.09)!important}
+.product-info .rating{font-size:12px!important;color:#79694f!important;margin-bottom:14px!important}
+.product-info h1{font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(27px,2.5vw,36px)!important;line-height:1.2!important;letter-spacing:-.35px!important;color:#302719!important;margin:8px 0 14px!important}
+.product-info .prices{margin:17px 0!important;gap:12px!important}
+.product-info .sale-price{font-size:29px!important;color:#7b5018!important}
+.product-info .old-price{font-size:16px!important;color:#998b74!important}
+.product-info .description{font-size:14px!important;line-height:1.85!important;color:#665a48!important;font-weight:400!important;margin:16px 0!important}
+.product-info .product-dimensions{padding:16px 18px!important;background:#faf4e8!important;border:1px solid #ead9b8!important;border-radius:10px!important;line-height:1.8!important}
+.product-info .option-title,.product-info .quantity-label{font-size:13px!important;font-weight:800!important;color:#3c2d18!important;margin-top:22px!important}
+.product-info .size-option,.product-info .piece-option{min-height:44px!important;padding:11px 16px!important;border:1px solid #d8c49e!important;border-radius:8px!important;background:#fff!important;color:#4b391e!important}
+.product-info .size-option.active,.product-info .piece-option.active{border:2px solid #9b6b25!important;background:#fff4dc!important;color:#3c2d18!important}
+.product-info .calculator,.product-info .custom-box,.product-info .personalisation-box{background:#faf5eb!important;border:1px solid #e6d4b0!important;border-radius:11px!important;padding:19px!important}
+.product-info input,.product-info textarea{border:1px solid #d9c8a7!important;border-radius:7px!important;background:#fff!important;padding:12px!important}
+.product-info .action-button{min-height:50px!important;border-radius:8px!important;font-size:13px!important;letter-spacing:.55px!important;font-weight:800!important}
+.product-info .add-button{background:#fff!important;color:#63471c!important;border:1px solid #9e793e!important}
+.product-info .buy-button{background:#29231b!important;color:#fff!important;border:1px solid #29231b!important}
+.product-info .add-button:hover{background:#f7efdf!important}
+.product-info .buy-button:hover{background:#77521d!important}
+.benefits{margin:42px 0!important;padding:25px 0!important;border-color:rgba(110,83,39,.2)!important}
+.benefit{color:#695d4b!important}
+.benefit strong{color:#3a2c19!important}
+.section{margin:46px 0!important}
+.section h2,.reviews-title{font-family:"Playfair Display",Georgia,serif!important;color:#302719!important}
+.timeline-step{background:#fffdf8!important;border:1px solid #e9dcc4!important;border-radius:10px!important;color:#55452c!important}
+.accordion{border-color:#e6d8bf!important;border-radius:8px!important;overflow:hidden!important}
+.accordion summary{background:#fffdf8!important;color:#3b2e1d!important;padding:18px!important}
+.accordion-content{background:#fff!important;padding:0 18px 18px!important;color:#665b4b!important}
+footer.product-page-footer{margin-top:0!important;padding:32px 18px!important;background:#30251a!important;color:#fff!important;text-align:center!important;line-height:1.9!important}
+.product-page-footer a{color:#fff1d2!important}
+#cart-drawer{position:relative!important;z-index:1000!important;font-family:"DM Sans",Arial,sans-serif!important}
+#cart-drawer .cart-overlay{position:fixed!important;inset:0!important;background:rgba(28,22,14,.55)!important;opacity:0!important;visibility:hidden!important;transition:opacity .25s,visibility .25s!important;z-index:1000!important}
+#cart-drawer .cart-panel{position:fixed!important;right:0!important;top:0!important;width:min(460px,100%)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;gap:0!important;padding:25px!important;background:#fffdf8!important;box-shadow:-18px 0 50px rgba(35,25,10,.2)!important;transform:translateX(105%)!important;visibility:hidden!important;transition:transform .3s ease,visibility .3s!important;z-index:1001!important;overflow:hidden!important}
+#cart-drawer.cart-open .cart-overlay{opacity:1!important;visibility:visible!important}
+#cart-drawer.cart-open .cart-panel{transform:translateX(0)!important;visibility:visible!important}
+#cart-drawer .cart-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;padding:0 0 18px!important;border-bottom:1px solid #e8decd!important}
+#cart-drawer .cart-header h2{font:700 25px "Playfair Display",Georgia,serif!important;color:#302719!important;margin:0!important}
+#cart-drawer #cart-close-button{width:38px!important;height:38px!important;border:1px solid #e4d7c0!important;border-radius:50%!important;background:#fff!important;color:#3a2b18!important;font-size:24px!important}
+#cart-drawer .cart-items{flex:1!important;min-height:0!important;overflow:auto!important;padding:14px 0!important}
+#cart-drawer .cart-empty{text-align:center!important;padding:55px 12px!important;color:#766951!important;line-height:1.8!important}
+#cart-drawer .cart-item{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;gap:13px!important;padding:15px 0!important;border-bottom:1px solid #eee4d3!important}
+#cart-drawer .cart-item-image{width:76px!important;height:76px!important;object-fit:cover!important;border-radius:8px!important}
+#cart-drawer .cart-item-details h3{font-size:13px!important;color:#3b2d1b!important;margin:0 0 6px!important}
+#cart-drawer .cart-item-price{font-weight:800!important;color:#76521e!important}
+#cart-drawer .cart-item-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-top:10px!important}
+#cart-drawer .cart-quantity{display:flex!important;align-items:center!important;gap:10px!important}
+#cart-drawer .cart-quantity button{width:28px!important;height:28px!important;border:1px solid #ddcfb5!important;border-radius:5px!important;background:#fff!important}
+#cart-drawer .remove-cart-item{border:0!important;background:transparent!important;color:#a34d3e!important;font-size:12px!important}
+#cart-drawer .cart-footer{padding-top:18px!important;border-top:1px solid #e8decd!important;background:#fffdf8!important}
+#cart-drawer .cart-total-row{display:flex!important;justify-content:space-between!important;gap:12px!important;margin-bottom:16px!important;color:#392d1c!important}
+#cart-drawer #checkout-button{width:100%!important;min-height:48px!important;border:0!important;border-radius:7px!important;background:#29231b!important;color:#fff!important;font-weight:800!important}
+.whatsapp-float{position:fixed!important;right:22px!important;bottom:22px!important;z-index:900!important}
+@media(max-width:900px){
+ .product-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px!important}
+ .gallery-main{min-height:340px!important;padding:18px!important}
+ .product-info{padding:22px!important}
+}
+@media(max-width:680px){
+ main.container{width:92%!important;padding:20px 0 42px!important}
+ .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+ .gallery-main{min-height:0!important;padding:14px!important}
+ .gallery-main img{max-height:65vh!important}
+ .product-info{padding:20px!important}
+ .product-info h1{font-size:26px!important}
+ .benefits{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .benefit{font-size:10px!important}
+ .benefit strong{font-size:11px!important}
+ .timeline{grid-template-columns:1fr!important}
+ #cart-drawer .cart-panel{padding:20px!important}
+}
+
 </style>
 
     <!-- META PIXEL -->
@@ -480,7 +566,7 @@ footer.product-page-footer{margin-top:35px!important;padding:30px 18px!important
 <div id="product-details">Loading product...</div>
 </main>
 <footer class="product-page-footer">
-    <div>© ${new Date().getFullYear()} HOTANI ACRYLIC STORE. All Rights Reserved.</div>
+    <div>© <span id="product-footer-year">2026</span> HOTANI ACRYLIC STORE. All Rights Reserved.</div>
     <div class="product-footer-contact"><a href="mailto:hotaniacrylic@gmail.com">hotaniacrylic@gmail.com</a></div>
     <div class="product-footer-social">
         <a href="https://www.instagram.com/hotani.acrylic.store/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -1395,6 +1481,7 @@ setInterval(updateOfferCountdown,1000);
 <script src="../sections/offer-box-confetti.js?v=20261206-wall-sign-1"></script>
 <script src="../sections/store-engagement.js?v=20261206-wall-sign-1"></script>
 
+<script>document.getElementById("product-footer-year").textContent = new Date().getFullYear();</script>
 <script src="../meta-events.js?v=20261212-1"></script>
 </body>
 </html>
