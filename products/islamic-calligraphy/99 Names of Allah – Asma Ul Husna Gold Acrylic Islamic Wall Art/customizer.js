@@ -491,10 +491,26 @@
             heightInches = Number(String(selectedSize).split("x")[1] || selectedSize);
             artworkDimensions.textContent = selectedSize.indexOf("x") >= 0 ? selectedSize.replace("x", " × ") + '" overall size' : selectedSize + '" height';
         }
-        const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 12;
-        const visualHeight = Math.max(10, Math.min(38, 10 + ((safeHeight - 12) / 48) * 28));
+        const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 24;
+        // Scale the actual overlay directly against the room image. The earlier
+        // 10–38% range made the artwork look oversized and visually insensitive.
+        // 24", 36", and 48" decor heights now render at 9%, 13.5%, and 18%.
+        const visualHeight = Math.max(4.5, Math.min(22.5, safeHeight * 0.375));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         artworkStage.style.setProperty("--asma-art-top", "18%");
+        const artworkWrap = artworkStage.querySelector(".asma-art-overlay-wrap");
+        if (artworkWrap) {
+            artworkWrap.style.height = visualHeight + "%";
+            artworkWrap.style.maxHeight = "none";
+            const overlay = artworkWrap.querySelector("img");
+            if (overlay) {
+                overlay.style.height = "100%";
+                overlay.style.width = "auto";
+                overlay.style.maxWidth = "none";
+                overlay.style.maxHeight = "100%";
+                overlay.style.objectFit = "contain";
+            }
+        }
         const measureLabel = document.getElementById("asma-art-measure-label");
         if (measureLabel) measureLabel.textContent = customSizeActive ? (customHeightInput.value || "Enter height") + " " + (customUnitSelect.value === "cm" ? "cm" : "inches") : heightInches + '"';
     }
