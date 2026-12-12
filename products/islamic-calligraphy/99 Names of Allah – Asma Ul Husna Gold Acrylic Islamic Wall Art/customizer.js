@@ -274,7 +274,11 @@
             if (field) optionsPanel.appendChild(field);
         });
         const namesField = namesSummary.closest(".asma-field");
-        if (namesField && namesField.parentNode) namesField.parentNode.insertBefore(optionsPanel, namesField);
+        if (namesField && namesField.parentNode) {
+            namesField.parentNode.insertBefore(optionsPanel, namesField);
+            const priceBox = info.querySelector(".asma-price-box");
+            if (priceBox) namesField.parentNode.insertBefore(priceBox, namesField);
+        }
     }
 
     if (livePreview && gallery && mainImage) {
