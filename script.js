@@ -68,7 +68,7 @@
         "sections/store-engagement.js"
     ];
 
-    const BUILD_VERSION = "20261210-no-grand-opening-celebration-1";
+    const BUILD_VERSION = "20261212-no-visitor-counter-restore-1";
 
     let progress = 0;
     let revealed = false;
