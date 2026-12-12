@@ -780,7 +780,7 @@ ${isPremiumBlackWhitePlate
 ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Select your preferred size and send your picture on WhatsApp after placing your order."
-: seoDescription}</p>
+: (product.description || seoDescription)}</p>
 ${product.displayDimensions ? '<div class="product-dimensions"><strong>Dimensions &amp; Options</strong><span>' + product.displayDimensions + '</span></div>' : ''}`}
 <div class="stock"><span class="stock-dot"></span><strong>${product.stock ?? "Available"}</strong> in stock</div>
 ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorHTML}${personalisationHTML}
