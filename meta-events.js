@@ -75,7 +75,7 @@
         track("Search", { search_string: query });
     }
     document.addEventListener("click", function (event) {
-        if (event.target.closest("#search-button")) sendSearch();
+        if (event.target.closest("#search-button, .search-result-item")) sendSearch();
     });
     document.addEventListener("keydown", function (event) {
         if (event.key === "Enter" && event.target.matches("#store-search")) sendSearch();
@@ -148,12 +148,30 @@
         });
     }, true);
 
-    // Contact: only when the visitor actually chooses a WhatsApp/contact link.
+    // Contact: record an intentional WhatsApp hand-off.
     document.addEventListener("click", function (event) {
         const link = event.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
         const directWhatsAppButton = event.target.closest("#buy-now, #checkout-button");
         if (!link && !directWhatsAppButton) return;
         track("Contact", { contact_method: "WhatsApp" });
+    }, true);
+
+    // Lead: the checkout form collects customer details before opening WhatsApp.
+    // This is an order inquiry, not a confirmed Purchase.
+    document.addEventListener("submit", function (event) {
+        if (!event.target.matches("#checkout-form")) return;
+        const cart = readCart();
+        if (!cart.length) return;
+
+        track("Lead", {
+            content_type: "product",
+            content_ids: cart.map(item => String(item.productId || item.id || "")),
+            num_items: cartCount(cart),
+            currency: CURRENCY,
+            value: cartValue(cart),
+            contact_method: "WhatsApp"
+        });
+        track("Contact", { contact_method: "WhatsApp", content_name: "Checkout order inquiry" });
     }, true);
 
     console.info("HOTANI Meta Pixel event tracking loaded.");
