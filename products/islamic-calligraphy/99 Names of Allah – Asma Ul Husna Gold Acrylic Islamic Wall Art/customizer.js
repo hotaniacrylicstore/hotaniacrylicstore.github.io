@@ -459,9 +459,14 @@
         const dimensionColourTitle = dimensionColourField.querySelector(".asma-field-title");
         const dimensionPrice = document.createElement("span");
         dimensionPrice.className = "asma-dimension-price";
-        dimensionPrice.style.cssText = "display:inline-block;margin-left:12px;font-size:14px;font-weight:800;letter-spacing:0;color:#8b5b13;text-transform:none;white-space:nowrap";
+        dimensionPrice.style.cssText = "display:inline-block;margin-left:auto;font-size:14px;font-weight:800;letter-spacing:0;color:#8b5b13;text-transform:none;white-space:nowrap";
         dimensionPrice.textContent = "RS —";
-        if (dimensionColourTitle) dimensionColourTitle.appendChild(dimensionPrice);
+        if (dimensionColours) {
+            dimensionColours.style.width = "100%";
+            dimensionColours.style.display = "flex";
+            dimensionColours.style.alignItems = "center";
+            dimensionColours.appendChild(dimensionPrice);
+        }
         dimensionOptions.append(dimensionColourField, dimensionSizeField);
         livePreview.querySelector(".asma-art-stage").insertAdjacentElement("afterend", dimensionOptions);
 
