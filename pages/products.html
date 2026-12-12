@@ -26,6 +26,16 @@ body[data-page="contact"] main>.custom-banner{display:grid!important;margin:50px
 body[data-page="products"] .product-grid{display:block}
 body[data-page="products"] .product-group{margin:0 0 42px}
 body[data-page="products"] .product-group h2{font:700 27px "Playfair Display",Georgia,serif;margin:0 0 18px}
+body[data-page="products"] .work-product-section{margin:0 0 58px;padding:30px 0 8px;border-top:1px solid rgba(67,48,24,.18)}
+body[data-page="products"] .work-products-heading{margin:0 0 22px}
+body[data-page="products"] .work-products-heading h2{font:700 clamp(30px,3.5vw,42px) "Playfair Display",Georgia,serif;margin:5px 0 7px;color:#28221b}
+body[data-page="products"] .work-products-heading p{margin:0;color:#78684f}
+body[data-page="products"] .work-filter-row{display:flex;gap:10px;overflow-x:auto;padding:2px 0 15px;margin:0 0 24px;scrollbar-width:thin}
+body[data-page="products"] .work-filter-row .filter-chip{white-space:nowrap;flex:0 0 auto}
+body[data-page="products"] .product-group h3{font:700 24px "Playfair Display",Georgia,serif;margin:24px 0 15px;color:#30271e}
+body[data-page="products"] .work-product-section .empty-state{padding:28px 20px;border:1px dashed rgba(67,48,24,.28);border-radius:14px;background:rgba(255,255,255,.3);color:#6f604c}
+body[data-page="products"] .wooden-product-section{margin-top:18px}
+@media(max-width:700px){body[data-page="products"] .work-product-section{padding-top:22px;margin-bottom:38px}body[data-page="products"] .work-products-heading h2{font-size:30px}}
 body[data-page="products"] .product-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 @media(max-width:700px){body[data-page="products"] .product-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
 .page-title{max-width:1440px;margin:48px auto 0;padding:0 6vw}.page-title h1{font:700 clamp(32px,4vw,48px) "Playfair Display",Georgia,serif;margin:0}
