@@ -63,3 +63,12 @@ body[data-page="products"] #product-grid>.work-product-section{
 /* Product titles link to their individual options pages. */
 .product-title-link{cursor:pointer}
 .product-title-link:hover{color:#8e6937;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Keep every product card's Choose Options button aligned at the bottom. */
+.product-card{display:flex;flex-direction:column;height:100%}
+.product-card .product-info{display:flex;flex:1;flex-direction:column;align-items:stretch}
+.product-card .product-info h3{min-height:64px}
+.product-card .price-line{min-height:24px}
+.product-card .card-actions{margin-top:auto;padding-top:14px;width:100%}
+.product-card .card-actions button{min-height:38px}
