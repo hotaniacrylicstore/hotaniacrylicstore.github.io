@@ -86,7 +86,7 @@
     // AddToCart: compare cart contents before/after genuine add buttons are used.
     document.addEventListener("click", function (event) {
         const button = event.target.closest(
-            ".add-to-cart-btn, [data-add], #add-cart, #detail-add-to-cart, #fbt-add-selected"
+            ".add-to-cart-btn, [data-add], #add-cart, #asma-add-cart, #detail-add-to-cart, #fbt-add-selected"
         );
         if (!button) return;
 
@@ -137,22 +137,29 @@
 
     // InitiateCheckout: cart must contain at least one item.
     document.addEventListener("click", function (event) {
-        const button = event.target.closest("#checkout-button, #whatsapp-checkout, .checkout-btn, #buy-now");
+        const button = event.target.closest("#checkout-button, #whatsapp-checkout, .checkout-btn, #buy-now, #asma-buy-now");
         if (!button) return;
         const cart = readCart();
 
-        if (button.id === "buy-now") {
+        if (button.id === "buy-now" || button.id === "asma-buy-now") {
             const productId = new URLSearchParams(window.location.search).get("id");
             const productName = document.querySelector("h1")?.textContent?.trim() || document.title;
-            const priceText = document.querySelector(".sale-price")?.textContent || "";
+            const isAsmaButton = button.id === "asma-buy-now";
+            const priceText = isAsmaButton
+                ? (document.querySelector("#asma-price .asma-price-sale")?.textContent ||
+                    document.querySelector("#asma-top-price .asma-top-sale")?.textContent || "")
+                : (document.querySelector(".sale-price")?.textContent || "");
             const price = Number(priceText.replace(/[^0-9.]/g, "")) || 0;
+            const quantity = isAsmaButton
+                ? Math.max(1, Number(document.getElementById("asma-order-quantity")?.value) || 1)
+                : 1;
             track("InitiateCheckout", {
                 content_type: "product",
                 content_ids: productId ? [String(productId)] : [],
                 content_name: productName,
-                num_items: 1,
+                num_items: quantity,
                 currency: CURRENCY,
-                value: price
+                value: price * quantity
             });
             return;
         }
@@ -170,7 +177,7 @@
     // Contact: record an intentional WhatsApp hand-off.
     document.addEventListener("click", function (event) {
         const link = event.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
-        const directWhatsAppButton = event.target.closest("#buy-now, #checkout-button, #whatsapp-checkout, .checkout-btn");
+        const directWhatsAppButton = event.target.closest("#buy-now, #asma-buy-now, #checkout-button, #whatsapp-checkout, .checkout-btn");
         if (!link && !directWhatsAppButton) return;
         track("Contact", { contact_method: "WhatsApp" });
     }, true);
