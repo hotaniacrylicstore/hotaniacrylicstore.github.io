@@ -302,8 +302,12 @@
             // Open the live room-scale preview by default, matching the supplied reference video.
             // Keep the regular product photos available as alternate gallery thumbnails.
             livePreview.style.display = "block";
+            livePreview.style.width = "100%";
+            livePreview.style.minHeight = "0";
             mainImage.style.display = "none";
-            dimensionThumb.click();
+            thumbBox.querySelectorAll(".thumb").forEach(function(item) {
+                item.classList.toggle("active", item === dimensionThumb);
+            });
         }
     }
 
