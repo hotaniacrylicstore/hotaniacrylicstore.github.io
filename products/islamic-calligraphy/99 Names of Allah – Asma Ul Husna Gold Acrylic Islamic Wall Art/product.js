@@ -52,7 +52,7 @@
             minimumPieces: 1,
             maximumPieces: 15,
             orderQuantity: { minimum: 1, maximum: 10 },
-            customSize: { enabled: true, minimumInches: 12, maximumInches: 60, quoteOnly: true, units: ["inches", "cm"] },
+            customSize: { enabled: true, minimumInches: 12, maximumInches: 60, quoteOnly: false, saleRatePerSquareInch: 125 / 12, originalRatePerSquareInch: 125 / 9, units: ["inches", "cm"] },
             pricing: pricing
         }
     };
