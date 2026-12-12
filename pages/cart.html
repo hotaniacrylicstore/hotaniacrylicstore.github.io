@@ -210,6 +210,20 @@
             saveCart();
         }
 
+        function optionSummary(item) {
+            const parts = [];
+            if (item.customSize) parts.push("Options: " + item.customSize);
+            if (item.customOptions) parts.push("Custom options: " + (typeof item.customOptions === "string" ? item.customOptions : JSON.stringify(item.customOptions)));
+            const details = item.personalisation || item.customDetails;
+            if (details) {
+                if (details.name || details.houseNumber) parts.push("Name/Number: " + (details.houseNumber || details.name));
+                if (details.message || details.customText) parts.push("Text: " + (details.customText || details.message));
+                if (details.artworkName) parts.push("Artwork: " + details.artworkName);
+                if (details.pictureNote) parts.push(details.pictureNote);
+            }
+            return parts.join(" · ");
+        }
+
         function renderCart() {
             if (cart.length === 0) {
                 cartProducts.innerHTML = `
@@ -234,6 +248,7 @@
                     <div>
                         <h3>${escapeHTML(item.name)}</h3>
                         <p>${formatPrice(item.price)} each</p>
+                        ${optionSummary(item) ? '<small class="cart-option-summary">' + escapeHTML(optionSummary(item)) + '</small>' : ''}
                     </div>
 
                     <div class="quantity-controls">
