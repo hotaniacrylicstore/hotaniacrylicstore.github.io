@@ -295,6 +295,14 @@
             namesField.parentNode.insertBefore(optionsPanel, namesField);
             const priceBox = info.querySelector(".asma-price-box");
             if (priceBox) namesField.parentNode.insertBefore(priceBox, namesField);
+            if (priceBox && !info.querySelector(".asma-price-box-bottom")) {
+                const bottomPriceBox = priceBox.cloneNode(true);
+                bottomPriceBox.classList.add("asma-price-box-bottom");
+                bottomPriceBox.querySelector(".asma-price-heading").textContent = "Your Selected Price";
+                bottomPriceBox.querySelector(".asma-price-value").id = "asma-price-bottom";
+                bottomPriceBox.querySelector(".asma-price-note").id = "asma-price-note-bottom";
+                namesField.insertAdjacentElement("afterend", bottomPriceBox);
+            }
         }
     }
 
@@ -725,6 +733,10 @@
             priceText.textContent = "Price to be confirmed";
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
+        const bottomPrice = document.getElementById("asma-price-bottom");
+        const bottomPriceNote = document.getElementById("asma-price-note-bottom");
+        if (bottomPrice) bottomPrice.innerHTML = priceText.innerHTML;
+        if (bottomPriceNote) bottomPriceNote.textContent = priceNote.textContent;
         const canOrder = match && customDimensionsValid && !!price;
         addButton.textContent = !match ? "SELECT " + Math.max(0, Number(pieceSelect.value) - selectedNames.size) + " NAME(S) TO ADD TO CART" : (price ? "ADD TO CART" : (customSizeActive ? "ENTER VALID CUSTOM SIZE" : "REQUEST PRICE ON WHATSAPP"));
         addButton.disabled = !match || !customDimensionsValid;
