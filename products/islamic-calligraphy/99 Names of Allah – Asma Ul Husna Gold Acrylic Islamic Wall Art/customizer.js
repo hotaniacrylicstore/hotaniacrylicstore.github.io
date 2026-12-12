@@ -44,6 +44,8 @@
         "@media(max-width:700px){.asma-name-list{grid-template-columns:repeat(4,minmax(0,1fr));max-height:310px}.asma-name-tile{min-height:72px}.asma-name-ar{font-size:17px}.asma-name-en{font-size:9px}.asma-field{margin:15px 0}}"
     ].join("");
 
+    // Keep the live dimension stage measurable and visible inside the product gallery.
+    style.textContent += ".asma-gallery-dimension-preview{display:block!important;width:100%!important;max-width:100%!important;min-height:0!important;overflow:visible!important;box-sizing:border-box!important}.asma-gallery-dimension-preview .asma-art-stage{display:block!important;width:100%!important;height:auto!important;min-height:300px!important;aspect-ratio:1920/1261!important;position:relative!important;overflow:hidden!important}.asma-gallery-dimension-preview .asma-room-background{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}.asma-gallery-dimension-preview .asma-art-overlay-wrap{display:flex!important;position:absolute!important;left:50%!important;top:18%!important;transform:translateX(-50%)!important}";
     // Keep the artwork measurement line outside the artwork at every size.
     style.textContent += `
       #product-details .asma-art-measure {
@@ -272,7 +274,22 @@
             thumbBox.appendChild(dimensionThumb);
             dimensionThumb.addEventListener("click", function () {
                 livePreview.style.display = "block";
+                livePreview.style.width = "100%";
+                livePreview.style.minHeight = "0";
                 mainImage.style.display = "none";
+                const stage = livePreview.querySelector(".asma-art-stage");
+                if (stage) {
+                    stage.style.display = "block";
+                    stage.style.width = "100%";
+                    stage.style.height = "auto";
+                    stage.style.minHeight = "300px";
+                    stage.style.aspectRatio = "1920 / 1261";
+                    const room = stage.querySelector(".asma-room-background");
+                    if (room) { room.style.display = "block"; room.style.position = "absolute"; room.style.inset = "0"; room.style.width = "100%"; room.style.height = "100%"; room.style.objectFit = "cover"; }
+                    const overlay = stage.querySelector(".asma-art-overlay-wrap");
+                    if (overlay) { overlay.style.display = "flex"; overlay.style.position = "absolute"; overlay.style.left = "50%"; overlay.style.top = "18%"; overlay.style.transform = "translateX(-50%)"; }
+                }
+                updateArtworkPreview();
                 thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.toggle("active", item === dimensionThumb); });
             });
             thumbBox.querySelectorAll(".thumb:not(.asma-dimension-thumb)").forEach(function(item) {
