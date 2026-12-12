@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../style.css">
 
     <style>
+        body { background:linear-gradient(120deg,#fff3cf,#f7c24d); color:#29251f; }
         .checkout-container {
             max-width: 1100px;
             margin: 45px auto;
@@ -20,8 +21,10 @@
         .checkout-form,
         .order-summary {
             padding: 25px;
-            border: 1px solid #eee;
-            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 12px;
+            background:rgba(255,253,248,.94);
+            box-shadow:0 12px 32px rgba(60,43,15,.08);
         }
 
         .checkout-form h2,
@@ -59,8 +62,9 @@
         .place-order-button {
             width: 100%;
             padding: 15px;
-            background: #222;
-            color: white;
+            background: #29251f;
+            color: #fff8e9;
+            border-radius: 6px;
             border: none;
             cursor: pointer;
             font-size: 16px;
@@ -112,14 +116,14 @@
         Welcome to HOTANI ACRYLIC STORE
     </div>
 
-    <header style="padding:20px 4%;border-bottom:1px solid #eee;">
+    <header style="padding:20px 4%;border-bottom:1px solid #eee;background:#fffaf0;">
         <a href="../index.html" style="font-size:22px;font-weight:bold;">
             HOTANI ACRYLIC STORE
         </a>
         <a href="../index.html" style="float:right;">Home</a>
     </header>
 
-    <nav style="padding:15px 4%;background:#f7f7f7;">
+    <nav style="padding:15px 4%;background:#fff3d4;">
         <a href="../index.html">Home</a> /
         <a href="cart.html">Cart</a> / Checkout
     </nav>
@@ -179,7 +183,7 @@
                 </div>
 
                 <p style="font-size:13px;color:#666;margin-top:18px;">
-                    Your order details will be sent to our WhatsApp for confirmation.
+                    Your order request will open in WhatsApp. Our team will confirm product availability, delivery charges and payment details before final confirmation.
                 </p>
 
                 <a href="cart.html">← Back to Cart</a>
@@ -193,12 +197,12 @@
     </footer>
 
     <script>
-        const WHATSAPP_NUMBER = "";
+        const WHATSAPP_NUMBER = "923336461771";
 
         let cart = [];
 
         try {
-            cart = JSON.parse(localStorage.getItem("hotani_cart")) || [];
+            cart = JSON.parse(localStorage.getItem("hotani_cart") || "[]");
         } catch (error) {
             cart = [];
         }
@@ -259,10 +263,7 @@
                 return;
             }
 
-            if (!WHATSAPP_NUMBER) {
-                alert("WhatsApp number abhi add nahi hua. Store ka WhatsApp number set karna baqi hai.");
-                return;
-            }
+            
 
             const name = document.getElementById("customer-name").value.trim();
             const phone = document.getElementById("customer-phone").value.trim();
