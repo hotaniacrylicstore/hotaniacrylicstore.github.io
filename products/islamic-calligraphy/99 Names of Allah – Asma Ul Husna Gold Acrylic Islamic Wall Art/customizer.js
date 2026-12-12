@@ -662,7 +662,7 @@
             : 1;
         const widthLimitedHeight = safeWidth / artworkRatio;
         const effectiveHeight = Math.min(safeHeight, widthLimitedHeight);
-        const visualHeight = Math.max(4.5, Math.min(22.5, effectiveHeight * 0.375));
+        const visualHeight = Math.max(6, Math.min(32, effectiveHeight * 0.56));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         artworkStage.style.setProperty("--asma-art-top", "18%");
         const liveWrap = artworkStage.querySelector(".asma-art-overlay-wrap");
