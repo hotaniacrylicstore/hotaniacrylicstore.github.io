@@ -203,7 +203,7 @@ window.HOTANI_GET_OFFER = function (product) {
 
 /* Complete product descriptions and dimensions from the store catalogue. */
 window.HOTANI_PRODUCT_DETAILS = {
-"asma-ul-husna-99-names":{dimensions:"12 × 24 in; 18 × 36 in; 24 × 48 in. Custom dimensions by quote.",description:"Custom-made Asma Ul Husna wall art. Select individual names, number of names and acrylic finish: Gold Acrylic, Silver Acrylic or Black Painted. Made to order."},
+"asma-ul-husna-99-names":{dimensions:"12 × 24 in; 18 × 36 in; 24 × 48 in. Custom dimensions: 12–60 inches per side, priced automatically by area. Inches and centimetres supported.",description:"Custom-made Asma Ul Husna wall art. Select individual names, number of names and acrylic finish: Gold Acrylic, Silver Acrylic or Black Painted. Standard and custom sizes are orderable; custom pricing is calculated automatically."},
 "fabi-ayyi-ala-i-rabbikuma-tukazziban":{dimensions:"8 × 24 in; 9.5 × 32 in.",description:"Islamic calligraphy wall art featuring Fabi Ayyi Ala'i Rabbikuma Tukazziban."},
 "gold-acrylic-bismillah":{dimensions:"6 × 24 in; 8 × 32 in. Custom size available.",description:"Gold acrylic Bismillah wall art with a refined finish for living rooms, entrances and prayer spaces. Custom sizing is available."},
 "hasbunallahu-wa-nimal-wakeel":{dimensions:"24 × 8 in; 32 × 8 in. Finishes: Gold Mirror Acrylic or Black Matte Wooden.",description:"Islamic calligraphy featuring Hasbunallahu Wa Ni'mal Wakeel. Choose Gold Mirror Acrylic or Black Matte Wooden finish."},
