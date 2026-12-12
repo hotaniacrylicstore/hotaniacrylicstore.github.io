@@ -66,6 +66,7 @@
       }
     `;
     style.textContent += "#product-details .asma-art-stage .asma-art-overlay-wrap{height:var(--asma-art-height,9%)!important;width:auto!important;max-height:none!important;min-height:0!important}#product-details .asma-art-stage .asma-art-overlay-wrap img{display:block!important;height:100%!important;width:auto!important;max-width:none!important;max-height:100%!important;object-fit:contain!important}#product-details .asma-art-stage .asma-art-measure{height:var(--asma-art-height,9%)!important;min-height:0!important}@media(max-width:700px){#product-details .asma-art-stage .asma-art-overlay-wrap img{max-width:none!important}}";
+    style.textContent += ".asma-gallery-control-bar{display:none;grid-template-columns:auto auto minmax(260px,1fr);gap:16px;align-items:start;padding:12px 10px;background:#f5f3ef;box-sizing:border-box;width:100%;overflow-x:auto}.asma-gallery-control-bar .asma-field{margin:0;min-width:0}.asma-gallery-control-bar .asma-field-title{font-size:9px;letter-spacing:.08em;white-space:nowrap;margin:0 0 7px}.asma-gallery-control-bar .asma-options{gap:5px;flex-wrap:nowrap}.asma-gallery-control-bar .asma-choice{min-width:42px;padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-colour-choice{width:30px;height:30px;min-width:30px;padding:2px}.asma-gallery-control-bar .asma-colour-dot{width:24px;height:24px}.asma-gallery-control-bar .asma-piece-buttons{gap:4px;padding:0;max-width:260px}.asma-gallery-control-bar .asma-piece-button{padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-custom-size{min-width:210px}.asma-gallery-dimension-preview{width:100%;box-sizing:border-box}.asma-gallery-dimension-preview .asma-art-stage{width:100%;min-height:300px;aspect-ratio:1920/1261;position:relative;overflow:hidden}.asma-gallery-dimension-preview .asma-room-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.asma-gallery-dimension-preview .asma-art-overlay-wrap{position:absolute;left:50%;top:18%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}";
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
@@ -248,11 +249,30 @@
         '</div>'
     ].join("");
 
-    // Put the live dimension visual in the main product gallery, as in the reference.
+    // Put the live dimension visual and its controls in the main product gallery,
+    // matching the reference store: clicking the Dimensions thumbnail opens this panel.
     const livePreview = info.querySelector(".asma-art-preview");
+    if (livePreview) {
+        const controlBar = document.createElement("div");
+        controlBar.className = "asma-gallery-control-bar";
+        const controlFields = [
+            document.getElementById("asma-colours"),
+            document.getElementById("asma-piece-buttons"),
+            document.getElementById("asma-sizes")
+        ];
+        controlFields.forEach(function (control) {
+            if (!control) return;
+            const field = control.closest(".asma-field");
+            if (field) controlBar.appendChild(field);
+        });
+        const stage = livePreview.querySelector(".asma-art-stage");
+        if (stage) stage.insertAdjacentElement("afterend", controlBar);
+        livePreview.appendChild(controlBar);
+        livePreview.style.display = "none";
+    }
     if (livePreview && gallery && mainImage) {
         livePreview.classList.add("asma-gallery-dimension-preview");
-        livePreview.style.display = "block";
+        livePreview.style.display = "none";
         livePreview.style.margin = "0";
         livePreview.style.padding = "0";
         livePreview.style.border = "0";
@@ -275,6 +295,8 @@
             dimensionThumb.addEventListener("click", function () {
                 livePreview.style.display = "block";
                 livePreview.style.width = "100%";
+                const controlBar = livePreview.querySelector(".asma-gallery-control-bar");
+                if (controlBar) controlBar.style.display = "grid";
                 livePreview.style.minHeight = "0";
                 mainImage.style.display = "none";
                 const stage = livePreview.querySelector(".asma-art-stage");
@@ -295,18 +317,20 @@
             thumbBox.querySelectorAll(".thumb:not(.asma-dimension-thumb)").forEach(function(item) {
                 item.addEventListener("click", function () {
                     livePreview.style.display = "none";
+                    const controlBar = livePreview.querySelector(".asma-gallery-control-bar");
+                    if (controlBar) controlBar.style.display = "none";
                     mainImage.style.display = "block";
                 });
             });
 
-            // Open the live room-scale preview by default, matching the supplied reference video.
-            // Keep the regular product photos available as alternate gallery thumbnails.
-            livePreview.style.display = "block";
-            livePreview.style.width = "100%";
-            livePreview.style.minHeight = "0";
-            mainImage.style.display = "none";
+            // Start with the normal product image. The Dimensions thumbnail opens
+            // the room mockup and the colour / piece / size controls beneath it.
+            livePreview.style.display = "none";
+            mainImage.style.display = "block";
+            const controlBar = livePreview.querySelector(".asma-gallery-control-bar");
+            if (controlBar) controlBar.style.display = "none";
             thumbBox.querySelectorAll(".thumb").forEach(function(item) {
-                item.classList.toggle("active", item === dimensionThumb);
+                item.classList.toggle("active", false);
             });
         }
     }
