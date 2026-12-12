@@ -56,7 +56,9 @@
             document.title;
         const productPrice = Number(product?.offerPrice) > 0
             ? Number(product.offerPrice)
-            : Number(product?.price) || 0;
+            : Number(product?.price) > 0
+                ? Number(product.price)
+                : Number(product?.asmaUlHusnaCustomizer?.pricing?.["12x24"]?.["1"]?.salePrice) || 0;
 
         track("ViewContent", {
             content_type: "product",
@@ -135,11 +137,11 @@
 
     // InitiateCheckout: cart must contain at least one item.
     document.addEventListener("click", function (event) {
-        const button = event.target.closest("#checkout-button, #whatsapp-checkout, .checkout-btn, .place-order-button, #buy-now");
+        const button = event.target.closest("#checkout-button, #whatsapp-checkout, .checkout-btn, #buy-now");
         if (!button) return;
         const cart = readCart();
 
-        if (button.id === "buy-now" && !cart.length) {
+        if (button.id === "buy-now") {
             const productId = new URLSearchParams(window.location.search).get("id");
             const productName = document.querySelector("h1")?.textContent?.trim() || document.title;
             const priceText = document.querySelector(".sale-price")?.textContent || "";
@@ -180,6 +182,13 @@
         const cart = readCart();
         if (!cart.length) return;
 
+        track("InitiateCheckout", {
+            content_type: "product",
+            content_ids: cart.map(item => String(item.productId || item.id || "")),
+            num_items: cartCount(cart),
+            currency: CURRENCY,
+            value: cartValue(cart)
+        });
         track("Lead", {
             content_type: "product",
             content_ids: cart.map(item => String(item.productId || item.id || "")),
