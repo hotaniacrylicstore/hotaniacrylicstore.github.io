@@ -1,5 +1,5 @@
-/* HOTANI ACRYLIC STORE — PRODUCT REVIEWS, VOTES & VISITOR COUNTER
-   Shared public counters: CounterAPI. Reviews are emailed for manual verification;
+/* HOTANI ACRYLIC STORE — PRODUCT REVIEWS & VOTES
+   Reviews are emailed for manual verification;
    only manually approved entries are displayed.
 */
 (function () {
@@ -25,36 +25,6 @@
         return fetch(url, { method: "GET", mode: "cors", cache: "no-store" }).then(function (response) {
             if (!response.ok) throw new Error("Counter service unavailable");
             return response.json();
-        });
-    }
-
-    function addVisitorCounter() {
-        var footer = document.querySelector("#site-footer .footer-bottom") ||
-                     document.querySelector(".product-footer") ||
-                     document.querySelector("footer");
-        var widget = document.getElementById("hotani-visitor-counter");
-
-        if (footer && !widget) {
-            widget = document.createElement("div");
-            widget.id = "hotani-visitor-counter";
-            widget.innerHTML = '<span aria-hidden="true">👥</span><span>Store visitors</span><strong>—</strong><a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color:#e7c985;font-size:10px;text-decoration:underline">Counter</a>';
-            footer.appendChild(widget);
-        }
-
-        // Track page visits even on utility pages that do not have a footer.
-        var pageKey = "page-" + (window.location.pathname || "/").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-        requestCounter("view", pageKey, false).catch(function () {
-            return null;
-        }).then(function () {
-            return requestCounter("view", "any", true, "unique=true");
-        }).then(function (data) {
-            var value = widget && widget.querySelector("strong");
-            if (value && Number.isFinite(Number(data.value))) {
-                value.textContent = Number(data.value).toLocaleString();
-            }
-        }).catch(function () {
-            var value = widget && widget.querySelector("strong");
-            if (value) value.textContent = "Unavailable";
         });
     }
 
@@ -225,37 +195,6 @@
         renderReviews(product);
     }
 
-    function ensureVisitorCounter() {
-        var footer = document.querySelector("#site-footer .footer-bottom") ||
-                     document.querySelector(".product-footer") ||
-                     document.querySelector("footer");
-        var widget = document.getElementById("hotani-visitor-counter");
-
-        if (!widget && footer) {
-            widget = document.createElement("div");
-            widget.id = "hotani-visitor-counter";
-            widget.innerHTML = '<span aria-hidden="true">👥</span><span>Store visitors</span><strong>—</strong><a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer" style="color:#e7c985;font-size:10px;text-decoration:underline">Counter</a>';
-            footer.appendChild(widget);
-        }
-
-        if (!window.__HOTANI_VISITOR_TRACKED__) {
-            window.__HOTANI_VISITOR_TRACKED__ = true;
-            var pageKey = "page-" + (window.location.pathname || "/").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-            requestCounter("view", pageKey, false).catch(function () { return null; }).then(function () {
-                return requestCounter("view", "any", true, "unique=true");
-            }).then(function (data) {
-                var value = widget && widget.querySelector("strong");
-                if (value && Number.isFinite(Number(data.value))) {
-                    value.textContent = Number(data.value).toLocaleString();
-                }
-            }).catch(function () {
-                var value = widget && widget.querySelector("strong");
-                if (value) value.textContent = "Unavailable";
-            });
-        }
-        return Boolean(widget);
-    }
-
     function renderProductEngagementWithRetry(attempt) {
         var params = new URLSearchParams(window.location.search);
         var productId = params.get("id");
@@ -289,7 +228,6 @@
     }
 
     function init() {
-        ensureVisitorCounter();
         renderProductEngagementWithRetry(0);
     }
 
