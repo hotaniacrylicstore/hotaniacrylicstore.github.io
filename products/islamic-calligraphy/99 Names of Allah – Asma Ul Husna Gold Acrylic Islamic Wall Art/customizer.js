@@ -69,6 +69,23 @@
     style.textContent += ".asma-gallery-control-bar{display:none;grid-template-columns:auto auto minmax(260px,1fr);gap:16px;align-items:start;padding:12px 10px;background:#f5f3ef;box-sizing:border-box;width:100%;overflow-x:auto}.asma-gallery-control-bar .asma-field{margin:0;min-width:0}.asma-gallery-control-bar .asma-field-title{font-size:9px;letter-spacing:.08em;white-space:nowrap;margin:0 0 7px}.asma-gallery-control-bar .asma-options{gap:5px;flex-wrap:nowrap}.asma-gallery-control-bar .asma-choice{min-width:42px;padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-colour-choice{width:30px;height:30px;min-width:30px;padding:2px}.asma-gallery-control-bar .asma-colour-dot{width:24px;height:24px}.asma-gallery-control-bar .asma-piece-buttons{gap:4px;padding:0;max-width:260px}.asma-gallery-control-bar .asma-piece-button{padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-custom-size{min-width:210px}.asma-gallery-dimension-preview{width:100%;box-sizing:border-box}.asma-gallery-dimension-preview .asma-art-stage{width:100%;min-height:300px;aspect-ratio:1920/1261;position:relative;overflow:hidden}.asma-gallery-dimension-preview .asma-room-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.asma-gallery-dimension-preview .asma-art-overlay-wrap{position:absolute;left:50%;top:18%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}";
     style.textContent += ".asma-options-panel{border:1px solid #e6d6b8;background:#fffdf8;padding:14px 16px;margin:18px 0;border-radius:6px;display:flex;flex-direction:column;gap:14px;align-items:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden}.asma-options-panel-heading{grid-column:auto;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#67491f;padding-bottom:9px;border-bottom:1px solid #eee2cf}.asma-options-panel .asma-field{margin:0;min-width:0}.asma-options-panel .asma-field-title{font-size:10px;letter-spacing:.08em;white-space:normal;margin-bottom:8px}.asma-options-panel .asma-options{gap:6px;flex-wrap:wrap}.asma-options-panel #asma-sizes{display:flex;gap:8px;flex-wrap:wrap;width:100%;min-width:0}.asma-options-panel #asma-sizes .asma-choice{flex:0 1 auto;min-width:92px;max-width:100%;padding:9px 11px;font-size:11px;box-sizing:border-box}.asma-options-panel .asma-piece-buttons{display:flex;gap:5px;flex-wrap:wrap;overflow:visible;padding:0;max-width:100%;min-width:0}.asma-options-panel .asma-piece-button{padding:8px 9px;font-size:10px}.asma-options-panel .asma-colour-options{gap:7px}.asma-options-panel .asma-colour-choice{width:34px;height:34px;min-width:34px}.asma-options-panel .asma-colour-dot{width:27px;height:27px}.asma-options-panel .asma-custom-size{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}.asma-options-panel .asma-custom-size label{min-width:0}.asma-options-panel .asma-custom-size input{max-width:100%;min-width:0}.asma-gallery-control-bar{display:none!important}@media(max-width:600px){.asma-options-panel{padding:12px}.asma-options-panel .asma-custom-size{grid-template-columns:minmax(0,1fr)}}";
     style.textContent += ".asma-dimension-options{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;margin:14px 0 0;border:1px solid #e6d6b8;border-radius:7px;background:#fffdf8;box-sizing:border-box;width:100%;min-width:0}.asma-dimension-options-heading{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#67491f;padding-bottom:9px;border-bottom:1px solid #eee2cf}.asma-dimension-options .asma-field{margin:0;min-width:0}.asma-dimension-options .asma-field-title{font-size:10px;letter-spacing:.08em;margin:0 0 8px}.asma-dimension-options .asma-options{display:flex;flex-wrap:wrap;gap:8px}.asma-dimension-options .asma-choice{min-width:84px;padding:9px 11px;box-sizing:border-box}.asma-dimension-options .asma-colour-choice{min-width:36px;width:36px;height:36px;padding:3px}.asma-dimension-options .asma-colour-dot{width:28px;height:28px}.asma-dimension-options .asma-custom-size{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;margin-top:10px}.asma-dimension-options .asma-custom-size.is-visible{display:grid}.asma-dimension-options .asma-custom-size label{min-width:0}.asma-dimension-options .asma-custom-size input,.asma-dimension-options .asma-custom-size select{width:100%;max-width:100%;box-sizing:border-box}@media(max-width:600px){.asma-dimension-options{padding:12px}.asma-dimension-options .asma-custom-size{grid-template-columns:minmax(0,1fr)}}";
+
+    style.textContent += `
+      /* Compact, single-row piece selector with horizontal scrolling. */
+      #product-details .asma-options-panel .asma-piece-buttons {
+        display:flex !important; flex-wrap:nowrap !important; overflow-x:auto !important;
+        overflow-y:hidden !important; width:100% !important; max-width:100% !important;
+        min-width:0 !important; gap:7px !important; padding:3px 2px 11px !important;
+        scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+      }
+      #product-details .asma-options-panel .asma-piece-button {
+        flex:0 0 auto !important; white-space:nowrap !important; min-width:max-content !important;
+      }
+      #product-details .asma-price-box { display:block !important; width:100% !important; box-sizing:border-box !important; margin:12px 0 16px !important; }
+      #product-details .asma-price-heading { font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#6f542d; margin-bottom:5px; }
+      #product-details .asma-price-value { min-height:30px; }
+      #product-details .asma-price-note { line-height:1.5; }
+    `;
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
@@ -245,7 +262,7 @@
 
 
         '<div class="asma-field"><label class="asma-field-title" for="asma-order-quantity">Order Quantity</label><div class="asma-quantity-control"><button type="button" id="asma-quantity-minus" aria-label="Decrease quantity">−</button><input id="asma-order-quantity" type="number" min="1" max="10" value="1"><button type="button" id="asma-quantity-plus" aria-label="Increase quantity">+</button></div></div>',
-        '<div class="asma-price-box"><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Pricing is not set yet. Please contact HOTANI to confirm this option.</div></div>',
+        '<div class="asma-price-box"><div class="asma-price-heading">Price</div><div class="asma-price-value" id="asma-price">Price to be confirmed</div><div class="asma-price-note" id="asma-price-note">Select a size and dimensions to see the live price.</div></div>',
         '<button class="action-button add-button asma-order-disabled" id="asma-add-cart" type="button" disabled>ADD TO CART</button>',
         '<button class="action-button buy-button asma-order-disabled" id="asma-buy-now" type="button" disabled>BUY IT NOW — ORDER ON WHATSAPP</button>',
         '</div>'
@@ -696,10 +713,14 @@
             priceText.innerHTML = price.original
                 ? '<div class="asma-price-line"><span class="asma-price-label">Original Price</span><del class="asma-price-old">' + formatMoney(price.original) + '</del></div><div class="asma-price-line asma-sale-line"><span class="asma-price-label">Sale Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong><span class="asma-price-off">25% OFF</span></div>'
                 : '<div class="asma-price-line asma-sale-line"><span class="asma-price-label">Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong></div>';
-            priceNote.textContent = selectedSize.replace("x", " × ") + ' inches • ' + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") + (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
+            priceNote.textContent = (customSizeActive
+                ? customWidthInput.value + " × " + customHeightInput.value + " " + (customUnitSelect.value === "cm" ? "cm" : "inches")
+                : selectedSize.replace("x", " × ") + " inches") +
+                " • " + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") +
+                (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
         } else if (customSizeActive) {
             priceText.textContent = "Enter valid custom dimensions";
-            priceNote.textContent = "Custom size must be between " + customMin + " and " + customMax + " inches on each side.";
+            priceNote.textContent = "Enter width and height between " + customMin + " and " + customMax + " inches to calculate the price automatically.";
         } else {
             priceText.textContent = "Price to be confirmed";
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
