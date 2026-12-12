@@ -84,7 +84,7 @@
     // AddToCart: compare cart contents before/after genuine add buttons are used.
     document.addEventListener("click", function (event) {
         const button = event.target.closest(
-            ".add-to-cart-btn, #add-cart, #detail-add-to-cart, #fbt-add-selected"
+            ".add-to-cart-btn, [data-add], #add-cart, #detail-add-to-cart, #fbt-add-selected"
         );
         if (!button) return;
 
@@ -135,7 +135,7 @@
 
     // InitiateCheckout: cart must contain at least one item.
     document.addEventListener("click", function (event) {
-        const button = event.target.closest("#checkout-button, .place-order-button, #buy-now");
+        const button = event.target.closest("#checkout-button, #whatsapp-checkout, .checkout-btn, .place-order-button, #buy-now");
         if (!button) return;
         const cart = readCart();
 
@@ -168,7 +168,7 @@
     // Contact: record an intentional WhatsApp hand-off.
     document.addEventListener("click", function (event) {
         const link = event.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
-        const directWhatsAppButton = event.target.closest("#buy-now, #checkout-button");
+        const directWhatsAppButton = event.target.closest("#buy-now, #checkout-button, #whatsapp-checkout, .checkout-btn");
         if (!link && !directWhatsAppButton) return;
         track("Contact", { contact_method: "WhatsApp" });
     }, true);
