@@ -86,6 +86,33 @@
       #product-details .asma-price-value { min-height:30px; }
       #product-details .asma-price-note { line-height:1.5; }
     `;
+    /* Keep mobile dimension preview geometrically identical to desktop. */
+    style.textContent += `
+      @media (max-width: 700px) {
+        #product-details .asma-gallery-dimension-preview .asma-art-stage,
+        #product-details .asma-art-stage {
+          aspect-ratio: 1920 / 1261 !important;
+          height: auto !important;
+          min-height: 0 !important;
+          overflow: hidden !important;
+        }
+        #product-details .asma-art-stage .asma-room-background {
+          object-fit: cover !important;
+        }
+        #product-details .asma-art-stage .asma-art-overlay-wrap {
+          left: 50% !important;
+          top: 18% !important;
+          transform: translateX(-50%) !important;
+        }
+        #product-details .asma-art-stage .asma-art-overlay-wrap img {
+          max-width: none !important;
+          max-height: 100% !important;
+          width: auto !important;
+          height: 100% !important;
+          object-fit: contain !important;
+        }
+      }
+    `;
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
@@ -609,21 +636,30 @@
         const asset = colourAssets[selectedColour.id] || colourAssets.gold;
         artworkPreviewImage.src = "../" + assetBase + asset;
         let heightInches;
+        let widthInches;
         if (customSizeActive) {
             const width = Number(customWidthInput.value);
             const height = Number(customHeightInput.value);
+            widthInches = dimensionInches(width);
             heightInches = dimensionInches(height);
             const unit = customUnitSelect.value === "cm" ? "cm" : "inches";
             artworkDimensions.textContent = (width > 0 ? width : "—") + " × " + (height > 0 ? height : "—") + " " + unit;
         } else {
-            heightInches = Number(String(selectedSize).split("x")[1] || selectedSize);
+            const dimensions = String(selectedSize).split("x");
+            widthInches = Number(dimensions[0] || selectedSize);
+            heightInches = Number(dimensions[1] || selectedSize);
             artworkDimensions.textContent = selectedSize.indexOf("x") >= 0 ? selectedSize.replace("x", " × ") + '" overall size' : selectedSize + '" height';
         }
         const safeHeight = Number.isFinite(heightInches) && heightInches > 0 ? heightInches : 24;
-        // Scale the actual overlay directly against the room image. The earlier
-        // 10–38% range made the artwork look oversized and visually insensitive.
-        // 24", 36", and 48" decor heights now render at 9%, 13.5%, and 18%.
-        const visualHeight = Math.max(4.5, Math.min(22.5, safeHeight * 0.375));
+        const safeWidth = Number.isFinite(widthInches) && widthInches > 0 ? widthInches : safeHeight;
+        // Scale against both entered dimensions while preserving the artwork's own proportions.
+        // This makes the artwork visibly respond when either custom width or height changes.
+        const artworkRatio = artworkPreviewImage.naturalWidth > 0 && artworkPreviewImage.naturalHeight > 0
+            ? artworkPreviewImage.naturalWidth / artworkPreviewImage.naturalHeight
+            : 1;
+        const widthLimitedHeight = safeWidth / artworkRatio;
+        const effectiveHeight = Math.min(safeHeight, widthLimitedHeight);
+        const visualHeight = Math.max(4.5, Math.min(22.5, effectiveHeight * 0.375));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         artworkStage.style.setProperty("--asma-art-top", "18%");
         const liveWrap = artworkStage.querySelector(".asma-art-overlay-wrap");
