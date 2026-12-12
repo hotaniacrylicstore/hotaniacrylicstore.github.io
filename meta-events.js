@@ -84,7 +84,7 @@
     // AddToCart: compare cart contents before/after genuine add buttons are used.
     document.addEventListener("click", function (event) {
         const button = event.target.closest(
-            ".add-to-cart-btn, #add-cart, #fbt-add-selected"
+            ".add-to-cart-btn, #add-cart, #detail-add-to-cart, #fbt-add-selected"
         );
         if (!button) return;
 
