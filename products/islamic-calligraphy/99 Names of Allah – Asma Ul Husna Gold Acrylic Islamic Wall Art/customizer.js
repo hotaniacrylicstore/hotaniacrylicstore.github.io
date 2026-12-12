@@ -606,7 +606,22 @@
     }
 
     function getPrice() {
-        if (customSizeActive) return null;
+        if (customSizeActive) {
+            const width = dimensionInches(customWidthInput.value);
+            const height = dimensionInches(customHeightInput.value);
+            const customPricing = config.customSize || {};
+            const min = Number(customPricing.minimumInches || 12);
+            const max = Number(customPricing.maximumInches || 60);
+            if (!(width >= min && width <= max && height >= min && height <= max)) return null;
+            const area = width * height;
+            const pieces = Number(pieceSelect.value) || 1;
+            const saleRate = Number(customPricing.saleRatePerSquareInch || (125 / 12));
+            const originalRate = Number(customPricing.originalRatePerSquareInch || (125 / 9));
+            return {
+                current: Math.round(area * saleRate * pieces),
+                original: Math.round(area * originalRate * pieces)
+            };
+        }
         const row = config.pricing[selectedSize] && config.pricing[selectedSize][pieceSelect.value];
         if (!row) return null;
         const original = Number(row.originalPrice);
@@ -679,14 +694,14 @@
                 : '<div class="asma-price-line asma-sale-line"><span class="asma-price-label">Price</span><strong class="asma-price-sale">' + formatMoney(price.current) + '</strong></div>';
             priceNote.textContent = selectedSize.replace("x", " × ") + ' inches • ' + pieceSelect.value + (Number(pieceSelect.value) === 1 ? " piece" : " pieces") + (price.original ? " • You save " + formatMoney(price.original - price.current) : "");
         } else if (customSizeActive) {
-            priceText.textContent = "Custom size — price on request";
-            priceNote.textContent = "We will confirm the custom dimensions and send you a quotation on WhatsApp.";
+            priceText.textContent = "Enter valid custom dimensions";
+            priceNote.textContent = "Custom size must be between " + customMin + " and " + customMax + " inches on each side.";
         } else {
             priceText.textContent = "Price to be confirmed";
             priceNote.textContent = "No price is configured for this size and quantity yet. Set it in the product.js pricing table before accepting orders.";
         }
-        const canOrder = match && customDimensionsValid && (!!price || customSizeActive);
-        addButton.textContent = !match ? "SELECT " + Math.max(0, Number(pieceSelect.value) - selectedNames.size) + " NAME(S) TO ADD TO CART" : (price ? "ADD TO CART" : (customSizeActive ? "REQUEST CUSTOM SIZE QUOTE" : "REQUEST PRICE ON WHATSAPP"));
+        const canOrder = match && customDimensionsValid && !!price;
+        addButton.textContent = !match ? "SELECT " + Math.max(0, Number(pieceSelect.value) - selectedNames.size) + " NAME(S) TO ADD TO CART" : (price ? "ADD TO CART" : (customSizeActive ? "ENTER VALID CUSTOM SIZE" : "REQUEST PRICE ON WHATSAPP"));
         addButton.disabled = !match || !customDimensionsValid;
         addButton.classList.toggle("asma-order-disabled", addButton.disabled);
         buyButton.disabled = !canOrder;
@@ -776,9 +791,7 @@
         message += "Product: " + product.name + "\nSKU: " + product.sku + "\n";
         message += "Size: " + details.size + "\nColour: " + details.colour + "\nPieces: " + details.pieces + "\nOrder quantity: " + orderQuantity + "\n";
         message += "Selected Names of Allah (" + details.selectedNames.length + "):\n" + details.selectedNames.join("\n") + "\n";
-        message += customSizeActive
-            ? "Price: Please provide a quotation for this custom size.\n"
-            : "Unit price: " + formatMoney(currentPrice) + "\nTotal: " + formatMoney(currentPrice * orderQuantity) + "\n";
+        message += "Unit price: " + formatMoney(currentPrice) + "\nTotal: " + formatMoney(currentPrice * orderQuantity) + "\n";
         message += "Product Link: " + window.location.href + "\n\nPlease confirm my order. JazakAllah.";
         window.open("https://wa.me/923336461771?text=" + encodeURIComponent(message), "_blank");
     }
