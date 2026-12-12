@@ -273,14 +273,12 @@
             dimensionThumb.addEventListener("click", function () {
                 livePreview.style.display = "block";
                 mainImage.style.display = "none";
-                if (typeof showDimensionControls === "function") showDimensionControls();
                 thumbBox.querySelectorAll(".thumb").forEach(function(item){ item.classList.toggle("active", item === dimensionThumb); });
             });
             thumbBox.querySelectorAll(".thumb:not(.asma-dimension-thumb)").forEach(function(item) {
                 item.addEventListener("click", function () {
                     livePreview.style.display = "none";
                     mainImage.style.display = "block";
-                    if (typeof restoreDimensionControls === "function") restoreDimensionControls();
                 });
             });
 
@@ -288,7 +286,6 @@
             // Keep the regular product photos available as alternate gallery thumbnails.
             livePreview.style.display = "block";
             mainImage.style.display = "none";
-            showDimensionControls();
             dimensionThumb.click();
         }
     }
@@ -319,31 +316,6 @@
     const artworkPreviewImage = document.getElementById("asma-art-preview-image");
     const artworkDimensions = document.getElementById("asma-art-dimensions");
     const artworkStage = root.querySelector(".asma-art-stage");
-    const colourField = colourBox ? colourBox.closest(".asma-field") : null;
-    const sizeField = sizeBox ? sizeBox.closest(".asma-field") : null;
-    const dimensionControls = document.createElement("div");
-    dimensionControls.className = "asma-dimension-controls";
-    dimensionControls.style.display = "none";
-    let showDimensionControls = function () {};
-    let restoreDimensionControls = function () {};
-    if (livePreview && artworkStage && colourField && sizeField) {
-        const colourMarker = document.createComment("HOTANI colour field position");
-        const sizeMarker = document.createComment("HOTANI size field position");
-        colourField.parentNode.insertBefore(colourMarker, colourField);
-        sizeField.parentNode.insertBefore(sizeMarker, sizeField);
-        livePreview.appendChild(dimensionControls);
-        showDimensionControls = function () {
-            dimensionControls.appendChild(colourField);
-            dimensionControls.appendChild(sizeField);
-            dimensionControls.style.display = "block";
-        };
-        restoreDimensionControls = function () {
-            if (colourMarker.parentNode) colourMarker.parentNode.insertBefore(colourField, colourMarker.nextSibling);
-            if (sizeMarker.parentNode) sizeMarker.parentNode.insertBefore(sizeField, sizeMarker.nextSibling);
-            dimensionControls.style.display = "none";
-        };
-    }
-
     config.sizes.forEach(function (size) {
         const button = document.createElement("button");
         button.type = "button";
