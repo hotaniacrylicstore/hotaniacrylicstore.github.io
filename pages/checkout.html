@@ -215,6 +215,21 @@
             return "Rs. " + Number(price).toLocaleString("en-PK");
         }
 
+        function optionSummary(item) {
+            const parts = [];
+            if (item.customSize) parts.push("Selected size/options: " + item.customSize);
+            if (item.customOptions) parts.push("Custom options: " + (typeof item.customOptions === "string" ? item.customOptions : JSON.stringify(item.customOptions)));
+            const details = item.personalisation || item.customDetails;
+            if (details) {
+                if (details.name || details.houseNumber) parts.push("Name/Number: " + (details.houseNumber || details.name));
+                if (details.message || details.customText) parts.push("Text: " + (details.customText || details.message));
+                if (details.artworkName) parts.push("Artwork file: " + details.artworkName);
+                if (details.pictureNote) parts.push(details.pictureNote);
+                if (details.instruction) parts.push(details.instruction);
+            }
+            return parts;
+        }
+
         function displayOrder() {
             if (cart.length === 0) {
                 itemsContainer.innerHTML = `
@@ -231,6 +246,7 @@
                 <div class="order-item">
                     <span>
                         ${escapeHTML(item.name)} × ${Number(item.quantity)}
+                        ${optionSummary(item).length ? '<small class="checkout-option-summary">' + escapeHTML(optionSummary(item).join(' · ')) + '</small>' : ''}
                     </span>
                     <strong>
                         ${formatPrice(Number(item.price) * Number(item.quantity))}
@@ -287,8 +303,12 @@
             cart.forEach((item, index) => {
                 message +=
                     (index + 1) + ". " + item.name + "\n" +
-                    "Quantity: " + item.quantity + "\n" +
-                    "Price: " + formatPrice(item.price * item.quantity) + "\n\n";
+                    "Quantity: " + item.quantity + "\n";
+                optionSummary(item).forEach(detail => {
+                    message += detail + "\n";
+                });
+                if (item.productUrl) message += "Product Link: " + item.productUrl + "\n";
+                message += "Price: " + formatPrice(item.price * item.quantity) + "\n\n";
             });
 
             const total = cart.reduce(
