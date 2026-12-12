@@ -282,6 +282,13 @@
                     if (typeof restoreDimensionControls === "function") restoreDimensionControls();
                 });
             });
+
+            // Open the live room-scale preview by default, matching the supplied reference video.
+            // Keep the regular product photos available as alternate gallery thumbnails.
+            livePreview.style.display = "block";
+            mainImage.style.display = "none";
+            showDimensionControls();
+            dimensionThumb.click();
         }
     }
 
