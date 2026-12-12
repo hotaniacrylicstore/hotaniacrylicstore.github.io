@@ -63,6 +63,7 @@
         }
       }
     `;
+    style.textContent += "#product-details .asma-art-stage .asma-art-overlay-wrap{height:var(--asma-art-height,9%)!important;width:auto!important;max-height:none!important;min-height:0!important}#product-details .asma-art-stage .asma-art-overlay-wrap img{display:block!important;height:100%!important;width:auto!important;max-width:none!important;max-height:100%!important;object-fit:contain!important}#product-details .asma-art-stage .asma-art-measure{height:var(--asma-art-height,9%)!important;min-height:0!important}@media(max-width:700px){#product-details .asma-art-stage .asma-art-overlay-wrap img{max-width:none!important}}";
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
@@ -498,6 +499,10 @@
         const visualHeight = Math.max(4.5, Math.min(22.5, safeHeight * 0.375));
         artworkStage.style.setProperty("--asma-art-height", visualHeight + "%");
         artworkStage.style.setProperty("--asma-art-top", "18%");
+        const liveWrap = artworkStage.querySelector(".asma-art-overlay-wrap");
+        const liveArtwork = artworkStage.querySelector(".asma-art-overlay-wrap img");
+        if (liveWrap) liveWrap.style.setProperty("height", visualHeight + "%", "important");
+        if (liveArtwork) { liveArtwork.style.setProperty("height", "100%", "important"); liveArtwork.style.setProperty("width", "auto", "important"); }
         const artworkWrap = artworkStage.querySelector(".asma-art-overlay-wrap");
         if (artworkWrap) {
             artworkWrap.style.height = visualHeight + "%";
