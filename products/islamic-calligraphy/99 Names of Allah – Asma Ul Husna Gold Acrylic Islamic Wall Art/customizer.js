@@ -68,6 +68,7 @@
     style.textContent += "#product-details .asma-art-stage .asma-art-overlay-wrap{height:var(--asma-art-height,9%)!important;width:auto!important;max-height:none!important;min-height:0!important}#product-details .asma-art-stage .asma-art-overlay-wrap img{display:block!important;height:100%!important;width:auto!important;max-width:none!important;max-height:100%!important;object-fit:contain!important}#product-details .asma-art-stage .asma-art-measure{height:var(--asma-art-height,9%)!important;min-height:0!important}@media(max-width:700px){#product-details .asma-art-stage .asma-art-overlay-wrap img{max-width:none!important}}";
     style.textContent += ".asma-gallery-control-bar{display:none;grid-template-columns:auto auto minmax(260px,1fr);gap:16px;align-items:start;padding:12px 10px;background:#f5f3ef;box-sizing:border-box;width:100%;overflow-x:auto}.asma-gallery-control-bar .asma-field{margin:0;min-width:0}.asma-gallery-control-bar .asma-field-title{font-size:9px;letter-spacing:.08em;white-space:nowrap;margin:0 0 7px}.asma-gallery-control-bar .asma-options{gap:5px;flex-wrap:nowrap}.asma-gallery-control-bar .asma-choice{min-width:42px;padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-colour-choice{width:30px;height:30px;min-width:30px;padding:2px}.asma-gallery-control-bar .asma-colour-dot{width:24px;height:24px}.asma-gallery-control-bar .asma-piece-buttons{gap:4px;padding:0;max-width:260px}.asma-gallery-control-bar .asma-piece-button{padding:7px 9px;font-size:10px}.asma-gallery-control-bar .asma-custom-size{min-width:210px}.asma-gallery-dimension-preview{width:100%;box-sizing:border-box}.asma-gallery-dimension-preview .asma-art-stage{width:100%;min-height:300px;aspect-ratio:1920/1261;position:relative;overflow:hidden}.asma-gallery-dimension-preview .asma-room-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.asma-gallery-dimension-preview .asma-art-overlay-wrap{position:absolute;left:50%;top:18%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}";
     style.textContent += ".asma-options-panel{border:1px solid #e6d6b8;background:#fffdf8;padding:14px 16px;margin:18px 0;border-radius:6px;display:flex;flex-direction:column;gap:14px;align-items:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden}.asma-options-panel-heading{grid-column:auto;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#67491f;padding-bottom:9px;border-bottom:1px solid #eee2cf}.asma-options-panel .asma-field{margin:0;min-width:0}.asma-options-panel .asma-field-title{font-size:10px;letter-spacing:.08em;white-space:normal;margin-bottom:8px}.asma-options-panel .asma-options{gap:6px;flex-wrap:wrap}.asma-options-panel #asma-sizes{display:flex;gap:8px;flex-wrap:wrap;width:100%;min-width:0}.asma-options-panel #asma-sizes .asma-choice{flex:0 1 auto;min-width:92px;max-width:100%;padding:9px 11px;font-size:11px;box-sizing:border-box}.asma-options-panel .asma-piece-buttons{display:flex;gap:5px;flex-wrap:wrap;overflow:visible;padding:0;max-width:100%;min-width:0}.asma-options-panel .asma-piece-button{padding:8px 9px;font-size:10px}.asma-options-panel .asma-colour-options{gap:7px}.asma-options-panel .asma-colour-choice{width:34px;height:34px;min-width:34px}.asma-options-panel .asma-colour-dot{width:27px;height:27px}.asma-options-panel .asma-custom-size{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}.asma-options-panel .asma-custom-size label{min-width:0}.asma-options-panel .asma-custom-size input{max-width:100%;min-width:0}.asma-gallery-control-bar{display:none!important}@media(max-width:600px){.asma-options-panel{padding:12px}.asma-options-panel .asma-custom-size{grid-template-columns:minmax(0,1fr)}}";
+    style.textContent += ".asma-dimension-options{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;margin:14px 0 0;border:1px solid #e6d6b8;border-radius:7px;background:#fffdf8;box-sizing:border-box;width:100%;min-width:0}.asma-dimension-options-heading{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#67491f;padding-bottom:9px;border-bottom:1px solid #eee2cf}.asma-dimension-options .asma-field{margin:0;min-width:0}.asma-dimension-options .asma-field-title{font-size:10px;letter-spacing:.08em;margin:0 0 8px}.asma-dimension-options .asma-options{display:flex;flex-wrap:wrap;gap:8px}.asma-dimension-options .asma-choice{min-width:84px;padding:9px 11px;box-sizing:border-box}.asma-dimension-options .asma-colour-choice{min-width:36px;width:36px;height:36px;padding:3px}.asma-dimension-options .asma-colour-dot{width:28px;height:28px}.asma-dimension-options .asma-custom-size{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;margin-top:10px}.asma-dimension-options .asma-custom-size.is-visible{display:grid}.asma-dimension-options .asma-custom-size label{min-width:0}.asma-dimension-options .asma-custom-size input,.asma-dimension-options .asma-custom-size select{width:100%;max-width:100%;box-sizing:border-box}@media(max-width:600px){.asma-dimension-options{padding:12px}.asma-dimension-options .asma-custom-size{grid-template-columns:minmax(0,1fr)}}";
     document.head.appendChild(style);
     // Mobile-only gallery and dimension preview layout fixes.
     style.textContent += `
@@ -409,6 +410,76 @@
     });
     sizeBox.children[0].classList.add("is-active");
     colourBox.children[0].classList.add("is-active");
+    // Add a second, synchronized colour + size selector inside the Dimensions view.
+    // Both locations operate the same underlying product selections and pricing state.
+    if (livePreview && livePreview.querySelector(".asma-art-stage")) {
+        const dimensionOptions = document.createElement("div");
+        dimensionOptions.className = "asma-dimension-options";
+        dimensionOptions.innerHTML = '<div class="asma-dimension-options-heading">Adjust Colour & Size</div>';
+        const originalColourField = colourBox.closest(".asma-field");
+        const originalSizeField = sizeBox.closest(".asma-field");
+        const dimensionColourField = originalColourField.cloneNode(true);
+        const dimensionSizeField = originalSizeField.cloneNode(true);
+        dimensionColourField.classList.add("asma-dimension-colour-field");
+        dimensionSizeField.classList.add("asma-dimension-size-field");
+        dimensionColourField.querySelectorAll("[id]").forEach(function(el){ el.removeAttribute("id"); });
+        dimensionSizeField.querySelectorAll("[id]").forEach(function(el){ el.removeAttribute("id"); });
+        const dimensionColours = dimensionColourField.querySelector(".asma-colour-options");
+        const dimensionSizes = dimensionSizeField.querySelector(".asma-options");
+        const dimensionCustom = dimensionSizeField.querySelector(".asma-custom-size");
+        dimensionOptions.append(dimensionColourField, dimensionSizeField);
+        livePreview.querySelector(".asma-art-stage").insertAdjacentElement("afterend", dimensionOptions);
+
+        function syncDimensionOptions() {
+            const sourceColourButtons = Array.from(colourBox.querySelectorAll("button"));
+            const copyColourButtons = Array.from(dimensionColours.querySelectorAll("button"));
+            sourceColourButtons.forEach(function(button,index){
+                if(copyColourButtons[index]) copyColourButtons[index].classList.toggle("is-active",button.classList.contains("is-active"));
+            });
+            const sourceSizeButtons = Array.from(sizeBox.querySelectorAll("button"));
+            const copySizeButtons = Array.from(dimensionSizes.querySelectorAll("button"));
+            sourceSizeButtons.forEach(function(button,index){
+                if(copySizeButtons[index]) copySizeButtons[index].classList.toggle("is-active",button.classList.contains("is-active"));
+            });
+            dimensionCustom.classList.toggle("is-visible",customSizeBox.classList.contains("is-visible"));
+            const sourceInputs = customSizeBox.querySelectorAll("input,select");
+            const copyInputs = dimensionCustom.querySelectorAll("input,select");
+            sourceInputs.forEach(function(input,index){ if(copyInputs[index]) copyInputs[index].value=input.value; });
+        }
+        Array.from(dimensionColours.querySelectorAll("button")).forEach(function(button,index){
+            button.addEventListener("click",function(){
+                const source=colourBox.querySelectorAll("button")[index];
+                if(source) source.click();
+                syncDimensionOptions();
+            });
+        });
+        Array.from(dimensionSizes.querySelectorAll("button")).forEach(function(button,index){
+            button.addEventListener("click",function(){
+                const source=sizeBox.querySelectorAll("button")[index];
+                if(source) source.click();
+                syncDimensionOptions();
+            });
+        });
+        dimensionCustom.querySelectorAll("input,select").forEach(function(input,index){
+            input.addEventListener("input",function(){
+                const source=customSizeBox.querySelectorAll("input,select")[index];
+                if(source){source.value=input.value;source.dispatchEvent(new Event("input",{bubbles:true}));}
+                syncDimensionOptions();
+            });
+            input.addEventListener("change",function(){
+                const source=customSizeBox.querySelectorAll("input,select")[index];
+                if(source){source.value=input.value;source.dispatchEvent(new Event("change",{bubbles:true}));}
+                syncDimensionOptions();
+            });
+        });
+        colourBox.querySelectorAll("button").forEach(function(button){button.addEventListener("click",syncDimensionOptions);});
+        sizeBox.querySelectorAll("button").forEach(function(button){button.addEventListener("click",syncDimensionOptions);});
+        customWidthInput.addEventListener("input",syncDimensionOptions);
+        customHeightInput.addEventListener("input",syncDimensionOptions);
+        customUnitSelect.addEventListener("change",syncDimensionOptions);
+        syncDimensionOptions();
+    }
+
 
     for (let count = config.minimumPieces; count <= config.maximumPieces; count += 1) {
         const option = document.createElement("option");
