@@ -17,3 +17,45 @@
 #category-grid .work-category-grid{grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
 @media(max-width:1000px){#category-grid .work-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#category-grid{gap:18px}#category-grid .work-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Full-width stacked Acrylic / Wooden collections on home and products pages */
+body[data-page="home"] #product-grid,
+body[data-page="products"] #product-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:34px;
+  align-items:start;
+}
+body[data-page="home"] #product-grid>.work-product-section,
+body[data-page="products"] #product-grid>.work-product-section{
+  display:block;
+  grid-column:1 / -1;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:30px;
+  box-sizing:border-box;
+  background:rgba(255,253,248,.38);
+  border:1px solid rgba(255,255,255,.72);
+  border-radius:12px;
+}
+.work-products-heading{margin-bottom:20px}
+.work-products-heading h2{font:700 clamp(30px,3.4vw,42px)/1.15 "Playfair Display",Georgia,serif;margin:5px 0 7px;color:#29251f}
+.work-products-heading p{margin:0;color:#665b4b;font-size:13px}
+.work-filter-row{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;padding:3px 0 15px;margin:0 0 20px;scrollbar-width:thin}
+.work-filter-row .filter-chip{flex:0 0 auto;white-space:nowrap}
+.product-group{display:block;width:100%;margin:24px 0 0}
+.product-group h3{font:700 24px/1.2 "Playfair Display",Georgia,serif;margin:0 0 15px;color:#29251f}
+.product-group-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%}
+.work-product-section .empty-state{padding:25px;text-align:center;background:rgba(255,255,255,.42);border:1px dashed rgba(83,65,38,.25);border-radius:9px}
+@media(max-width:1000px){
+  .product-group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media(max-width:700px){
+  body[data-page="home"] #product-grid>.work-product-section,
+  body[data-page="products"] #product-grid>.work-product-section{padding:17px}
+  .product-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-group h3{font-size:21px}
+  .work-products-heading h2{font-size:29px}
+}
