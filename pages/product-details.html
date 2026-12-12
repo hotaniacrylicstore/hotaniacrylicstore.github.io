@@ -345,6 +345,7 @@ main.container { background: transparent !important; }
 }
 
 
+.product-dimensions{margin:16px 0;padding:14px 16px;border:1px solid #dfc58e;border-radius:6px;background:#fff9e9;color:#5b4728;font-size:13px;line-height:1.7}.product-dimensions strong{display:block;margin-bottom:4px;color:#392a16;font-size:13px}
 </style>
 
     <!-- META PIXEL -->
@@ -456,6 +457,11 @@ else if (href.startsWith("pages/")) link.href = "../" + href;
 const params = new URLSearchParams(location.search);
 const productId = params.get("id");
 const product = window.HOTANI_GET_PRODUCT(productId);
+const productExtra = (window.HOTANI_PRODUCT_DETAILS && window.HOTANI_PRODUCT_DETAILS[productId]) || {};
+if (product) {
+  if (!product.description && productExtra.description) product.description = productExtra.description;
+  product.displayDimensions = productExtra.dimensions || product.displayDimensions || "";
+}
 const container = document.getElementById("product-details");
 
 if (!product) {
@@ -774,7 +780,8 @@ ${isPremiumBlackWhitePlate
 ? "Create a beautiful first impression with our Black & White Acrylic House Name Plate. Send your picture on WhatsApp after placing your order. Our team will confirm the picture and design before production."
 : isCustomLEDFrame
 ? "Personalized golden portrait wall frame with warm LED light. Select your preferred size and send your picture on WhatsApp after placing your order."
-: seoDescription}</p>`}
+: seoDescription}</p>
+${product.displayDimensions ? '<div class="product-dimensions"><strong>Dimensions &amp; Options</strong><span>' + product.displayDimensions + '</span></div>' : ''}`}
 <div class="stock"><span class="stock-dot"></span><strong>${product.stock ?? "Available"}</strong> in stock</div>
 ${specialOptions}${zzHTML}${!isKashmiriLeaf ? customPieceHTML : ""}${calculatorHTML}${personalisationHTML}
 <label class="quantity-label">Quantity</label><div class="quantity-control"><button id="minus" type="button">−</button><span id="quantity">1</span><button id="plus" type="button">+</button></div>
