@@ -72,3 +72,6 @@ body[data-page="products"] #product-grid>.work-product-section{
 .product-card .price-line{min-height:24px}
 .product-card .card-actions{margin-top:auto;padding-top:14px;width:100%}
 .product-card .card-actions button{min-height:38px}
+
+/* Home hero: make only the tagline white */
+.hero h1 em{color:#fff}
