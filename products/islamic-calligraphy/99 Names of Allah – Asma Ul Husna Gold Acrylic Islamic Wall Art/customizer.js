@@ -456,10 +456,18 @@
         const dimensionColours = dimensionColourField.querySelector(".asma-colour-options");
         const dimensionSizes = dimensionSizeField.querySelector(".asma-options");
         const dimensionCustom = dimensionSizeField.querySelector(".asma-custom-size");
+        const dimensionColourTitle = dimensionColourField.querySelector(".asma-field-title");
+        const dimensionPrice = document.createElement("span");
+        dimensionPrice.className = "asma-dimension-price";
+        dimensionPrice.style.cssText = "display:inline-block;margin-left:12px;font-size:14px;font-weight:800;letter-spacing:0;color:#8b5b13;text-transform:none;white-space:nowrap";
+        dimensionPrice.textContent = "RS —";
+        if (dimensionColourTitle) dimensionColourTitle.appendChild(dimensionPrice);
         dimensionOptions.append(dimensionColourField, dimensionSizeField);
         livePreview.querySelector(".asma-art-stage").insertAdjacentElement("afterend", dimensionOptions);
 
         function syncDimensionOptions() {
+            const liveDimensionPrice = getPrice();
+            dimensionPrice.textContent = liveDimensionPrice ? "RS " + Number(liveDimensionPrice.current).toLocaleString("en-PK") : "RS —";
             const sourceColourButtons = Array.from(colourBox.querySelectorAll("button"));
             const copyColourButtons = Array.from(dimensionColours.querySelectorAll("button"));
             sourceColourButtons.forEach(function(button,index){
