@@ -140,7 +140,7 @@
           width: 100% !important;
           max-width: 100% !important;
           height: auto !important;
-          aspect-ratio: 4 / 3 !important;
+          aspect-ratio: 1920 / 1261 !important;
           overflow: hidden !important;
           box-sizing: border-box !important;
         }
@@ -151,11 +151,14 @@
           width: 100% !important;
           height: 100% !important;
           max-height: none !important;
-          object-fit: contain !important;
+          object-fit: cover !important;
         }
         #product-details .asma-art-overlay-wrap img {
-          max-width: 25vw !important;
+          width: auto !important;
+          max-width: none !important;
+          height: 100% !important;
           max-height: 100% !important;
+          object-fit: contain !important;
         }
         #product-details .asma-art-measure-label,
         #product-details .asma-person-measure-label,
