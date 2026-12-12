@@ -346,6 +346,111 @@ main.container { background: transparent !important; }
 
 
 .product-dimensions{margin:16px 0;padding:14px 16px;border:1px solid #dfc58e;border-radius:6px;background:#fff9e9;color:#5b4728;font-size:13px;line-height:1.7}.product-dimensions strong{display:block;margin-bottom:4px;color:#392a16;font-size:13px}
+
+
+/* =========================================================
+   HOTANI PRODUCT DETAIL PAGE — PREMIUM STORE LAYOUT
+   Keeps all existing product option, pricing and cart logic.
+========================================================= */
+html,body{width:100%;min-height:100%;margin:0}
+body{font-family:"DM Sans",Arial,sans-serif!important;color:#29251f!important;background:#f7f3eb!important;background-image:none!important;animation:none!important}
+#announcement-bar{min-height:34px;padding:8px 12px!important;text-align:center;background:#173b32!important;color:#fff!important;border-bottom:2px solid #c69b4b}
+#site-header{height:auto!important;min-height:82px!important;padding:0!important;display:block!important;background:#fffdf8!important;border-bottom:1px solid #e8dfcf!important;animation:none!important}
+#site-header .header-container{width:min(1320px,94%);min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:26px}
+#site-header .store-logo{display:flex;align-items:center;flex:0 0 auto;max-width:220px}
+#site-header .store-logo img{display:block;width:62px!important;height:62px!important;max-width:62px!important;max-height:62px!important;object-fit:contain;border-radius:0}
+#site-header .mobile-menu-btn{display:none}
+#site-header .header-search{position:relative;display:flex;align-items:center;flex:1;max-width:520px;min-width:180px}
+#site-header .header-search input{width:100%;height:42px;padding:0 48px 0 15px;border:1px solid #e4dac8;border-radius:24px;background:#faf8f3;color:#29251f;font-size:13px;outline:none}
+#site-header .header-search input:focus{border-color:#b58a43;box-shadow:0 0 0 3px rgba(181,138,67,.12)}
+#site-header #search-button{position:absolute;right:5px;width:34px;height:34px;border:0;border-radius:50%;background:#f0e5cf;color:#493719;font-size:20px}
+#site-header .search-results{position:absolute;z-index:100;top:48px;left:0;right:0;background:#fff;border:1px solid #e8dfcf;border-radius:10px;box-shadow:0 12px 35px rgba(42,32,17,.14);overflow:hidden}
+#site-header .search-result-item{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #f0eadf;color:#29251f;text-decoration:none}
+#site-header .search-result-item img{width:44px;height:44px;object-fit:cover;border-radius:5px}
+#site-header .search-result-copy{display:grid;flex:1;gap:3px;font-size:12px}
+#site-header .search-result-copy small{color:#8b7655}
+#site-header .search-empty{padding:15px;font-size:13px}
+#site-header .header-actions{display:flex;align-items:center;gap:12px}
+#site-header .header-account{color:#4a3a22;font-size:12px;text-decoration:none}
+#site-header .header-account small{margin-left:5px}
+#site-header .header-cart{display:flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:24px;background:#28241e;color:#fff;font-size:12px}
+#site-header .header-cart b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d5ad62;color:#2b2112}
+#main-navigation{display:block!important;background:#fffdf8!important;border-bottom:1px solid #e8dfcf!important;animation:none!important}
+#main-navigation .navigation-container{width:min(1320px,94%);margin:0 auto}
+#main-navigation .navigation-menu{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0;padding:0;min-height:48px}
+#main-navigation .navigation-menu a{display:block;color:#393126;font-size:12px;font-weight:650;text-decoration:none;padding:14px 0;white-space:nowrap}
+#main-navigation .navigation-menu a:hover{color:#a7782e}
+main.container{width:min(1320px,94%)!important;max-width:1320px!important;margin:0 auto!important;padding:28px 0 70px!important;background:transparent!important}
+.breadcrumb{margin:0 0 22px!important;color:#8b8172!important;font-size:12px!important}
+.breadcrumb a{color:#89652d!important;text-decoration:none}
+#product-details{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+.product-layout{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr)!important;gap:clamp(28px,4vw,58px)!important;align-items:start!important;width:100%!important;max-width:none!important}
+.product-layout>div:first-child{min-width:0}
+.gallery-main{width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:26px!important;display:flex;align-items:center;justify-content:center;background:#fff!important;border:1px solid #eee5d7!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(51,39,19,.06)!important}
+.gallery-main img{display:block;width:100%!important;height:auto!important;max-height:min(66vw,650px)!important;aspect-ratio:1/1;object-fit:contain!important}
+.thumbnails{display:flex!important;gap:10px!important;margin-top:14px!important;flex-wrap:wrap}
+.thumb{width:76px!important;height:76px!important;border:1px solid #e2d8c7!important;border-radius:8px!important;background:#fff!important}
+.thumb.active{border:2px solid #ad7d31!important}
+.product-info{min-width:0!important;padding:30px!important;background:#fffdf9!important;border:1px solid #eee5d7!important;border-radius:14px!important;box-shadow:0 8px 28px rgba(51,39,19,.06)!important;color:#342b20!important}
+.product-info .rating{font-size:12px!important;color:#81745f!important;margin:0 0 12px!important}
+.product-info .stars{color:#c69a43!important}
+.product-info h1{font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(26px,2.5vw,36px)!important;line-height:1.2!important;letter-spacing:-.4px!important;color:#29251f!important;margin:0 0 15px!important}
+.product-info .prices{margin:15px 0 18px!important;gap:12px!important}
+.product-info .sale-price{font-size:29px!important;color:#8b5d1d!important}
+.product-info .old-price{font-size:15px!important;color:#9a907f!important}
+.product-info .discount{background:#f2e4c7!important;color:#73501e!important;border:1px solid #e4cf9f!important;border-radius:20px!important;padding:7px 12px!important}
+.product-info .description{font-size:14px!important;line-height:1.85!important;color:#655b4c!important;font-weight:400!important;margin:16px 0!important}
+.product-info .product-dimensions{margin:16px 0!important;padding:16px 18px!important;border:1px solid #e8d7b6!important;border-radius:9px!important;background:#fbf6eb!important;color:#5a4930!important;font-size:13px!important;line-height:1.75!important}
+.product-info .product-dimensions strong{display:block;margin-bottom:5px;color:#382b19!important;font-size:13px!important}
+.product-info .stock{font-size:12px!important;margin:14px 0 18px!important}
+.product-info .option-title,.product-info .quantity-label{font-size:13px!important;color:#392c1a!important;font-weight:750!important}
+.product-info .size-option,.product-info .piece-option{border-radius:7px!important;padding:12px 16px!important}
+.product-info .calculator,.product-info .custom-box,.product-info .personalisation-box{border-radius:10px!important}
+.product-info .action-button{min-height:48px!important;border-radius:7px!important;font-size:13px!important;letter-spacing:.4px!important}
+.product-info .add-button{border:1px solid #9b702e!important;background:#fff!important;color:#76511c!important}
+.product-info .buy-button{border:1px solid #29251f!important;background:#29251f!important;color:#fff!important}
+.product-info .add-button:hover{background:#f8f0e2!important}
+.product-info .buy-button:hover{background:#74501d!important;border-color:#74501d!important}
+.benefits{margin:40px 0!important;padding:24px 0!important;border-color:#e6ddce!important}
+.benefit{color:#756a58!important}
+.benefit strong{color:#3a3023!important}
+.section{margin:42px 0!important}
+.section h2,.reviews-title{font-family:"Playfair Display",Georgia,serif!important;color:#302719!important}
+.accordion{border-color:#e6ddce!important;background:#fffdf8!important}
+.accordion summary{color:#3b3020!important;background:#fffdf8!important}
+.accordion[open] summary,.accordion summary:hover{background:#f7efdf!important}
+.accordion-content{background:#fff!important;border-color:#eee5d7!important;color:#665b4b!important}
+footer.product-page-footer{margin-top:35px!important;padding:30px 18px!important;background:#30251a!important;color:#fff!important;text-align:center!important;line-height:1.9!important}
+@media(max-width:900px){
+ #site-header .header-container{width:94%;gap:14px}
+ #main-navigation .navigation-menu{gap:14px;overflow-x:auto;justify-content:flex-start}
+ main.container{width:94%!important}
+ .product-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important}
+ .product-info{padding:22px!important}
+}
+@media(max-width:680px){
+ #site-header .header-container{min-height:68px;gap:10px}
+ #site-header .store-logo img{width:48px!important;height:48px!important;max-width:48px!important;max-height:48px!important}
+ #site-header .mobile-menu-btn{display:block;border:0;background:transparent;color:#342819;font-size:22px}
+ #site-header .header-search{min-width:0;max-width:none}
+ #site-header .header-search input{height:38px;font-size:11px;padding-left:11px}
+ #site-header .header-account{display:none}
+ #site-header .header-cart{padding:9px 11px}
+ #main-navigation .navigation-menu{min-height:42px;gap:20px}
+ #main-navigation .navigation-menu a{font-size:11px;padding:12px 0}
+ #main-navigation.mobile-nav-open .navigation-menu{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 4%;overflow:visible}
+ #main-navigation.mobile-nav-open .navigation-menu li{border-bottom:1px solid #eee5d7}
+ main.container{width:92%!important;padding:18px 0 45px!important}
+ .breadcrumb{margin-bottom:14px!important}
+ .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ .gallery-main{padding:14px!important;border-radius:10px!important}
+ .gallery-main img{max-height:68vh!important}
+ .product-info{padding:20px!important;border-radius:10px!important}
+ .product-info h1{font-size:26px!important}
+ .product-info .sale-price{font-size:26px!important}
+ .benefits{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:28px 0!important;padding:18px 0!important}
+}
+
 </style>
 
     <!-- META PIXEL -->
