@@ -244,3 +244,26 @@ button.cart-button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   button,a.button,a.cart-button,.filter-chip{animation:none!important;transition:none!important;background-size:0 0!important}
 }
+
+
+/* Preserve original button lettering; animate the fill only. */
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible,
+a.button:hover,
+a.button:focus-visible,
+a.cart-button:hover,
+a.cart-button:focus-visible,
+.filter-chip:hover,
+.filter-chip:focus-visible{
+  color:inherit !important;
+}
+button.cart-button,
+button.cart-button:hover,
+button.cart-button:focus-visible{
+  color:#fff !important;
+}
+.product-card .card-actions button,
+.product-card .card-actions button:hover,
+.product-card .card-actions button:focus-visible{
+  color:#fff !important;
+}
