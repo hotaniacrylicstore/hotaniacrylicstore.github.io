@@ -112,38 +112,39 @@ body[data-page="products"] #product-grid>.work-product-section{
 }
 
 
-/* Slow, glass-like button fill: centre expands vertically, then spreads sideways. */
-button,
+
+/* Centre-first liquid button fill: vertical expansion, then horizontal spread. */
+button:not(.cart-button),
 a.button,
-a.cart-button,
 .filter-chip{
-  --hotani-hover-fill:#fff;
-  --hotani-hover-text:#24211d;
+  --hotani-fill:#fff;
   position:relative;
-  background-image:linear-gradient(var(--hotani-hover-fill),var(--hotani-hover-fill));
-  background-repeat:no-repeat;
-  background-position:center;
-  background-size:0% 0%;
-  transition:color .65s ease,border-color .65s ease,box-shadow .5s ease,transform .25s ease;
+  isolation:isolate;
+  overflow:hidden;
 }
-@keyframes hotaniLiquidFill{
-  0%{background-size:0% 0%}
-  42%{background-size:100% 0%}
-  100%{background-size:100% 100%}
+button:not(.cart-button)::before,
+a.button::before,
+.filter-chip::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:var(--hotani-fill);
+  transform:scale(0,0);
+  transform-origin:center;
+  transition:transform 1.25s cubic-bezier(.22,.61,.36,1);
 }
-button:not(:disabled):hover,
-button:not(:disabled):focus-visible,
-a.button:hover,
-a.button:focus-visible,
-a.cart-button:hover,
-a.cart-button:focus-visible,
-.filter-chip:hover,
-.filter-chip:focus-visible{
-  background-size:100% 100%;
-  animation:hotaniLiquidFill 1.15s cubic-bezier(.22,.65,.25,1) both;
-  color:var(--hotani-hover-text);
+button:not(.cart-button):hover::before,
+button:not(.cart-button):focus-visible::before,
+a.button:hover::before,
+a.button:focus-visible::before,
+.filter-chip:hover::before,
+.filter-chip:focus-visible::before{
+  transform:scale(1,1);
+  transition:transform 1.25s cubic-bezier(.22,.61,.36,1);
 }
-button:disabled{transition:none}
+/* Pale buttons fill dark; dark buttons fill light. Text colors remain unchanged. */
 .button-light,
 .details-btn,
 .filter-chip,
@@ -158,12 +159,9 @@ button:disabled{transition:none}
 .hero-arrow,
 .mobile-menu-btn,
 #search-button{
-  --hotani-hover-fill:#24211d;
-  --hotani-hover-text:#fff;
+  --hotani-fill:#29251f;
 }
 .button-dark,
-.cart-button,
-.card-actions button:not(.details-btn),
 .checkout-button,
 .place-order-button,
 .checkout-btn,
@@ -171,99 +169,22 @@ button:disabled{transition:none}
 .detail-add-button,
 .submit-btn,
 .feedback-button{
-  --hotani-hover-fill:#fff;
-  --hotani-hover-text:#24211d;
+  --hotani-fill:#fff;
 }
-/* All buttons inside product cards use a black, full-box hover fill. */
+/* Product action buttons specifically fill black, keeping their white lettering. */
 .product-card .card-actions button{
-  --hotani-hover-fill:#24211d;
-  --hotani-hover-text:#fff;
+  --hotani-fill:#29251f;
 }
-.button-light:hover,
-.details-btn:hover,
-.filter-chip:hover,
-.quantity-controls button:hover,
-.qty-controls button:hover,
-.icon-btn:hover,
-.menu-toggle:hover,
-.dialog-close:hover,
-.size-option:hover,
-.remove-button:hover,
-.pagination button:hover,
-.hero-arrow:hover,
-.mobile-menu-btn:hover{
-  border-color:var(--hotani-hover-fill);
-}
-@media(prefers-reduced-motion:reduce){
-  button,a.button,a.cart-button,.filter-chip{transition:none;animation:none;background-size:0 0}
-}
-
-
-/* Refined slow liquid fill: narrow vertical spread first, then widen smoothly. */
-button,
-a.button,
-a.cart-button,
-.filter-chip{
-  background-image:radial-gradient(ellipse at center,var(--hotani-hover-fill,#fff) 0%,var(--hotani-hover-fill,#fff) 100%) !important;
-  background-position:center !important;
-  background-repeat:no-repeat !important;
-  background-size:0% 0% !important;
-  transition:color .9s ease,border-color .9s ease,box-shadow .7s ease !important;
-}
-@keyframes hotaniGentleLiquidSpread{
-  0%{background-size:0% 0%}
-  38%{background-size:42% 190%}
-  100%{background-size:230% 190%}
-}
-button:not(:disabled):hover,
-button:not(:disabled):focus-visible,
-a.button:hover,
-a.button:focus-visible,
-a.cart-button:hover,
-a.cart-button:focus-visible,
-.filter-chip:hover,
-.filter-chip:focus-visible{
-  animation:hotaniGentleLiquidSpread 1.45s cubic-bezier(.2,.55,.25,1) both !important;
-  color:var(--hotani-hover-text,#24211d) !important;
-}
-/* The black navigation cart stays black with white lettering on hover. */
+/* Navigation cart is intentionally unchanged: black box, white text, no hover fill. */
 button.cart-button,
 button.cart-button:hover,
 button.cart-button:focus-visible{
-  background-image:none !important;
-  background-color:#29251f !important;
+  background:#24211d !important;
   color:#fff !important;
-  border-color:#29251f !important;
-  animation:none !important;
-}
-/* Home and other product-card action buttons fill black with white text. */
-.product-card .card-actions button{
-  --hotani-hover-fill:#29251f;
-  --hotani-hover-text:#fff;
+  border-color:#24211d !important;
 }
 @media(prefers-reduced-motion:reduce){
-  button,a.button,a.cart-button,.filter-chip{animation:none!important;transition:none!important;background-size:0 0!important}
-}
-
-
-/* Preserve original button lettering; animate the fill only. */
-button:not(:disabled):hover,
-button:not(:disabled):focus-visible,
-a.button:hover,
-a.button:focus-visible,
-a.cart-button:hover,
-a.cart-button:focus-visible,
-.filter-chip:hover,
-.filter-chip:focus-visible{
-  color:inherit !important;
-}
-button.cart-button,
-button.cart-button:hover,
-button.cart-button:focus-visible{
-  color:#fff !important;
-}
-.product-card .card-actions button,
-.product-card .card-actions button:hover,
-.product-card .card-actions button:focus-visible{
-  color:#fff !important;
+  button:not(.cart-button)::before,
+  a.button::before,
+  .filter-chip::before{transition:none}
 }
