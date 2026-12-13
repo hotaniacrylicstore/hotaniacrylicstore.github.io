@@ -75,3 +75,38 @@ body[data-page="products"] #product-grid>.work-product-section{
 
 /* Home hero: make only the tagline white */
 .hero h1 em{color:#fff}
+
+/* Subtle storefront motion: entrance, hover and image interactions */
+@keyframes hotaniFadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes hotaniSoftFade{
+  from{opacity:0}
+  to{opacity:1}
+}
+.hero-copy{animation:hotaniFadeUp .75s ease-out both}
+.hero-art{animation:hotaniSoftFade .9s ease-out .12s both}
+.trust-strip{animation:hotaniSoftFade .7s ease-out .18s both}
+.section-heading{animation:hotaniFadeUp .65s ease-out both}
+.category-card{animation:hotaniFadeUp .55s ease-out both}
+.category-card:nth-child(2){animation-delay:.06s}
+.category-card:nth-child(3){animation-delay:.12s}
+.category-card:nth-child(4){animation-delay:.18s}
+.category-card:nth-child(5){animation-delay:.24s}
+.product-card{animation:hotaniFadeUp .55s ease-out both}
+.product-card:nth-child(2){animation-delay:.05s}
+.product-card:nth-child(3){animation-delay:.10s}
+.product-card:nth-child(4){animation-delay:.15s}
+.product-card .product-image img{will-change:transform}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.category-card,.product-card,.benefit-grid article{will-change:transform}
+.benefit-grid article{transition:transform .25s ease,box-shadow .25s ease}
+.benefit-grid article:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(58,42,16,.09)}
+.text-link{transition:color .2s ease,border-color .2s ease}
+.text-link:hover{color:#8e6937;border-color:#8e6937}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy,.hero-art,.trust-strip,.section-heading,.category-card,.product-card{animation:none!important}
+  .product-card .product-image img{will-change:auto}
+  .benefit-grid article{will-change:auto}
+}
