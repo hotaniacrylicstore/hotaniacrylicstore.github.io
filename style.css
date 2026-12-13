@@ -110,3 +110,80 @@ body[data-page="products"] #product-grid>.work-product-section{
   .product-card .product-image img{will-change:auto}
   .benefit-grid article{will-change:auto}
 }
+
+
+/* Store-wide button hover fill animation: expands from the centre. */
+button,
+a.button,
+a.cart-button,
+.filter-chip{
+  --hotani-hover-fill:#fff;
+  --hotani-hover-text:#24211d;
+  position:relative;
+  background-image:radial-gradient(circle at center,var(--hotani-hover-fill) 0%,var(--hotani-hover-fill) 100%);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:0% 0%;
+  transition:background-size .42s cubic-bezier(.2,.75,.25,1),color .32s ease,border-color .32s ease,box-shadow .25s ease,transform .25s ease;
+}
+button:not(:disabled):hover,
+button:not(:disabled):focus-visible,
+a.button:hover,
+a.button:focus-visible,
+a.cart-button:hover,
+a.cart-button:focus-visible,
+.filter-chip:hover,
+.filter-chip:focus-visible{
+  background-size:220% 220%;
+  color:var(--hotani-hover-text);
+}
+button:disabled{transition:none}
+.button-light,
+.details-btn,
+.filter-chip,
+.quantity-controls button,
+.qty-controls button,
+.icon-btn,
+.menu-toggle,
+.dialog-close,
+.size-option,
+.remove-button,
+.pagination button,
+.hero-arrow,
+.mobile-menu-btn,
+#search-button{
+  --hotani-hover-fill:#24211d;
+  --hotani-hover-text:#fff;
+}
+.button-dark,
+.cart-button,
+.card-actions button:not(.details-btn),
+.checkout-button,
+.place-order-button,
+.checkout-btn,
+.add-to-cart-btn,
+.detail-add-button,
+.submit-btn,
+.feedback-button,
+#search-button{
+  --hotani-hover-fill:#fff;
+  --hotani-hover-text:#24211d;
+}
+.button-light:hover,
+.details-btn:hover,
+.filter-chip:hover,
+.quantity-controls button:hover,
+.qty-controls button:hover,
+.icon-btn:hover,
+.menu-toggle:hover,
+.dialog-close:hover,
+.size-option:hover,
+.remove-button:hover,
+.pagination button:hover,
+.hero-arrow:hover,
+.mobile-menu-btn:hover{
+  border-color:var(--hotani-hover-fill);
+}
+@media(prefers-reduced-motion:reduce){
+  button,a.button,a.cart-button,.filter-chip{transition:none;background-size:0 0}
+}
