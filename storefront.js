@@ -39,3 +39,33 @@ document.addEventListener("click",e=>{let browse=e.target.closest("[data-browse-
 $("#search-toggle").addEventListener("click",()=>{$("#product-search").focus();$("#shop").scrollIntoView({behavior:"smooth"})});$("#product-search").addEventListener("input",renderProducts);$("#sort-products").addEventListener("change",renderProducts);$("#cart-open").addEventListener("click",openCart);$("#cart-close").addEventListener("click",closeCart);$("#overlay").addEventListener("click",closeCart);$("#dialog-close").addEventListener("click",()=>$("#product-dialog").close());$("#whatsapp-checkout").addEventListener("click",checkout);$("#menu-toggle").addEventListener("click",()=>$("#mobile-nav").classList.toggle("open"));$("#mobile-nav").addEventListener("click",e=>{if(e.target.closest("a"))$("#mobile-nav").classList.remove("open")});$("#year").textContent=new Date().getFullYear();
 (async()=>{const prefix=location.pathname.includes("/pages/")?"../":"";await load(prefix+"data/products.js?v=20261212-asma-size-details-1");await Promise.all(productFiles.map(p=>load(prefix+p)));products=window.HOTANI_PRODUCTS_DATA?.products||[];const unique=new Map();products.forEach(p=>{if(p&&p.id)unique.set(p.id,p)});products=[...unique.values()];const woodenProductIds=new Set(["horizontal-kalma-tayyiba","premium-black-white-acrylic-3d-house-number-plate","black-white-acrylic-house-name-plate","3d-custom-acrylic-house-name-plate-black-yellow-premium-design","custom-led-wall-frame"]);products.forEach(p=>{p.workType=woodenProductIds.has(p.id)?"wooden":"acrylic"});cart=cart.map(x=>{const pid=x.productId||x.id;const p=products.find(z=>z.id===pid);return{...x,productId:pid,name:x.name||p?.name||"HOTANI Product",price:x.price!=null&&Number.isFinite(Number(x.price))?Number(x.price):priceOf(p),image:x.image||p?.image||p?.images?.[0]||"",quantity:Math.max(1,Number(x.quantity||x.qty)||1)}});saveCart();renderCategories();renderProducts();renderCart()})();
 })();
+
+/* Mobile touch-sweep support for the site-wide liquid button animation. */
+(function(){
+  if(!window.matchMedia || !window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
+  let active=null;
+  let clearTimer=null;
+  function updateTouchTarget(x,y){
+    const el=document.elementFromPoint(x,y);
+    const target=el&&el.closest("button, a.button, .filter-chip");
+    if(target===active) return;
+    if(active) active.classList.remove("hotani-touch-hover");
+    active=target;
+    if(active) active.classList.add("hotani-touch-hover");
+  }
+  function clearTouchTarget(){
+    if(clearTimer) window.clearTimeout(clearTimer);
+    clearTimer=window.setTimeout(()=>{
+      if(active) active.classList.remove("hotani-touch-hover");
+      active=null;
+    },180);
+  }
+  document.addEventListener("touchstart",e=>{
+    if(e.touches&&e.touches[0]) updateTouchTarget(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+  document.addEventListener("touchmove",e=>{
+    if(e.touches&&e.touches[0]) updateTouchTarget(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+  document.addEventListener("touchend",clearTouchTarget,{passive:true});
+  document.addEventListener("touchcancel",clearTouchTarget,{passive:true});
+})();
