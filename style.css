@@ -112,7 +112,7 @@ body[data-page="products"] #product-grid>.work-product-section{
 }
 
 
-/* Store-wide button hover fill animation: expands from the centre. */
+/* Slow, glass-like button fill: centre expands vertically, then spreads sideways. */
 button,
 a.button,
 a.cart-button,
@@ -120,11 +120,16 @@ a.cart-button,
   --hotani-hover-fill:#fff;
   --hotani-hover-text:#24211d;
   position:relative;
-  background-image:radial-gradient(circle at center,var(--hotani-hover-fill) 0%,var(--hotani-hover-fill) 100%);
+  background-image:linear-gradient(var(--hotani-hover-fill),var(--hotani-hover-fill));
   background-repeat:no-repeat;
   background-position:center;
   background-size:0% 0%;
-  transition:background-size .42s cubic-bezier(.2,.75,.25,1),color .32s ease,border-color .32s ease,box-shadow .25s ease,transform .25s ease;
+  transition:color .65s ease,border-color .65s ease,box-shadow .5s ease,transform .25s ease;
+}
+@keyframes hotaniLiquidFill{
+  0%{background-size:0% 0%}
+  42%{background-size:100% 0%}
+  100%{background-size:100% 100%}
 }
 button:not(:disabled):hover,
 button:not(:disabled):focus-visible,
@@ -134,7 +139,8 @@ a.cart-button:hover,
 a.cart-button:focus-visible,
 .filter-chip:hover,
 .filter-chip:focus-visible{
-  background-size:220% 220%;
+  background-size:100% 100%;
+  animation:hotaniLiquidFill 1.15s cubic-bezier(.22,.65,.25,1) both;
   color:var(--hotani-hover-text);
 }
 button:disabled{transition:none}
@@ -164,10 +170,14 @@ button:disabled{transition:none}
 .add-to-cart-btn,
 .detail-add-button,
 .submit-btn,
-.feedback-button,
-#search-button{
+.feedback-button{
   --hotani-hover-fill:#fff;
   --hotani-hover-text:#24211d;
+}
+/* All buttons inside product cards use a black, full-box hover fill. */
+.product-card .card-actions button{
+  --hotani-hover-fill:#24211d;
+  --hotani-hover-text:#fff;
 }
 .button-light:hover,
 .details-btn:hover,
@@ -185,5 +195,5 @@ button:disabled{transition:none}
   border-color:var(--hotani-hover-fill);
 }
 @media(prefers-reduced-motion:reduce){
-  button,a.button,a.cart-button,.filter-chip{transition:none;background-size:0 0}
+  button,a.button,a.cart-button,.filter-chip{transition:none;animation:none;background-size:0 0}
 }
