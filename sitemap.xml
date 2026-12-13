@@ -157,4 +157,20 @@
     <loc>https://hotaniacrylicstore.github.io/pages/product-details.html?id=acrylic-letter-stainless-steel-sign-board</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://hotaniacrylicstore.github.io/pages/shop.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hotaniacrylicstore.github.io/pages/categories.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hotaniacrylicstore.github.io/pages/products.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hotaniacrylicstore.github.io/pages/why-hotani.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
