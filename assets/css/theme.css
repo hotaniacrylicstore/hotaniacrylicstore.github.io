@@ -1,8 +1,8 @@
 /* HOTANI — professional store theme (loads after style.css) */
-:root{--ink:#1f1a15;--muted:#6f675d;--gold:#b88a44;--gold-d:#8f6a2c;--bg:#faf7f2;--card:#fff;--line:rgba(31,26,21,.1);--radius:14px;--shadow:0 10px 30px rgba(31,26,21,.08);--shadow-h:0 18px 44px rgba(31,26,21,.16)}
+:root{--ink:#24211d;--muted:#77716a;--gold:#b38b59;--gold-d:#936b34;--bg:#fffdf8;--card:#fff;--line:rgba(53,43,29,.13);--radius:14px;--shadow:0 10px 30px rgba(31,26,21,.08);--shadow-h:0 18px 44px rgba(31,26,21,.16)}
 body{background:var(--bg)!important;background-image:none!important;animation:none!important;color:var(--ink)}
-.announcement{background:linear-gradient(90deg,#1f1a15,#3a2d1c,#1f1a15);color:#f3dfb3;font-size:11px;letter-spacing:1.6px}
-.site-header{height:76px;background:rgba(250,247,242,.94);transition:box-shadow .3s,height .3s}
+.announcement{background:linear-gradient(90deg,#24211d,#3a3025,#24211d);color:#f3dfb3;font-size:11px;letter-spacing:1.6px}
+.site-header{height:76px;background:rgba(255,253,248,.94);transition:box-shadow .3s,height .3s}
 .site-header.scrolled{height:64px;box-shadow:0 6px 24px rgba(31,26,21,.1)}
 .desktop-nav a{position:relative;padding:6px 0}
 .desktop-nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
@@ -52,7 +52,7 @@ body{background:var(--bg)!important;background-image:none!important;animation:no
 .filter-chip{border-radius:999px;transition:all .25s}.filter-chip.active,.filter-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .work-sector,.work-product-section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:28px;box-shadow:var(--shadow)}
 /* custom banner, benefits */
-.custom-banner{border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#1f1a15,#4a3720)!important;color:#fff}
+.custom-banner{border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#24211d,#4a3720)!important;color:#fff}
 .custom-banner p{color:#eadfc9}.custom-banner img{object-fit:cover}
 .benefit-grid article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .3s,box-shadow .3s}
 .benefit-grid article:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
@@ -63,7 +63,7 @@ body{background:var(--bg)!important;background-image:none!important;animation:no
 .steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#e8c37a;font-weight:800;margin-bottom:12px}
 .steps b{display:block;margin-bottom:4px}.steps span{color:var(--muted);font-size:14px}
 /* footer, drawer */
-footer{background:#1f1a15!important;color:#d9cfbd!important}footer h3,footer .brand,footer a{color:#f3dfb3}footer a:hover{color:#fff}
+footer{background:#24211d!important;color:#d9cfbd!important}footer h3,footer .brand,footer a{color:#f3dfb3}footer a:hover{color:#fff}
 .cart-drawer{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 /* floating */
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
