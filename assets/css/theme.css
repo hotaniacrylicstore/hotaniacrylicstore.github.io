@@ -1,6 +1,6 @@
 /* HOTANI — professional store theme (loads after style.css) */
 :root{--ink:#24211d;--muted:#77716a;--gold:#b38b59;--gold-d:#936b34;--bg:#fffdf8;--card:#fff;--line:rgba(53,43,29,.13);--radius:14px;--shadow:0 10px 30px rgba(31,26,21,.08);--shadow-h:0 18px 44px rgba(31,26,21,.16)}
-body{background:var(--bg)!important;background-image:none!important;animation:none!important;color:var(--ink)}
+body{background:#fff0bd!important;background-image:linear-gradient(120deg,#fff2c6 0%,#ffd66e 20%,#f5a623 40%,#ffe3a0 60%,#e9b85b 80%,#fff0bd 100%)!important;background-size:400% 400%!important;background-attachment:fixed!important;animation:goldFlow 32s ease infinite!important;color:var(--ink)}
 .announcement{background:linear-gradient(90deg,#24211d,#3a3025,#24211d);color:#f3dfb3;font-size:11px;letter-spacing:1.6px}
 .site-header{height:76px;background:rgba(255,253,248,.94);transition:box-shadow .3s,height .3s}
 .site-header.scrolled{height:64px;box-shadow:0 6px 24px rgba(31,26,21,.1)}
