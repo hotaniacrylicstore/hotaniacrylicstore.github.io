@@ -75,3 +75,16 @@ footer{background:#1f1a15!important;color:#d9cfbd!important}footer h3,footer .br
 @media(max-width:900px){.trust-strip{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:36px}.category-card{height:200px}}
 @media(max-width:700px){.work-sector,.work-product-section{padding:16px}.work-category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.wa-float span{display:none}.wa-float{padding:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+
+/* HOTANI original brand palette carried over from the previous site theme */
+:root{
+  --ink:#24211d;
+  --muted:#77716a;
+  --gold:#b38b59;
+  --gold-d:#936b34;
+  --bg:#fffdf8;
+  --card:#ffffff;
+  --line:rgba(53,43,29,.13);
+  --shadow:0 16px 45px rgba(58,42,16,.12);
+}
