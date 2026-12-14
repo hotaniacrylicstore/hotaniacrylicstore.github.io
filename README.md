@@ -1,2 +1,5 @@
-# HOTANI-ACRYLIC-STUDIO
-HOTANI ACRYLIC STORE – Premium Islamic acrylic wall art, Arabic calligraphy, modern home decor, and customized decorative designs. Bringing elegance and creativity to your space.
+# HOTANI ACRYLIC STORE
+
+Website source files have been temporarily removed from the `main` branch at the owner's request.
+
+Previous website files remain in the Git commit history and can be restored from the previous commit.
