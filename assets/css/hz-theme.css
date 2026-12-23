@@ -15,21 +15,50 @@ main button[class*=btn],main .button,main a[class*=btn],.checkout-btn{background
 #announcement-bar,.announcement-bar,.hotani-announcement{display:none!important}
 
 
-/* PRODUCT PAGE NAVIGATION — desktop is a tidy horizontal menu; mobile keeps the slide-in drawer. */
+/* PRODUCT PAGE NAVIGATION — keep desktop menu in normal page flow, below the announcement/header. */
 @media (min-width:861px){
-  #site-header .burger,#site-header .nav .x,#site-header .ov{display:none!important}
-  #site-header .nav{display:block!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;padding:0!important;background:rgba(248,246,241,.98)!important;transform:none!important;overflow:visible!important;z-index:31!important;border-top:1px solid var(--line)}
-  #site-header .nav .wrap{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,2.2vw,30px)!important;padding:9px 20px 12px!important;flex-wrap:wrap!important;font-size:.88rem!important}
-  #site-header .nav a{display:inline-flex!important;align-items:center!important;padding:5px 0!important;border:0!important;white-space:nowrap}
-  #site-header .nav .sf{margin:0 0 0 8px!important}
-  #site-header .nav .sf input{width:150px!important}
+  #main-navigation.nav{
+    display:block!important;
+    position:relative!important;
+    top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+    width:100%!important;max-width:none!important;height:auto!important;
+    padding:0!important;margin:0!important;
+    background:rgba(248,246,241,.98)!important;
+    transform:none!important;overflow:visible!important;
+    z-index:20!important;visibility:visible!important;
+    border-top:1px solid var(--line)!important;
+  }
+  #main-navigation.nav .wrap{
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:center!important;
+    gap:clamp(12px,2.2vw,30px)!important;
+    padding:9px 20px 12px!important;flex-wrap:wrap!important;
+    font-size:.88rem!important;
+  }
+  #main-navigation.nav a{
+    display:inline-flex!important;align-items:center!important;
+    padding:5px 0!important;border:0!important;white-space:nowrap;
+  }
+  #main-navigation.nav .sf{margin:0 0 0 8px!important}
+  #main-navigation.nav .sf input{width:150px!important}
 }
 @media(max-width:860px){
-  #site-header .burger{display:block!important}
-  #site-header .nav{display:block!important;position:fixed!important;top:0!important;left:0!important;bottom:0!important;width:min(84vw,340px)!important;max-width:340px!important;padding:64px 0 20px!important;background:var(--ivory)!important;transform:translateX(-102%)!important;transition:transform .45s var(--ease)!important;z-index:40!important;overflow:auto!important}
-  #site-header .nav.open{transform:translateX(0)!important}
-  #site-header .nav .wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:6px 20px 20px!important;font-size:1.05rem!important}
-  #site-header .nav a{padding:13px 0!important;border-bottom:1px solid var(--line)!important}
-  #site-header .nav .x{display:block!important}
-  #site-header .ov{display:block!important}
+  #main-navigation.nav{
+    display:block!important;position:fixed!important;
+    top:0!important;left:0!important;right:auto!important;bottom:0!important;
+    width:min(84vw,340px)!important;max-width:340px!important;
+    padding:64px 0 20px!important;background:var(--ivory)!important;
+    transform:translateX(-102%)!important;
+    transition:transform .45s var(--ease)!important;
+    z-index:40!important;overflow:auto!important;
+  }
+  #main-navigation.nav.open{transform:translateX(0)!important}
+  #main-navigation.nav .wrap{
+    display:flex!important;flex-direction:column!important;
+    align-items:stretch!important;gap:0!important;
+    padding:6px 20px 20px!important;font-size:1.05rem!important;
+  }
+  #main-navigation.nav a{padding:13px 0!important;border-bottom:1px solid var(--line)!important}
+  #main-navigation.nav .x{display:block!important}
+  #main-navigation.nav .ov{display:block!important}
 }
