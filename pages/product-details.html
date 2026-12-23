@@ -574,7 +574,60 @@ body {
   animation: goldFlow 32s ease infinite !important;
 }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/hz-theme.css"></head>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/hz-theme.css">
+<style id="hotani-product-page-consistency">
+/* Shared product-page button fill: keep every label/icon readable as the liquid surface moves. */
+#product-details button,
+#product-details button::before,
+#product-details button::after{transition-duration:1.15s}
+#product-details button{isolation:isolate;position:relative;overflow:hidden}
+#product-details button:hover,
+#product-details button:focus-visible,
+#product-details button.hotani-touch-hover{color:var(--hotani-text,#fff)!important}
+#product-details button:hover :is(span,strong,small,em,i),
+#product-details button:focus-visible :is(span,strong,small,em,i),
+#product-details button.hotani-touch-hover :is(span,strong,small,em,i){color:var(--hotani-text,#fff)!important}
+#product-details .size-option,
+#product-details .piece-option,
+#product-details .unit-options button,
+#product-details .quantity-control button,
+#product-details .piece-counter button,
+#product-details .add-button,
+#product-details .thumb,
+#product-details .fbt-check,
+#product-details .fbt-option-link{--hotani-fill:#29251f;--hotani-text:#fff}
+#product-details .buy-button,
+#product-details .fbt-add,
+#product-details .action-button:not(.add-button){--hotani-fill:#fff;--hotani-text:#29251f}
+#product-details .size-option::before,
+#product-details .piece-option::before,
+#product-details .unit-options button::before,
+#product-details .quantity-control button::before,
+#product-details .piece-counter button::before,
+#product-details .action-button::before,
+#product-details .fbt-add::before{z-index:-1}
+#product-details .size-option:hover,
+#product-details .piece-option:hover,
+#product-details .unit-options button:hover,
+#product-details .quantity-control button:hover,
+#product-details .piece-counter button:hover,
+#product-details .add-button:hover{color:#fff!important}
+#product-details .buy-button:hover,
+#product-details .fbt-add:hover{color:#29251f!important}
+#product-details .size-option:hover *,
+#product-details .piece-option:hover *,
+#product-details .unit-options button:hover *,
+#product-details .quantity-control button:hover *,
+#product-details .piece-counter button:hover *,
+#product-details .add-button:hover *{color:#fff!important}
+#product-details .buy-button:hover *,
+#product-details .fbt-add:hover *{color:#29251f!important}
+/* Keep one consistent, clean background and typography on every product detail URL. */
+html,body{background:#F8F6F1!important;background-image:none!important;animation:none!important}
+#product-details{color:#292929}
+@media(prefers-reduced-motion:reduce){#product-details button,#product-details button::before{transition:none!important}}
+</style>
+</head>
 <body>
 <div id="announcement-bar"></div>
 <header id="site-header"></header>
