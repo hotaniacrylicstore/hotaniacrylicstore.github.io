@@ -627,6 +627,16 @@ html,body{background:#F8F6F1!important;background-image:none!important;animation
 #product-details{color:#292929}
 @media(prefers-reduced-motion:reduce){#product-details button,#product-details button::before{transition:none!important}}
 </style>
+
+<style id="hotani-product-nav-remove">
+/* Product detail pages: remove the extra category dropdown/menu; keep the announcement strip and top header/cart. */
+#site-header .nav,
+#site-header #main-navigation,
+#main-navigation.nav,
+#site-header .ov,
+body > .ov {display:none!important;visibility:hidden!important;pointer-events:none!important}
+#site-header .burger{display:none!important}
+</style>
 </head>
 <body>
 <div id="announcement-bar"></div>
