@@ -51,7 +51,9 @@ var showcaseCard=function(p,big){
 var categoryShowcase=function(id,title){
  var items=inC(id).slice(0,4);
  if(!items.length)return'';
- return '<section class="wm-sec wm-category-section"><div class="wm-head"><h2>'+esc(title)+'</h2><a href="'+link(id)+'">More Products &rsaquo;</a></div><div class="wm-category-layout">'+showcaseCard(items[0],true)+'<div class="wm-category-stack">'+items.slice(1).map(function(p){return showcaseCard(p,false)}).join('')+'</div></div></section>';
+ var promo=first(id);
+ var promoCard='<a class="wm-category-promo" href="'+link(id)+'"><span class="wm-category-promo-kicker">HOTANI COLLECTION</span><h3>'+esc(title)+'</h3><p>Discover our curated designs for your home.</p><span class="wm-category-promo-btn">Explore Collection &rsaquo;</span>'+img(promo)+'</a>';
+ return '<section class="wm-sec wm-category-section"><div class="wm-head"><h2>'+esc(title)+'</h2><a href="'+link(id)+'">More Products &rsaquo;</a></div><div class="wm-category-layout">'+promoCard+'<div class="wm-category-products">'+items.map(card).join('')+'</div></div></section>';
 };
 var showcase='<section class="wm-sec wm-showcase-section"><div class="wm-head"><h2>Featured Products</h2><a href="pages/shop.html">More Products &rsaquo;</a></div><div class="wm-showcase">'+showcaseCard(featuredMain,true)+'<div class="wm-showcase-list">'+featuredSmall.map(function(p){return showcaseCard(p,false)}).join('')+'</div></div></section>';
 W.innerHTML='<div class="wm-hero"><div class="wm-slider">'+slide('islamic-calligraphy','Islamic Calligraphy Collection','Gold acrylic wall art for your home.','s1 on')+slide('acrylic-mirrors','Acrylic Mirror Wall Decor','Modern mirror sets for any room.','s2')+slide('custom-plates','Custom Name Plates','Your name, your design.','s3')+'<div class="wm-dots"></div></div>'
