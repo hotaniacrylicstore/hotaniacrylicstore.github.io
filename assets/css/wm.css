@@ -594,7 +594,7 @@ html body.lock{overflow:hidden!important}
  position:fixed!important;left:0!important;top:0!important;bottom:0!important;
  width:58px!important;height:100vh!important;min-height:100vh!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:flex-start!important;gap:11px!important;padding:86px 0 18px!important;
+ justify-content:flex-start!important;gap:11px!important;padding:10px 0 18px!important;
  background:#fff!important;border-right:1px solid #e7ebf1!important;
  box-shadow:2px 0 12px rgba(25,45,75,.045)!important;z-index:55!important;
 }
@@ -640,13 +640,51 @@ html body.lock{overflow:hidden!important}
 @media(max-width:700px){
  .wm-hd .wm-wrap{width:calc(100% - 50px)!important;margin-left:50px!important;padding-left:12px!important;padding-right:12px!important}
  #main.wm-wrap{width:calc(100% - 50px)!important;margin-left:50px!important;padding-left:12px!important;padding-right:12px!important}
- .wm-side{width:50px!important;padding-top:78px!important;gap:9px!important}
+ .wm-side{width:50px!important;padding-top:10px!important;gap:9px!important}
  .wm-side .wm-rail-menu{width:36px!important;height:36px!important;flex-basis:36px!important}
  .wm-side .wm-rail-logo{width:36px!important;height:36px!important;flex-basis:36px!important}
  .wm-side>a:not(.wm-rail-logo){width:31px!important;height:31px!important;flex-basis:31px!important}
  .wm-category-layout{grid-template-columns:1fr!important;gap:12px!important}
  .wm-category-layout>.wm-showcase-card.is-featured .wm-showcase-image{height:clamp(230px,65vw,340px)!important;min-height:230px!important}
  .wm-category-stack{padding-top:0!important;grid-template-rows:none!important;gap:10px!important}
+ .wm-category-stack .wm-showcase-card{min-height:112px!important}
+ .wm-category-stack .wm-showcase-image{flex-basis:96px!important;width:96px!important;height:96px!important}
+}
+
+
+/* FINAL PATCH: ensure category layout is visibly 1 large + 3 compact cards */
+.wm-category-section{width:100%!important;max-width:none!important}
+.wm-category-section .wm-head{margin-bottom:16px!important}
+.wm-category-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)!important;
+ gap:18px!important;
+ align-items:stretch!important;
+}
+.wm-category-layout>.wm-showcase-card.is-featured{
+ display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;min-width:0!important;
+}
+.wm-category-layout>.wm-showcase-card.is-featured .wm-showcase-image{
+ width:100%!important;height:clamp(320px,34vw,440px)!important;
+ min-height:320px!important;flex:0 0 auto!important;
+}
+.wm-category-stack{
+ display:grid!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ gap:14px!important;padding-top:28px!important;min-width:0!important;
+}
+.wm-category-stack .wm-showcase-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ min-height:132px!important;padding:12px!important;gap:14px!important;
+}
+.wm-category-stack .wm-showcase-image{
+ flex:0 0 118px!important;width:118px!important;height:118px!important;
+}
+.wm-category-stack .wm-showcase-copy{min-width:0!important}
+@media(max-width:760px){
+ .wm-category-layout{grid-template-columns:1fr!important}
+ .wm-category-layout>.wm-showcase-card.is-featured .wm-showcase-image{height:clamp(240px,65vw,340px)!important;min-height:240px!important}
+ .wm-category-stack{padding-top:0!important;grid-template-rows:none!important}
  .wm-category-stack .wm-showcase-card{min-height:112px!important}
  .wm-category-stack .wm-showcase-image{flex-basis:96px!important;width:96px!important;height:96px!important}
 }
