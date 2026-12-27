@@ -555,3 +555,32 @@ html body.lock{overflow:hidden!important}
   .wm-showcase-list .wm-showcase-image{width:104px;height:104px;flex-basis:104px}
   .wm-showcase-card.is-featured .wm-showcase-copy h3{font-size:17px}
 }
+
+
+/* Desktop category flyout: WoodMart two-panel navigation */
+@media(min-width:761px){
+  .wm-drawer.nav{width:min(650px,92vw)!important}
+  .wm-drawer .wm-drawer-title{width:255px;box-sizing:border-box}
+  .wm-drawer .wm-item{width:255px;box-sizing:border-box}
+  .wm-drawer .wm-panel{
+    display:none!important;position:absolute!important;left:255px!important;top:0!important;
+    width:370px!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;
+    gap:14px!important;padding:18px!important;background:#fff!important;
+    border-left:1px solid #e8edf4!important;border-radius:0 6px 6px 0!important;
+    box-shadow:10px 8px 24px rgba(20,35,60,.10)!important;
+  }
+  .wm-drawer .wm-item.open>.wm-panel{display:grid!important}
+  .wm-drawer .wm-panel>div+div{display:block!important}
+  .wm-drawer .wm-panel b{display:block;font-size:11px;margin:0 0 10px}
+  .wm-drawer .wm-panel a{font-size:11px!important;line-height:1.5}
+  .wm-drawer .wm-panel .ft-p{display:flex!important;align-items:center;gap:8px;padding:7px 0!important}
+  .wm-drawer .wm-panel .ft-p img{width:44px;height:44px;object-fit:cover;border-radius:4px}
+  .wm-drawer .wm-drawer-shopall,.wm-drawer>a:not(.wm-drawer-shopall){width:255px;box-sizing:border-box}
+}
+@media(max-width:760px){
+  .wm-drawer.nav{width:min(290px,86vw)!important}
+  .wm-drawer .wm-item{width:100%}
+  .wm-drawer .wm-panel{position:static!important;left:auto!important;top:auto!important;width:100%!important}
+  .wm-drawer .wm-panel>div+div{display:none!important}
+}
