@@ -42,10 +42,17 @@ var sec=function(t,list,more){return list.length?'<section class="wm-sec"><div c
 var sale=P.filter(function(p){var r=price(p);return r.o>r.n});
 var best=sale.concat(P.filter(function(p){return sale.indexOf(p)<0})).slice(0,10);
 var feat=first('wall-clocks');
+var featuredMain=first('islamic-calligraphy');
+var featuredSmall=[first('modern-wall-art'),first('acrylic-mirrors'),first('custom-plates')].filter(function(p,i,a){return p&&p.id!==featuredMain.id&&a.findIndex(function(q){return q.id===p.id})===i});
+var showcaseCard=function(p,big){
+ var r=price(p),c=CT.filter(function(x){return x[0]===p.category})[0],off=r.o>r.n?Math.round((1-r.n/r.o)*100):0;
+ return '<a class="wm-showcase-card '+(big?'is-featured':'is-compact')+'" href="'+url(p)+'"><div class="wm-showcase-image">'+(off?'<span class="wm-showcase-badge">-'+off+'%</span>':'')+img(p)+'</div><div class="wm-showcase-copy"><span class="wm-showcase-category">'+esc(c?c[1]:'HOTANI COLLECTION')+'</span><h3>'+esc(p.name)+'</h3><span class="wm-showcase-stock">'+(p.stock>0?'✓ In stock':'Made to order')+'</span><p class="wm-showcase-price">'+(r.from?'From ':'')+(r.o>r.n?'<s>'+money(r.o)+'</s> ':'')+'<b>'+money(r.n)+'</b></p><span class="wm-showcase-cta">View Product</span></div></a>';
+};
+var showcase='<section class="wm-sec wm-showcase-section"><div class="wm-head"><h2>Featured Products</h2><a href="pages/shop.html">More Products &rsaquo;</a></div><div class="wm-showcase">'+showcaseCard(featuredMain,true)+'<div class="wm-showcase-list">'+featuredSmall.map(function(p){return showcaseCard(p,false)}).join('')+'</div></div></section>';
 W.innerHTML='<div class="wm-hero"><div class="wm-slider">'+slide('islamic-calligraphy','Islamic Calligraphy Collection','Gold acrylic wall art for your home.','s1 on')+slide('acrylic-mirrors','Acrylic Mirror Wall Decor','Modern mirror sets for any room.','s2')+slide('custom-plates','Custom Name Plates','Your name, your design.','s3')+'<div class="wm-dots"></div></div>'
 +'<div class="wm-side-tiles"><div class="wm-deal"></div>'+tile('school-signs','School Signs','For every classroom','blue')+tile('custom-led-frames','LED Frames','Custom made','yellow')+'</div></div>'
 +'<section class="wm-sec"><div class="wm-head"><h2>Popular Categories</h2></div><div class="wm-cats">'+cats.map(function(c){var n=inC(c[0]).length;return'<a href="'+link(c[0])+'">'+img(first(c[0]))+'<b>'+c[1]+'</b><span>'+n+' product'+(n>1?'s':'')+'</span></a>'}).join('')+'</div></section>'
-+sec(sale.length>4?'The Best Offers':'Featured Products',best,'pages/shop.html')
++showcase
 +'<div class="wm-feature"><a class="wm-tall" href="'+url(feat)+'"><h3>'+esc(feat.name)+'</h3><em>Shop Now</em>'+img(feat)+'</a><div class="wm-row">'+inC('modern-wall-art').concat(inC('acrylic-mirrors')).slice(0,4).map(card).join('')+'</div></div>'
 +sec('Islamic Calligraphy',inC('islamic-calligraphy').slice(0,10),link('islamic-calligraphy'))
 +sec('School Signs',inC('school-signs').slice(0,10),link('school-signs'))
