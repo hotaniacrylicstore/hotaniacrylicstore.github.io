@@ -639,7 +639,7 @@ html body.lock{overflow:hidden!important}
 }
 @media(max-width:700px){
  .wm-hd .wm-wrap{width:calc(100% - 50px)!important;margin-left:50px!important;padding-left:12px!important;padding-right:12px!important}
- #main.wm-wrap{width:calc(100% - 50px)!important;margin-left:50px!important;padding-left:12px!important;padding-right:12px!important}
+ #main.wm-wrap{width:calc(100% - 50px)!important;margin-left:0!important;padding-left:12px!important;padding-right:12px!important}
  .wm-side{width:50px!important;padding-top:10px!important;gap:9px!important}
  .wm-side .wm-rail-menu{width:36px!important;height:36px!important;flex-basis:36px!important}
  .wm-side .wm-rail-logo{width:36px!important;height:36px!important;flex-basis:36px!important}
@@ -687,4 +687,70 @@ html body.lock{overflow:hidden!important}
  .wm-category-stack{padding-top:0!important;grid-template-rows:none!important}
  .wm-category-stack .wm-showcase-card{min-height:112px!important}
  .wm-category-stack .wm-showcase-image{flex-basis:96px!important;width:96px!important;height:96px!important}
+}
+
+
+/* WoodMart-style category row: tall promotional tile + four equal product cards */
+.wm-category-section{width:100%!important;max-width:none!important}
+.wm-category-layout{
+ display:grid!important;
+ grid-template-columns:minmax(230px,260px) minmax(0,1fr)!important;
+ gap:18px!important;align-items:stretch!important;
+}
+.wm-category-promo{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:470px!important;border-radius:10px!important;padding:28px 20px 22px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ text-align:center!important;text-decoration:none!important;color:#fff!important;
+ background:linear-gradient(180deg,#102d2a 0%,#071b1b 100%)!important;
+}
+.wm-category-promo:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.06) 40%,rgba(0,0,0,.72) 100%);
+}
+.wm-category-promo-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:#dce8e6}
+.wm-category-promo h3{font-size:24px;line-height:1.25;color:#fff!important;margin:18px 0 10px}
+.wm-category-promo p{font-size:13px;line-height:1.6;color:#e5eeee;margin:0}
+.wm-category-promo img{
+ position:absolute!important;inset:0!important;z-index:-2!important;
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ opacity:.62!important;border-radius:0!important;
+}
+.wm-category-promo-btn{
+ margin-top:20px!important;display:inline-flex!important;align-items:center!important;
+ background:#2160df!important;color:#fff!important;border-radius:4px!important;
+ padding:11px 20px!important;font-size:12px!important;font-weight:600!important;
+}
+.wm-category-products{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:18px!important;align-items:stretch!important;min-width:0!important;
+}
+.wm-category-products>.card{
+ min-width:0!important;display:flex!important;flex-direction:column!important;
+ background:#fff!important;border:1px solid #edf0f4!important;border-radius:9px!important;
+ padding:14px!important;box-shadow:0 2px 10px rgba(20,35,60,.035)!important;
+}
+.wm-category-products>.card .ph{
+ position:relative!important;aspect-ratio:1/1!important;width:100%!important;
+ overflow:hidden!important;border-radius:5px!important;background:#f7f8fa!important;
+}
+.wm-category-products>.card .ph>img:first-of-type{
+ width:100%!important;height:100%!important;object-fit:contain!important;padding:8px!important;
+}
+.wm-category-products>.card h3{font-size:13px!important;line-height:1.45!important;min-height:38px!important}
+.wm-category-products>.card .ct{font-size:11px!important;color:#9299a3!important}
+.wm-category-products>.card .pr{margin:5px 0 12px!important}
+.wm-category-products>.card .buy{
+ border-radius:4px!important;padding:10px 8px!important;margin-top:auto!important;
+}
+@media(max-width:1120px){
+ .wm-category-layout{grid-template-columns:220px minmax(0,1fr)!important}
+ .wm-category-products{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .wm-category-promo{min-height:430px!important}
+}
+@media(max-width:700px){
+ .wm-category-layout{grid-template-columns:1fr!important}
+ .wm-category-promo{min-height:260px!important}
+ .wm-category-products{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .wm-category-products>.card{padding:9px!important}
 }
