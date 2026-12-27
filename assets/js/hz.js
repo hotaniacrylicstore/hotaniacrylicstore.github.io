@@ -9,12 +9,43 @@ var link=function(c){return R+'pages/shop.html?category='+c};
 var IC={'islamic-calligraphy':'&#9770;','modern-wall-art':'&#127800;','acrylic-mirrors':'&#129694;','wall-clocks':'&#128339;','custom-plates':'&#127968;','custom-led-frames':'&#128161;','accessories':'&#10024;','wall-decor':'&#127912;','wall-sign-boards':'&#129707;','school-signs':'&#127979;'};
 var h=$('#site-header');
 if(h){
-var cart=$('#cart-drawer')?'<button class="wm-cart" id="open-cart" type="button">&#128722; Cart <b class="cnt" id="cart-count">'+count()+'</b></button>':'<a class="wm-cart" href="'+R+'pages/cart.html">&#128722; Cart <b class="cnt" id="cart-count">'+count()+'</b></a>';
+var cart='<button class="wm-cart" id="open-cart" type="button">&#128722; Cart <b class="cnt" id="cart-count">'+count()+'</b></button>';
 var M=window.WM_MENU||{},of=function(c){var x=D.products.filter(function(p){return p.category===c});return x.length?x:M[c]||[]};
 var cats=CT.filter(function(c){return of(c[0]).length});
 var mega=cats.map(function(c){var x=of(c[0]),u=function(p){return R+'pages/product-details.html?id='+encodeURIComponent(p.id)};return'<div class="wm-item"><button class="wm-cat-toggle" type="button" aria-expanded="false"><i>'+IC[c[0]]+'</i><span>'+c[1]+'</span><u>&rsaquo;</u></button><div class="wm-panel"><div><b>'+c[1]+'</b>'+x.slice(0,12).map(function(p){return'<a href="'+u(p)+'">'+esc(p.name)+'</a>'}).join('')+'<a class="all" href="'+link(c[0])+'">View all &rsaquo;</a></div><div><b>Featured</b>'+x.slice(0,3).map(function(p){return'<a class="ft-p" href="'+u(p)+'"><img loading="lazy" src="'+src(p.image)+'" alt="">'+esc(p.name)+'</a>'}).join('')+'</div></div></div>'}).join('');
 var at=location.pathname.split('/').pop(),nl=[['promotions','Promotions'],['stores','Stores'],['contact','Our Contacts'],['shipping-policy','Delivery &amp; Return'],['outlet','Outlet'],['custom-order','Custom Order']].map(function(x){return'<a class="'+(at===x[0]+'.html'?'on':'')+'" href="'+R+'pages/'+x[0]+'.html">'+x[1]+'</a>'}).join('');
 h.className='';h.innerHTML='<header class="wm-hd"><div class="wm-wrap wm-top"><button class="burger" type="button" aria-label="Open categories">&#9776;</button><a class="wm-logo" href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><form class="wm-search" action="'+R+'pages/shop.html"><input name="q" type="search" placeholder="Search for products" aria-label="Search for products"><button aria-label="Search">&#128269;</button></form><a class="wm-info" href="'+PH+'"><b>WhatsApp Order</b><span>+92 333 6461771</span></a><a class="wm-info" href="'+R+'pages/shipping-policy.html"><b>Delivery</b><span>Shipping details</span></a></div><div class="wm-wrap wm-bar"><button class="wm-all-trigger" type="button" aria-expanded="false"><span>&#9776;</span> All Categories</button>'+nl+cart+'</div></header><aside class="wm-side"><button class="wm-rail-menu" type="button" aria-label="Open all categories">&#9776;</button><a class="wm-rail-logo" href="'+R+'index.html" title="HOTANI ACRYLIC STORE"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI"></a>'+cats.map(function(c){return'<a href="'+link(c[0])+'" title="'+c[1]+'">'+IC[c[0]]+'</a>'}).join('')+'</aside><nav class="nav wm-drawer" id="main-navigation"><div class="wm-drawer-brand"><a href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><button class="x" type="button" aria-label="Close menu">&times;</button></div><div class="wm-drawer-title">All Categories</div>'+mega+'<a class="wm-drawer-shopall" href="'+R+'pages/shop.html">Shop All Products</a>'+nl+'</nav><div class="ov"></div>';
+
+/* WoodMart-style shopping cart side drawer with free shipping progress */
+var cartRoot=$('#cart-drawer');
+if(!cartRoot){cartRoot=d.createElement('div');cartRoot.id='cart-drawer';d.body.appendChild(cartRoot)}
+cartRoot.innerHTML='<div class="wm-cart-overlay" id="wm-cart-overlay"></div><aside class="wm-cart-panel" aria-label="Shopping cart" aria-hidden="true"><div class="wm-cart-head"><h2>Shopping cart</h2><button type="button" id="wm-cart-close">× <span>Close</span></button></div><div class="wm-cart-items" id="wm-cart-items"></div><div class="wm-cart-bottom"><div class="wm-cart-subtotal"><b>Subtotal:</b><strong id="wm-cart-total">Rs. 0</strong></div><div class="wm-free-ship"><p id="wm-free-ship-text"></p><div class="wm-free-track"><span id="wm-free-ship-bar"></span></div></div><a class="wm-cart-view" href="'+R+'pages/cart.html">View Cart</a><a class="wm-cart-checkout" href="'+R+'pages/checkout.html">Checkout</a></div></aside>';
+var CART_LIMIT=19999,cartRead=function(){try{var x=JSON.parse(localStorage.getItem('hotani_cart')||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}};
+var cartMoney=function(n){return'Rs. '+Number(n||0).toLocaleString('en-PK')};
+var cartDraw=function(){
+ var items=cartRead(),sum=items.reduce(function(t,x){return t+Number(x.price||0)*Number(x.quantity||1)},0),qty=items.reduce(function(t,x){return t+Number(x.quantity||1)},0);
+ var countNode=$('#cart-count');if(countNode)countNode.textContent=qty;
+ var list=$('#wm-cart-items'),total=$('#wm-cart-total'),msg=$('#wm-free-ship-text'),bar=$('#wm-free-ship-bar');
+ if(total)total.textContent=cartMoney(sum);
+ if(list)list.innerHTML=items.length?items.map(function(x){return'<div class="wm-cart-item"><img src="'+src(x.image||'')+'" alt=""><div class="wm-cart-item-info"><b>'+esc(x.name||'Product')+'</b><small>'+cartMoney(x.price)+'</small>'+(x.customSize?'<small>'+esc(x.customSize)+'</small>':'')+'<div class="wm-cart-qty"><button type="button" data-wm-cart="minus" data-id="'+esc(x.id)+'">−</button><span>'+Number(x.quantity||1)+'</span><button type="button" data-wm-cart="plus" data-id="'+esc(x.id)+'">+</button></div></div><button class="wm-cart-remove" type="button" data-wm-cart="remove" data-id="'+esc(x.id)+'" aria-label="Remove item">×</button></div>'}).join(''):'<div class="wm-cart-empty"><b>Your cart is empty</b><p>Add products to see them here.</p></div>';
+ if(msg)msg.textContent=sum>=CART_LIMIT?'Congratulations! Your order qualifies for free shipping.':'Add '+cartMoney(CART_LIMIT-sum)+' to cart and get free shipping!';
+ if(bar)bar.style.width=Math.min(100,sum/CART_LIMIT*100)+'%';
+};
+var cartOpen=function(){cartDraw();cartRoot.classList.add('wm-cart-open');var p=cartRoot.querySelector('.wm-cart-panel');if(p)p.setAttribute('aria-hidden','false');d.body.classList.add('wm-cart-lock')};
+var cartClose=function(){cartRoot.classList.remove('wm-cart-open');var p=cartRoot.querySelector('.wm-cart-panel');if(p)p.setAttribute('aria-hidden','true');d.body.classList.remove('wm-cart-lock')};
+cartDraw();
+d.addEventListener('click',function(e){
+ if(e.target.closest('#open-cart')){e.preventDefault();cartOpen();return}
+ if(e.target.closest('#wm-cart-close')||e.target.closest('#wm-cart-overlay')){cartClose();return}
+ var b=e.target.closest('[data-wm-cart]');if(!b)return;
+ var a=cartRead(),i=a.findIndex(function(x){return String(x.id)===b.getAttribute('data-id')});if(i<0)return;
+ var act=b.getAttribute('data-wm-cart');if(act==='plus')a[i].quantity=Number(a[i].quantity||1)+1;
+ if(act==='minus'){a[i].quantity=Number(a[i].quantity||1)-1;if(a[i].quantity<1)a.splice(i,1)}
+ if(act==='remove')a.splice(i,1);
+ localStorage.setItem('hotani_cart',JSON.stringify(a));cartDraw();
+});
+window.addEventListener('storage',cartDraw);
+
 var lastScrollY=window.scrollY||0,scrollBusy=false;
 window.addEventListener('scroll',function(){
  if(scrollBusy)return;
