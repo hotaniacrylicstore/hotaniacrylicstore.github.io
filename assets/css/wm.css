@@ -490,3 +490,68 @@ html body.lock{overflow:hidden!important}
 @media(max-width:700px){
   .wm-logo img{width:40px!important;height:40px!important}
 }
+
+
+/* HOTANI HOME: asymmetric WoodMart-style featured product showcase */
+.wm-showcase-section{margin-top:42px}
+.wm-showcase{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:16px;align-items:stretch;
+}
+.wm-showcase-card{
+  min-width:0;display:flex;gap:15px;align-items:center;
+  background:#fff;border:1px solid #e8ebf0;border-radius:9px;
+  padding:13px;color:#252a32;text-decoration:none;
+  box-shadow:0 2px 12px rgba(25,45,75,.035);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.wm-showcase-card:hover{
+  transform:translateY(-3px);border-color:#cbd9f4;
+  box-shadow:0 10px 26px rgba(25,45,75,.10);
+}
+.wm-showcase-card.is-featured{display:flex;flex-direction:column;align-items:stretch;padding:16px;gap:13px}
+.wm-showcase-image{position:relative;overflow:hidden;flex:0 0 132px;width:132px;height:132px;background:#f5f6f8;border-radius:6px}
+.wm-showcase-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.wm-showcase-card:hover .wm-showcase-image img{transform:scale(1.045)}
+.wm-showcase-card.is-featured .wm-showcase-image{width:100%;height:clamp(245px,28vw,345px);flex:0 0 auto;background:#f6f7f9}
+.wm-showcase-card.is-featured .wm-showcase-image img{object-fit:contain;padding:12px}
+.wm-showcase-badge{
+  position:absolute;z-index:2;left:10px;top:10px;background:#e5484d;color:#fff;
+  padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;
+}
+.wm-showcase-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.wm-showcase-category{
+  display:inline-flex;align-items:center;background:#edf3ff;color:#1557d5;
+  border-radius:3px;padding:5px 8px;font-size:10px;line-height:1.2;font-weight:600;
+}
+.wm-showcase-copy h3{
+  color:#252a32!important;font-size:14px;line-height:1.45;font-weight:600;
+  margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.wm-showcase-card.is-featured .wm-showcase-copy h3{font-size:19px;line-height:1.4}
+.wm-showcase-stock{font-size:11px;color:#459647}
+.wm-showcase-price{font-size:13px;margin:0;color:#727b87}
+.wm-showcase-price s{font-size:11px;color:#a0a7b0;margin-right:4px}
+.wm-showcase-price b{color:#1557d5;font-size:15px}
+.wm-showcase-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:4px;background:#1557d5;color:#fff;border-radius:4px;
+  padding:9px 15px;font-size:11px;font-weight:600;
+}
+.wm-showcase-card.is-compact .wm-showcase-cta{padding:7px 12px}
+.wm-showcase-list{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+.wm-showcase-list .wm-showcase-card{min-height:0}
+.wm-showcase-list .wm-showcase-image{width:126px;height:126px;flex-basis:126px}
+@media(max-width:1000px){
+  .wm-showcase{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wm-showcase-card.is-featured .wm-showcase-image{height:260px}
+  .wm-showcase-list .wm-showcase-image{width:105px;height:105px;flex-basis:105px}
+}
+@media(max-width:700px){
+  .wm-showcase{grid-template-columns:1fr;gap:12px}
+  .wm-showcase-card.is-featured .wm-showcase-image{height:clamp(220px,65vw,320px)}
+  .wm-showcase-list{grid-template-rows:none;grid-template-columns:1fr;gap:10px}
+  .wm-showcase-list .wm-showcase-card{min-height:116px;padding:10px}
+  .wm-showcase-list .wm-showcase-image{width:104px;height:104px;flex-basis:104px}
+  .wm-showcase-card.is-featured .wm-showcase-copy h3{font-size:17px}
+}
