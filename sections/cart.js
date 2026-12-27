@@ -128,7 +128,7 @@
 
     const drawer = document.getElementById("cart-drawer");
 
-    if (drawer) {
+    if (drawer && !drawer.querySelector('.wm-cart-panel')) {
 
         drawer.innerHTML = `
             <div class="cart-overlay" id="cart-overlay"></div>
@@ -448,7 +448,7 @@
     function openCart() {
 
         if (drawer) {
-            drawer.classList.add("cart-open");
+            drawer.classList.add("cart-open", "wm-cart-open");
         }
     }
 
@@ -457,7 +457,7 @@
     function closeCart() {
 
         if (drawer) {
-            drawer.classList.remove("cart-open");
+            drawer.classList.remove("cart-open", "wm-cart-open");
         }
     }
 
