@@ -410,3 +410,83 @@ html body.lock{overflow:hidden!important}
   .wm-all-trigger{padding:8px 12px;font-size:11px}
   .wm-drawer.nav{width:min(275px,86vw)!important}
 }
+
+
+/* Desktop category drawer: WoodMart-style left category list + right flyout */
+@media(min-width:701px){
+  .wm-drawer.nav{
+    width:min(800px,92vw)!important;
+    max-width:92vw!important;
+  }
+  .wm-drawer-brand{
+    width:275px;min-height:70px;
+  }
+  .wm-drawer-title{
+    width:251px;
+  }
+  .wm-drawer .wm-item{
+    width:275px;
+  }
+  .wm-drawer .wm-item>.wm-cat-toggle{
+    min-height:44px;
+  }
+  .wm-drawer .wm-item:hover>.wm-cat-toggle,
+  .wm-drawer .wm-item:focus-within>.wm-cat-toggle,
+  .wm-drawer .wm-item.open>.wm-cat-toggle{
+    background:#eaf1ff!important;color:#1557d5!important;
+  }
+  .wm-drawer .wm-item>.wm-panel{
+    display:none!important;
+    position:absolute!important;
+    left:275px!important;top:0!important;
+    width:min(520px,calc(92vw - 275px))!important;
+    min-height:calc(100% - 70px)!important;
+    max-height:calc(100dvh - 70px)!important;
+    overflow-y:auto!important;
+    grid-template-columns:1fr 1fr!important;
+    align-content:start!important;
+    gap:20px!important;
+    padding:20px!important;
+    background:#fff!important;
+    border-left:1px solid #e8edf4!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  .wm-drawer .wm-item:hover>.wm-panel,
+  .wm-drawer .wm-item:focus-within>.wm-panel,
+  .wm-drawer .wm-item.open>.wm-panel{
+    display:grid!important;
+  }
+  .wm-drawer .wm-panel>div+div{display:block!important}
+  .wm-drawer .wm-panel b{
+    display:block!important;padding-bottom:8px;margin-bottom:8px;
+    border-bottom:2px solid #1557d5;color:#253044!important;
+    font-size:11px!important;
+  }
+  .wm-drawer .wm-panel a{
+    display:block!important;padding:8px 0!important;
+    border-bottom:1px solid #eef1f5!important;
+    color:#626d7b!important;font-size:11px!important;
+  }
+  .wm-drawer .wm-panel a.ft-p{
+    display:flex!important;align-items:center;gap:9px;
+  }
+  .wm-drawer .wm-panel a.ft-p img{
+    width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:4px;
+  }
+  .wm-drawer .wm-panel a:hover{color:#1557d5!important;background:#f5f8ff!important}
+  .wm-drawer .wm-drawer-shopall{width:251px}
+  .wm-drawer>a:not(.wm-drawer-shopall){width:275px}
+  .wm-drawer .wm-item.open>.wm-cat-toggle u{transform:rotate(90deg)}
+}
+/* Slightly more prominent store identity in the top header */
+.wm-logo{gap:11px!important;font-size:19px!important;letter-spacing:.015em}
+.wm-logo img{
+  width:48px!important;height:48px!important;
+  border-radius:50%!important;object-fit:cover!important;
+  border:1px solid #e7ebf1;box-shadow:0 2px 7px rgba(20,35,60,.08);
+}
+.wm-logo small{font-size:9px!important;letter-spacing:.16em!important}
+@media(max-width:700px){
+  .wm-logo img{width:40px!important;height:40px!important}
+}
