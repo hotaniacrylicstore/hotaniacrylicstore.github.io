@@ -166,3 +166,21 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointe
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .hz-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}.hz-tools>*{padding:11px 14px;border:1px solid var(--line);background:var(--w);font:inherit}
 @media(prefers-reduced-motion:reduce){.hang a{animation:none}}
+
+/* WoodMart-inspired homepage composition, retaining HOTANI ivory and gold palette */
+.hero{height:clamp(500px,72vh,720px);min-height:500px;background:#24211d}
+.hero .slide{inset:0}
+.hero .hbg{object-fit:cover}
+.hero .slide::after{background:linear-gradient(90deg,rgba(20,18,15,.78) 0%,rgba(20,18,15,.48) 48%,rgba(20,18,15,.08) 100%)}
+.hero .hc{padding-top:20px}
+.hero-kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:#d7b98b;margin-bottom:18px}
+.hero .hc h1 em{font-style:normal;color:#e3c69b}
+.hero .hc p{max-width:42ch}
+.hero .btn.gold{background:var(--gold);border-color:var(--gold);color:#171717}
+.hero .btn.gold::before{background:#fffdf8}
+.home-benefits{display:grid;grid-template-columns:repeat(4,1fr);background:#24211d;color:#fffdf8}
+.home-benefits>div{padding:22px 14px;text-align:center;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:3px}
+.home-benefits>div:last-child{border:0}
+.home-benefits b{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#d7b98b}
+.home-benefits span{font-size:.82rem;color:#e5dfd4}
+@media(max-width:700px){.hero{height:590px;min-height:590px}.hero .hc h1{font-size:clamp(2.5rem,10vw,3.7rem)}.hero .hc p{font-size:.98rem}.home-benefits{grid-template-columns:repeat(2,1fr)}.home-benefits>div{padding:16px 8px}.home-benefits>div:nth-child(2){border-right:0}.home-benefits>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}}
