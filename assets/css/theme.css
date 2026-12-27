@@ -88,3 +88,39 @@ footer{background:#24211d!important;color:#d9cfbd!important}footer h3,footer .br
   --line:rgba(53,43,29,.13);
   --shadow:0 16px 45px rgba(58,42,16,.12);
 }
+
+
+/* Shared WoodMart-style header for cart and checkout templates */
+#site-header .ann{background:#171717;color:#fff;padding:8px 0;font-size:11px;letter-spacing:.07em;overflow:hidden;white-space:nowrap}
+#site-header .trk{display:inline-flex;animation:mq 38s linear infinite}
+#site-header .hd{background:#fff;position:relative;border-bottom:1px solid #eee;z-index:30}
+#site-header .hd-in{max-width:1440px;min-height:92px;margin:auto;padding:12px 22px;display:grid;grid-template-columns:220px minmax(220px,1fr) auto;gap:24px;align-items:center}
+#site-header .logo{position:static;transform:none;justify-self:start;font:600 1.8rem/1.05 'Playfair Display',serif;letter-spacing:.12em;color:#171717;text-align:left}
+#site-header .logo span{display:block;font:500 .55rem 'DM Sans',sans-serif;letter-spacing:.42em;color:#B38B59;margin-top:7px}
+#site-header .header-search{display:flex;max-width:620px;width:100%;height:46px;margin:auto;border:2px solid #B38B59}
+#site-header .header-search button{width:48px;border:0;background:#B38B59;color:#171717;font-size:24px}
+#site-header .header-search input{width:100%;border:0;padding:0 14px;font:13px 'DM Sans',sans-serif}
+#site-header .cartlink{margin:0;justify-self:end;padding:11px 16px;border:1px solid #e7e3dc;color:#171717;background:#fff;font-size:13px}
+#site-header .cnt{display:inline-block;background:#B38B59;color:#171717;border-radius:50%;padding:2px 7px}
+#main-navigation.nav{background:#171717;color:#fff;position:relative;z-index:29}
+#main-navigation.nav .wrap{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:center;gap:0;padding:0 18px;flex-wrap:nowrap}
+#main-navigation.nav a{color:#fff;padding:16px 12px;border-right:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+#main-navigation.nav a:hover{background:#B38B59;color:#171717}
+#main-navigation.nav .x{display:none}
+#site-header .burger{display:none}
+@media(max-width:760px){
+#site-header .hd-in{min-height:72px;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:8px 14px}
+#site-header .burger{display:block;grid-column:1;grid-row:1;border:0;background:none;font-size:22px}
+#site-header .logo{grid-column:2;grid-row:1;justify-self:center;font-size:1.2rem;text-align:center}
+#site-header .logo span{font-size:.48rem;letter-spacing:.3em}
+#site-header .header-search{grid-column:1/-1;grid-row:2;height:40px}
+#site-header .header-search button,#site-header .header-search input{height:36px}
+#site-header .cartlink{grid-column:3;grid-row:1;padding:8px 10px;font-size:11px}
+#main-navigation.nav{position:fixed;top:0;left:0;bottom:0;width:min(86vw,360px);background:#fff;transform:translateX(-105%);transition:transform .35s;overflow:auto;z-index:80;padding-top:54px}
+#main-navigation.nav.open{transform:translateX(0)}
+#main-navigation.nav .wrap{display:flex;flex-direction:column;align-items:stretch;padding:12px 20px;gap:0}
+#main-navigation.nav a{color:#222;border-bottom:1px solid #eee;padding:13px 5px}
+#main-navigation.nav .x{display:block;position:absolute;right:15px;top:10px;border:0;background:none;color:#222;font-size:30px}
+#site-header .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70}
+#main-navigation.nav.open~.ov{display:block}
+}
