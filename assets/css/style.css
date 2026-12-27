@@ -247,3 +247,14 @@ body[data-page="products"] .wooden-product-section .product-group-grid{
  body[data-page="home"] #product-grid .product-group-grid,
  body[data-page="products"] #product-grid .product-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* Unified WoodMart-inspired cart and checkout shell */
+body:has(.cart-page),body:has(.checkout-container){background:#F8F6F1!important}
+.cart-page,.checkout-container{max-width:1320px!important;margin:38px auto!important}
+.cart-page h1,.checkout-container h2{font-family:'Jost',Arial,sans-serif!important;font-weight:600!important}
+.cart-row{background:#fff;margin-bottom:10px;padding:18px!important;border:1px solid #eee!important}
+.cart-summary,.order-summary,.checkout-form{background:#fff!important;border:1px solid #eee!important;border-radius:0!important;box-shadow:none!important}
+.checkout-button,.place-order-button{background:#171717!important;color:#fff!important;border-radius:0!important}
+.cart-page a,.checkout-container a{color:#9b7446}
+@media(max-width:700px){.cart-page,.checkout-container{margin:22px auto!important}.cart-row{grid-template-columns:65px minmax(0,1fr)!important}}

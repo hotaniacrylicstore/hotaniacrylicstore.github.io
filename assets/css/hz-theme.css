@@ -62,3 +62,22 @@ main button[class*=btn],main .button,main a[class*=btn],.checkout-btn{background
   #main-navigation.nav .x{display:block!important}
   #main-navigation.nav .ov{display:block!important}
 }
+
+
+/* WoodMart-inspired shared product detail navigation and layout */
+#site-header .hd-in{max-width:1440px}
+#site-header .header-search{display:flex}
+#main-navigation.nav{background:#171717!important;color:#fff!important}
+#main-navigation.nav .wrap{max-width:1440px!important;justify-content:center!important;gap:0!important;padding:0 18px!important}
+#main-navigation.nav a{color:#fff!important;padding:16px 12px!important;font-size:11px!important;text-transform:uppercase!important}
+#main-navigation.nav a:hover{background:#B38B59!important;color:#171717!important}
+body{background:#F8F6F1!important}
+.container{max-width:1320px!important}
+#product-details{background:transparent}
+.product-layout{gap:42px!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important}
+.gallery-main{background:#fff!important;border:1px solid #eee!important;border-radius:2px!important;padding:18px!important}
+.product-info{background:#fff!important;border:1px solid #eee!important;padding:28px!important}
+.product-info h1{font-family:var(--sans)!important;font-size:30px!important;font-weight:600!important}
+.action-button,.buy-button{border-radius:0!important;background:#171717!important;color:#fff!important}
+.add-button{background:#fff!important;color:#171717!important}
+@media(max-width:760px){.product-layout{grid-template-columns:1fr!important;gap:18px!important}.product-info{padding:18px!important}.product-info h1{font-size:24px!important}}
