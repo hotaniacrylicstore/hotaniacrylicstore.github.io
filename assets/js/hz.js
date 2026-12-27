@@ -51,9 +51,9 @@ var showcaseCard=function(p,big){
 var categoryShowcase=function(id,title){
  var items=inC(id).slice(0,4);
  if(!items.length)return'';
- var promo=first(id);
- var promoCard='<a class="wm-category-promo" href="'+link(id)+'"><span class="wm-category-promo-kicker">HOTANI COLLECTION</span><h3>'+esc(title)+'</h3><p>Discover our curated designs for your home.</p><span class="wm-category-promo-btn">Explore Collection &rsaquo;</span>'+img(promo)+'</a>';
- return '<section class="wm-sec wm-category-section"><div class="wm-head"><h2>'+esc(title)+'</h2><a href="'+link(id)+'">More Products &rsaquo;</a></div><div class="wm-category-layout">'+promoCard+'<div class="wm-category-products">'+items.map(card).join('')+'</div></div></section>';
+ var big=showcaseCard(items[0],true);
+ var small=items.slice(1).map(function(p){return showcaseCard(p,false)}).join('');
+ return '<section class="wm-sec wm-category-section"><div class="wm-category-layout">'+big+'<div class="wm-category-right"><div class="wm-category-subhead"><h2>'+esc(title)+'</h2><a href="'+link(id)+'">More Products &rsaquo;</a></div><div class="wm-category-small-grid">'+small+'</div></div></div></section>';
 };
 var showcase='<section class="wm-sec wm-showcase-section"><div class="wm-head"><h2>Featured Products</h2><a href="pages/shop.html">More Products &rsaquo;</a></div><div class="wm-showcase">'+showcaseCard(featuredMain,true)+'<div class="wm-showcase-list">'+featuredSmall.map(function(p){return showcaseCard(p,false)}).join('')+'</div></div></section>';
 W.innerHTML='<div class="wm-hero"><div class="wm-slider">'+slide('islamic-calligraphy','Islamic Calligraphy Collection','Gold acrylic wall art for your home.','s1 on')+slide('acrylic-mirrors','Acrylic Mirror Wall Decor','Modern mirror sets for any room.','s2')+slide('custom-plates','Custom Name Plates','Your name, your design.','s3')+'<div class="wm-dots"></div></div>'
@@ -61,8 +61,7 @@ W.innerHTML='<div class="wm-hero"><div class="wm-slider">'+slide('islamic-callig
 +'<section class="wm-sec"><div class="wm-head"><h2>Popular Categories</h2></div><div class="wm-cats">'+cats.map(function(c){var n=inC(c[0]).length;return'<a href="'+link(c[0])+'">'+img(first(c[0]))+'<b>'+c[1]+'</b><span>'+n+' product'+(n>1?'s':'')+'</span></a>'}).join('')+'</div></section>'
 +showcase
 +'<div class="wm-feature"><a class="wm-tall" href="'+url(feat)+'"><h3>'+esc(feat.name)+'</h3><em>Shop Now</em>'+img(feat)+'</a><div class="wm-row">'+inC('modern-wall-art').concat(inC('acrylic-mirrors')).slice(0,4).map(card).join('')+'</div></div>'
-+categoryShowcase('islamic-calligraphy','Islamic Calligraphy')
-+categoryShowcase('school-signs','School Signs')
++cats.map(function(c){return categoryShowcase(c[0],c[1])}).join('')
 +'<div class="wm-promos">'+tile('custom-plates','Name Plates','Made to order','blue')+tile('wall-sign-boards','Sign Boards','For shops and offices','pink')+tile('acrylic-mirrors','Mirrors','Decor sets','red')+'</div>'
 +'<div class="wm-perks"><div><b>Custom Sizes</b><span>Send us your measurements</span></div><div><b>Your Wording</b><span>Names and text made for you</span></div><div><b>WhatsApp Support</b><span>+92 333 6461771</span></div><div><b>Across Pakistan</b><span>See our shipping policy</span></div></div>';
 var end=Date.parse(o.endDate),deal=W.querySelector('.wm-deal');
