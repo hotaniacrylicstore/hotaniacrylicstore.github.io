@@ -134,6 +134,36 @@ if(desktopMenuHover){
 }
 nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.closest('.wm-panel')||a.classList.contains('wm-drawer-shopall')||!a.closest('.wm-item')){nv.classList.remove('open');d.body.classList.remove('lock')}})});
 }
+/* Magnetic add-to-cart interaction: desktop pointer only; normal click/cart logic is preserved. */
+var magneticCartSelector='#add-cart,.add-to-cart-btn,.detail-add-button';
+d.addEventListener('pointermove',function(e){
+ if(e.pointerType!=='mouse')return;
+ var b=e.target.closest(magneticCartSelector);
+ if(!b||b.disabled)return;
+ var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+ b.style.setProperty('--mag-x',(dx*.16)+'px');
+ b.style.setProperty('--mag-y',(dy*.16)+'px');
+ b.classList.add('magnetic-cart-active');
+});
+d.addEventListener('pointerout',function(e){
+ var b=e.target.closest&&e.target.closest(magneticCartSelector);
+ if(!b)return;
+ if(e.relatedTarget&&b.contains(e.relatedTarget))return;
+ b.style.setProperty('--mag-x','0px');b.style.setProperty('--mag-y','0px');
+ b.classList.remove('magnetic-cart-active');
+});
+d.addEventListener('pointerdown',function(e){
+ var b=e.target.closest&&e.target.closest(magneticCartSelector);
+ if(b)b.classList.add('magnetic-cart-pressed');
+});
+d.addEventListener('pointerup',function(e){
+ var b=e.target.closest&&e.target.closest(magneticCartSelector);
+ if(b)b.classList.remove('magnetic-cart-pressed');
+});
+d.addEventListener('pointercancel',function(e){
+ var b=e.target.closest&&e.target.closest(magneticCartSelector);
+ if(b)b.classList.remove('magnetic-cart-pressed');
+});
 var f=$('#site-footer');
 if(f){f.className='';f.innerHTML='<footer class="ft"><div class="wrap"><div class="cols"><div><h3>HOTANI ACRYLIC STORE</h3><p>Acrylic wall art, mirrors, name plates and signs.</p></div><div><h3>Shop</h3>'+CT.map(function(c){return'<a href="'+link(c[0])+'">'+c[1]+'</a>'}).join('')+'</div><div><h3>Customer care</h3>'+[['contact','Contact'],['about','About us'],['shipping-policy','Shipping policy'],['refund-policy','Refund policy'],['privacy-policy','Privacy policy'],['terms','Terms']].map(function(x){return'<a href="'+R+'pages/'+x[0]+'.html">'+x[1]+'</a>'}).join('')+'</div><div><h3>Contact</h3><a href="'+PH+'">WhatsApp +92 333 6461771</a><a href="mailto:hotaniacrylic@gmail.com">hotaniacrylic@gmail.com</a><a href="https://www.instagram.com/hotani.acrylic.store/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597167480489">Facebook</a><a href="https://www.tiktok.com/@hotaniacrylicstore">TikTok</a></div></div><p class="cp">&copy; '+new Date().getFullYear()+' HOTANI ACRYLIC STORE</p></div></footer>'}
 /* prices match the product page: discount only while the offer runs, or per-size offers */
