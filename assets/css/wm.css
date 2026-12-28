@@ -2597,3 +2597,48 @@ body[data-wm="sub"] main :is(button,.button,.btn,.checkout-button,.place-order-b
     visibility:visible!important;
   }
 }
+
+
+/* HOTANI magnetic Add to Cart button */
+#add-cart,.add-to-cart-btn,.detail-add-button{
+ position:relative!important;
+ isolation:isolate;
+ overflow:hidden;
+ transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease!important;
+ will-change:transform;
+ box-shadow:0 5px 16px rgba(39,31,18,.10);
+}
+#add-cart::before,.add-to-cart-btn::before,.detail-add-button::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:-80%;
+ left:-45%;
+ width:34%;
+ height:260%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+ transform:translateX(-180%) rotate(18deg);
+ transition:transform .55s ease;
+ pointer-events:none;
+}
+#add-cart:hover,.add-to-cart-btn:hover,.detail-add-button:hover{
+ border-color:#bd9148!important;
+ box-shadow:0 12px 25px rgba(119,83,28,.20);
+}
+#add-cart:hover::before,.add-to-cart-btn:hover::before,.detail-add-button:hover::before{
+ transform:translateX(620%) rotate(18deg);
+}
+#add-cart.magnetic-cart-pressed,.add-to-cart-btn.magnetic-cart-pressed,.detail-add-button.magnetic-cart-pressed{
+ transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(.97)!important;
+}
+#add-cart:disabled,.add-to-cart-btn:disabled,.detail-add-button:disabled{
+ transform:none!important;box-shadow:none!important;cursor:not-allowed!important;
+}
+@media(hover:none),(pointer:coarse){
+ #add-cart,.add-to-cart-btn,.detail-add-button{transform:none!important;transition:box-shadow .2s ease!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #add-cart,.add-to-cart-btn,.detail-add-button{transform:none!important;transition:none!important}
+ #add-cart::before,.add-to-cart-btn::before,.detail-add-button::before{display:none!important}
+}
