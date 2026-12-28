@@ -2777,3 +2777,20 @@ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a
  #site-header .wm-search:not(.wm-search-collapsed) input{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;opacity:1!important}
  #site-header .wm-search:not(.wm-search-collapsed) .wm-search-submit{display:grid!important;opacity:1!important}
 }
+
+
+/* Force the cart hold-to-remove button background above generic button themes. */
+html body #cart-drawer .wm-cart-panel .wm-cart-items .wm-cart-item button.wm-cart-remove.hold-remove{
+  background:#ffe3e6!important;
+  background-color:#ffe3e6!important;
+  background-image:none!important;
+  color:#a61b2b!important;
+  border:1px solid #d96a77!important;
+  box-shadow:0 2px 8px rgba(166,27,43,.18)!important;
+}
+html body #cart-drawer .wm-cart-panel .wm-cart-items .wm-cart-item button.wm-cart-remove.hold-remove.holding{
+  background:#ffe3e6!important;
+  background-color:#ffe3e6!important;
+  color:#fff!important;
+  border-color:#a61b2b!important;
+}
