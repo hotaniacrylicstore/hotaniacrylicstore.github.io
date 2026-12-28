@@ -2723,7 +2723,7 @@ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a
  position:relative!important;overflow:hidden!important;isolation:isolate!important;
  background-image:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.25))!important;
  background-repeat:no-repeat!important;background-position:left center!important;
- background-size:calc(var(--action-progress,0)*100%) 100%!important;
+ background-size:var(--action-progress-width,0%) 100%!important;
  transition:background-size .06s linear,opacity .2s ease!important;
 }
 .progress-action:disabled{opacity:1!important;cursor:progress!important}
