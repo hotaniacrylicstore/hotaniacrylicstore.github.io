@@ -329,7 +329,7 @@
             const started = Date.now();
             const timer = setInterval(() => {
                 const progress = Math.min(1, (Date.now() - started) / 1100);
-                button.style.setProperty("--action-progress", String(progress));
+                button.style.setProperty("--action-progress-width", (progress * 100) + "%");
                 label.textContent = progress >= 1 ? "Opening checkout…" : "Preparing checkout " + Math.round(progress * 100) + "%";
                 if (progress >= 1) {
                     clearInterval(timer);
