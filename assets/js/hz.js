@@ -238,7 +238,16 @@ var liquidAssign=function(b){
  var p=liquidPalette[liquidCount++%liquidPalette.length];
  b.style.setProperty('--liquid-fill',p[0]);b.style.setProperty('--liquid-ink',p[1]);b.dataset.liquidReady='1';
 };
-d.querySelectorAll(liquidButtonSelector).forEach(liquidAssign);
+var liquidScan=function(root){
+ if(!root||root.nodeType!==1&&root.nodeType!==9)return;
+ if(root.matches&&root.matches(liquidButtonSelector))liquidAssign(root);
+ if(root.querySelectorAll)root.querySelectorAll(liquidButtonSelector).forEach(liquidAssign);
+};
+liquidScan(d);
+var liquidObserver=new MutationObserver(function(records){
+ records.forEach(function(rec){rec.addedNodes.forEach(function(node){if(node.nodeType===1)liquidScan(node)})});
+});
+liquidObserver.observe(d.body,{childList:true,subtree:true});
 d.addEventListener('pointerover',function(e){var b=e.target.closest&&e.target.closest(liquidButtonSelector);if(b)liquidAssign(b)});
 d.addEventListener('focusin',function(e){var b=e.target.closest&&e.target.closest(liquidButtonSelector);if(b)liquidAssign(b)});
 /* Site-wide magnetic button interaction: button surface and its label move together. */
