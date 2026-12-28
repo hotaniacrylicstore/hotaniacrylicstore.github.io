@@ -1117,3 +1117,16 @@ body.wm-cart-lock{overflow:hidden!important}
   #main.wm-wrap .wm-slider{height:380px!important;min-height:380px!important}
   #main.wm-wrap .wm-side-tiles{height:390px!important;min-height:390px!important;grid-template-rows:1fr 1fr!important}
 }
+
+
+/* Match the supplied desktop reference dimensions at full desktop width. */
+@media (min-width: 1251px){
+  #main.wm-wrap .wm-hero{grid-template-columns:15.5cm 15cm!important;justify-content:start!important}
+  #main.wm-wrap .wm-slider{width:15.5cm!important;height:11.5cm!important;min-height:11.5cm!important}
+  #main.wm-wrap .wm-side-tiles{width:15cm!important;height:11.5cm!important;min-height:11.5cm!important;grid-template-rows:6cm minmax(0,1fr)!important}
+}
+@media (min-width:1001px) and (max-width:1250px){
+  #main.wm-wrap .wm-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #main.wm-wrap .wm-slider{width:100%!important;height:435px!important;min-height:435px!important}
+  #main.wm-wrap .wm-side-tiles{width:100%!important;height:435px!important;min-height:435px!important;grid-template-rows:1fr 1fr!important}
+}
