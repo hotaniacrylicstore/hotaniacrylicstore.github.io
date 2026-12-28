@@ -1004,3 +1004,73 @@ body.wm-cart-lock{overflow:hidden!important}
 .wm-cart-empty{text-align:center;padding:55px 10px;color:#747e8b}
 .wm-cart-empty b{font-size:17px;color:#303946}
 .wm-cart-empty p{font-size:13px}
+
+
+/* HOMEPAGE HERO WIDTH + PROPORTIONS: align with WoodMart Mega Electronics demo */
+@media (min-width: 1001px){
+  #main.wm-wrap{
+    width:calc(100% - 59px)!important;
+    max-width:none!important;
+    margin:0 0 0 59px!important;
+    padding:16px 16px 0!important;
+    box-sizing:border-box!important;
+  }
+  #main.wm-wrap .wm-hero{
+    width:100%!important;
+    max-width:none!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:20px!important;
+    margin-top:0!important;
+    align-items:stretch!important;
+  }
+  #main.wm-wrap .wm-slider{
+    width:100%!important;
+    min-width:0!important;
+    min-height:440px!important;
+  }
+  #main.wm-wrap .wm-side-tiles{
+    min-width:0!important;
+    min-height:440px!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1.9fr) minmax(0,1fr)!important;
+    gap:20px!important;
+  }
+  #main.wm-wrap .wm-deal{
+    min-width:0!important;
+    min-height:0!important;
+    padding:26px 46% 26px 26px!important;
+  }
+  #main.wm-wrap .wm-tile{
+    min-width:0!important;
+    min-height:0!important;
+    padding:18px!important;
+  }
+  #main.wm-wrap .wm-tile img{
+    width:42%!important;
+    height:120px!important;
+    object-fit:cover!important;
+  }
+  #main.wm-wrap .wm-sec{
+    margin-top:32px!important;
+  }
+}
+@media (min-width:1200px){
+  html header.wm-hd .wm-wrap{
+    width:calc(100% - 59px)!important;
+    max-width:none!important;
+    margin-left:59px!important;
+    margin-right:0!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+    box-sizing:border-box!important;
+  }
+}
+@media (max-width:1000px){
+  #main.wm-wrap{width:100%!important;margin-left:0!important;padding:16px 16px 0!important}
+  #main.wm-wrap .wm-hero{grid-template-columns:1fr!important;gap:16px!important}
+  #main.wm-wrap .wm-side-tiles{min-height:390px}
+}
+@media (max-width:700px){
+  #main.wm-wrap{width:100%!important;margin-left:0!important;padding:12px!important}
+  #main.wm-wrap .wm-side-tiles{grid-template-rows:1.4fr 1fr!important;gap:10px!important}
+}
