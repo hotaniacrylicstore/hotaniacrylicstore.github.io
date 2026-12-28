@@ -1074,3 +1074,46 @@ body.wm-cart-lock{overflow:hidden!important}
   #main.wm-wrap{width:100%!important;margin-left:0!important;padding:12px!important}
   #main.wm-wrap .wm-side-tiles{grid-template-rows:1.4fr 1fr!important;gap:10px!important}
 }
+
+
+/* FINAL DIMENSION CALIBRATION — WoodMart reference measurements
+   1 cm ≈ 37.8 CSS px at the reference viewport. */
+@media (min-width: 1001px){
+  html body{padding-left:58px!important}
+  .wm-side{left:0!important;width:58px!important;min-width:58px!important;padding-left:0!important;padding-right:0!important}
+  html header.wm-hd .wm-wrap{width:100%!important;max-width:none!important;margin:0!important;padding-left:22px!important;padding-right:22px!important;box-sizing:border-box!important}
+  #main.wm-wrap{width:100%!important;max-width:none!important;margin:0!important;padding:16px 24px 0!important;box-sizing:border-box!important}
+  html header.wm-hd .wm-logo img{width:68px!important;height:68px!important;flex:0 0 68px!important}
+  html header.wm-hd .wm-top{min-height:92px!important;gap:28px!important}
+  html header.wm-hd .wm-bar{gap:30px!important;min-height:60px!important}
+  html header.wm-hd .wm-bar>a:not(.wm-cart){font-size:15px!important;font-weight:550!important}
+  html header.wm-hd .wm-all-trigger{font-size:15px!important;padding:8px 18px 8px 9px!important}
+  html header.wm-hd .wm-cart{font-size:15px!important}
+  #main.wm-wrap .wm-hero{width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr)!important;gap:8px!important;margin:0!important;align-items:stretch!important}
+  #main.wm-wrap .wm-slider{width:100%!important;min-width:0!important;height:435px!important;min-height:435px!important}
+  #main.wm-wrap .wm-side-tiles{width:100%!important;min-width:0!important;height:435px!important;min-height:435px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important}
+  #main.wm-wrap .wm-deal{grid-column:1/-1!important;width:100%!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;padding:22px 46% 22px 24px!important}
+  #main.wm-wrap .wm-deal img{right:12px!important;top:12px!important;bottom:12px!important;height:calc(100% - 24px)!important;width:40%!important}
+  #main.wm-wrap .wm-tile{min-width:0!important;min-height:0!important;height:100%!important;box-sizing:border-box!important;padding:14px!important;gap:8px!important}
+  #main.wm-wrap .wm-tile img{width:40%!important;height:100px!important;max-height:100%!important;object-fit:cover!important}
+  #main.wm-wrap .wm-sec,#main.wm-wrap .wm-feature,#main.wm-wrap .wm-promos,#main.wm-wrap .wm-perks{width:100%!important;max-width:none!important}
+  #main.wm-wrap .wm-row{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #main.wm-wrap .wm-category-layout{grid-template-columns:minmax(0,.92fr) minmax(0,2.08fr)!important}
+}
+@media (min-width:701px) and (max-width:1000px){
+  html body{padding-left:58px!important}.wm-side{width:58px!important}
+  html header.wm-hd .wm-wrap{width:100%!important;margin:0!important}
+  #main.wm-wrap{width:100%!important;margin:0!important;padding:16px 18px 0!important}
+  html header.wm-hd .wm-logo img{width:60px!important;height:60px!important}
+  html header.wm-hd .wm-bar>a:not(.wm-cart){font-size:14px!important}
+}
+@media (max-width:700px){
+  html body{padding-left:48px!important}.wm-side{width:48px!important;min-width:48px!important}
+  html header.wm-hd .wm-wrap{width:100%!important;margin:0!important;padding-left:10px!important;padding-right:10px!important}
+  #main.wm-wrap{width:100%!important;margin:0!important;padding:12px!important}
+  html header.wm-hd .wm-logo img{width:44px!important;height:44px!important}
+  html header.wm-hd .wm-bar>a:not(.wm-cart){font-size:12px!important}
+  #main.wm-wrap .wm-hero{grid-template-columns:1fr!important}
+  #main.wm-wrap .wm-slider{height:380px!important;min-height:380px!important}
+  #main.wm-wrap .wm-side-tiles{height:390px!important;min-height:390px!important;grid-template-rows:1fr 1fr!important}
+}
