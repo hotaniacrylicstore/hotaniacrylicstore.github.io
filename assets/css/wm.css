@@ -2678,3 +2678,24 @@ html body :is(button:disabled,[aria-disabled="true"]){
  #site-header .wm-search.wm-search-collapsed .wm-search-toggle{display:grid!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
  #site-header .wm-search:not(.wm-search-collapsed){grid-column:1/-1!important;grid-row:2!important;justify-self:stretch!important}
 }
+
+/* HOTANI subtle liquid-fill button animation: each button has its own colour and contrast ink. */
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){
+ position:relative!important;isolation:isolate;overflow:hidden;
+ background-color:transparent!important;
+ background-image:linear-gradient(var(--liquid-fill,#1557d5),var(--liquid-fill,#1557d5))!important;
+ background-repeat:no-repeat!important;background-position:bottom!important;background-size:100% 0%!important;
+ color:var(--liquid-ink,#fff)!important;border-color:var(--liquid-fill,#1557d5)!important;
+ transition:background-size .82s cubic-bezier(.22,.7,.2,1),color .48s ease,border-color .48s ease,box-shadow .48s ease,transform .22s ease!important;
+}
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]):is(:hover,:focus-visible,:active){
+ background-size:100% 100%!important;color:var(--liquid-ink,#fff)!important;
+ box-shadow:0 8px 20px color-mix(in srgb,var(--liquid-fill,#1557d5) 20%,transparent);
+}
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]) *{color:inherit}
+@media(hover:none),(pointer:coarse){
+ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]):active{background-size:100% 100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){transition:none!important}
+}
