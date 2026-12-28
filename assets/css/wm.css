@@ -2707,7 +2707,8 @@ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a
  min-width:112px!important;min-height:34px!important;padding:7px 12px!important;
  overflow:hidden!important;isolation:isolate!important;touch-action:none!important;
  color:#b42332!important;border:1px solid #e7a4aa!important;border-radius:7px!important;
- background:#fff!important;font-size:11px!important;font-weight:700!important;
+ background:#fff0f1!important;font-size:11px!important;font-weight:700!important;
+ box-shadow:0 2px 7px rgba(180,35,50,.10)!important;
  user-select:none!important;-webkit-user-select:none!important;
 }
 .hold-remove::after{
