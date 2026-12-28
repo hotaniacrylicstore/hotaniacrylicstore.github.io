@@ -2670,3 +2670,11 @@ html body :is(button:disabled,[aria-disabled="true"]){
   transform:none!important;transition:none!important;will-change:auto;
  }
 }
+
+/* Mobile collapsed state: keep only the search icon visible until tapped. */
+@media(max-width:760px){
+ #site-header .wm-search.wm-search-collapsed{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important;display:flex!important;flex:0 0 44px!important;width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:2px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #site-header .wm-search.wm-search-collapsed input,#site-header .wm-search.wm-search-collapsed .wm-search-submit{display:none!important;width:0!important;min-width:0!important;max-width:0!important;opacity:0!important;padding:0!important}
+ #site-header .wm-search.wm-search-collapsed .wm-search-toggle{display:grid!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+ #site-header .wm-search:not(.wm-search-collapsed){grid-column:1/-1!important;grid-row:2!important;justify-self:stretch!important}
+}
