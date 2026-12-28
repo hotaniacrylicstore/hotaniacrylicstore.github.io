@@ -1218,6 +1218,112 @@ ${specRows.map(([label,value]) => `<tr><th>${label}</th><td>${value}</td></tr>`)
 <section class="hotani-product-engagement" id="hotani-product-engagement" aria-label="Product feedback">
 <div id="hotani-product-reviews"></div>
 </section>`;
+
+/* WOODMART PRODUCT DETAIL PAGE ARRANGEMENT */
+(function(){
+ const layout=container.querySelector(".product-layout");
+ const galleryColumn=layout&&layout.firstElementChild;
+ const info=layout&&layout.querySelector(".product-info");
+ if(!layout||!galleryColumn||!info)return;
+
+ const mainImage=galleryColumn.querySelector(".gallery-main");
+ const thumbs=galleryColumn.querySelector("#thumbnails");
+ if(mainImage&&thumbs){
+  const gallery=document.createElement("div");gallery.className="product-gallery";
+  gallery.append(thumbs,mainImage);galleryColumn.className="product-gallery-column";
+  galleryColumn.innerHTML="";galleryColumn.appendChild(gallery);
+ }
+ const title=info.querySelector("h1"),rating=info.querySelector(".rating");
+ if(title){
+  const eyebrow=document.createElement("div");eyebrow.className="product-eyebrow";
+  const brand=document.createElement("span");brand.textContent="HOTANI COLLECTION";
+  const type=document.createElement("span");type.className="product-code";type.textContent=productTypeLabel;
+  eyebrow.append(brand,type);info.insertBefore(eyebrow,title);
+ }
+ if(title&&rating){
+  title.insertAdjacentElement("afterend",rating);
+  const map=window.HOTANI_APPROVED_PRODUCT_REVIEWS||{};
+  const reviews=Array.isArray(map[product.id])?map[product.id].filter(function(x){return x&&x.verified===true&&Number(x.rating)>=1&&Number(x.rating)<=5;}):[];
+  if(reviews.length){
+   const avg=(reviews.reduce(function(s,x){return s+Number(x.rating);},0)/reviews.length).toFixed(1);
+   rating.innerHTML='<span class="stars" aria-label="'+avg+' out of 5 stars">★★★★★</span> <a class="product-rating-link" href="#hotani-product-engagement">'+avg+' / 5 · '+reviews.length+' verified reviews</a>';
+  }else rating.innerHTML='<a class="product-rating-link" href="#hotani-product-engagement">Customer reviews · Be the first to review</a>';
+ }
+ const add=info.querySelector("#add-cart"),buy=info.querySelector("#buy-now");
+ if(add&&buy){
+  const actions=document.createElement("div");actions.className="product-action-row";
+  add.parentNode.insertBefore(actions,add);actions.append(add,buy);buy.textContent="BUY NOW";
+ }
+ const oldBenefits=container.querySelector(".benefits");if(oldBenefits)oldBenefits.remove();
+ const tracking=Array.from(container.querySelectorAll(".section")).find(function(s){const h=s.querySelector("h2");return h&&/order tracking/i.test(h.textContent);});
+ if(tracking)tracking.remove();
+
+ const trust=document.createElement("div");trust.className="product-service-strip";
+ trust.innerHTML=
+  '<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span>Pakistan-wide delivery</span></div>'+
+  '<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5.1 7.5-9.5V6zM8.5 12l2.3 2.3 4.8-5"/></svg><span>Order support</span></div>'+
+  '<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Custom options available</span></div>';
+ const actionRow=info.querySelector(".product-action-row");
+ if(actionRow)actionRow.insertAdjacentElement("afterend",trust);else info.appendChild(trust);
+
+ const infoSection=Array.from(container.querySelectorAll(".section")).find(function(s){const h=s.querySelector("h2");return h&&/product information/i.test(h.textContent);});
+ if(infoSection){
+  infoSection.id="product-information";infoSection.classList.add("product-information-section");
+  const oldTitle=infoSection.querySelector(":scope > h2");if(oldTitle)oldTitle.textContent="Product Information";
+  const detail=infoSection.querySelector("details.accordion"),policy=Array.from(infoSection.querySelectorAll("details.accordion")).slice(1);
+  const source=detail&&detail.querySelector(".accordion-content");
+  const descCard=document.createElement("div");descCard.className="product-information-card";descCard.innerHTML="<h3>Description</h3>";
+  const specCard=document.createElement("div");specCard.className="product-information-card";specCard.innerHTML="<h3>Specifications</h3>";
+  if(source){
+   Array.from(source.querySelectorAll(":scope > p")).forEach(function(p){descCard.appendChild(p);});
+   const sh=source.querySelector(".product-spec-heading"),table=source.querySelector(".product-spec-table");
+   if(sh)specCard.appendChild(sh);if(table)specCard.appendChild(table);
+  }
+  if(detail)detail.remove();
+  const grid=document.createElement("div");grid.className="product-information-grid";grid.append(descCard,specCard);infoSection.appendChild(grid);
+  if(policy.length){const policyGrid=document.createElement("div");policyGrid.className="product-policy-grid";policy.forEach(function(d){policyGrid.appendChild(d);});infoSection.appendChild(policyGrid);}
+ }
+ const fbt=container.querySelector("#frequently-bought-together");
+ if(fbt&&infoSection)infoSection.insertAdjacentElement("beforebegin",fbt);
+ const nav=document.createElement("nav");nav.className="product-anchor-nav";nav.setAttribute("aria-label","Product page sections");
+ nav.innerHTML='<a href="#product-information">Description &amp; Specifications</a><a href="#hotani-product-engagement">Customer Reviews</a><a href="#related-products">Related Products</a>';
+ if(fbt)fbt.insertAdjacentElement("afterend",nav);else if(infoSection)infoSection.insertAdjacentElement("beforebegin",nav);
+ const engagement=container.querySelector("#hotani-product-engagement");
+ if(infoSection&&engagement)infoSection.insertAdjacentElement("afterend",engagement);
+
+ function safe(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];});}
+ function getShelfPrice(item){
+  const size=Array.isArray(item.sizes)&&item.sizes.length?item.sizes[0]:null;
+  const regular=size&&typeof size==="object"&&Number(size.price)>0?Number(size.price):Number(item.price)||0;
+  const discounted=size&&typeof size==="object"&&Number(size.offerPrice)>0?Number(size.offerPrice):Number(item.offerPrice)||regular;
+  const offer=window.HOTANI_GET_OFFER?window.HOTANI_GET_OFFER(item):null;
+  const current=offer&&offer.active&&offer.hasDiscount&&discounted<regular?discounted:regular;
+  return{regular:regular,current:current,discount:current<regular,options:Array.isArray(item.sizes)&&item.sizes.length>0};
+ }
+ function renderShelf(id,heading,items){
+  const host=container.querySelector("#"+id);if(!host||!items.length)return;
+  host.hidden=false;host.innerHTML="<h2>"+safe(heading)+"</h2><div class='product-shelf-grid'></div>";
+  const grid=host.querySelector(".product-shelf-grid");
+  items.forEach(function(item){
+   const price=getShelfPrice(item);
+   const cat=(window.HOTANI_PRODUCTS_DATA.categories||[]).find(function(c){return c.id===item.category;});
+   const image=new URL("../"+item.image,window.location.href).href;
+   const card=document.createElement("a");card.className="product-shelf-card";
+   card.href="../pages/product-details.html?id="+encodeURIComponent(item.id);
+   card.innerHTML='<img loading="lazy" src="'+image+'" alt="'+safe(item.name)+'"><span class="shelf-category">'+safe(cat?cat.name:"HOTANI COLLECTION")+'</span><strong>'+safe(item.name)+'</strong><span class="shelf-price">'+(price.options?"From ":"")+(price.discount?'<s style="color:#8793a3;font-size:11px;margin-right:5px">'+money(price.regular)+'</s>':"")+money(price.current)+'</span><span class="shelf-view">VIEW PRODUCT</span>';
+   grid.appendChild(card);
+  });
+ }
+ const catalogue=typeof window.HOTANI_GET_PRODUCTS==="function"?window.HOTANI_GET_PRODUCTS():[];
+ const related=catalogue.filter(function(item){return item&&item.id!==product.id&&item.category===product.category&&item.image;}).slice(0,4);
+ renderShelf("related-products","Related Products",related);
+ let recentIds=[];
+ try{const saved=JSON.parse(localStorage.getItem("hotani_recently_viewed")||"[]");if(Array.isArray(saved))recentIds=saved.filter(function(id){return typeof id==="string"&&id!==product.id;});}catch(error){}
+ const recent=recentIds.map(function(id){return catalogue.find(function(item){return item&&item.id===id;});}).filter(function(item){return item&&item.image;}).slice(0,4);
+ try{localStorage.setItem("hotani_recently_viewed",JSON.stringify([product.id].concat(recentIds).slice(0,8));}catch(error){}
+ renderShelf("recently-viewed","Recently Viewed",recent);
+})();
+
 const premiumDescriptionToggle = document.getElementById("premium-see-more");
 const premiumDescriptionMore = document.getElementById("premium-description-more");
 if (premiumDescriptionToggle && premiumDescriptionMore) {
@@ -1234,12 +1340,16 @@ if (premiumDescriptionToggle && premiumDescriptionMore) {
 /* FREQUENTLY BOUGHT TOGETHER */
 (function renderFrequentlyBoughtTogether(){
     const section = document.getElementById("frequently-bought-together");
+    const allProducts = window.HOTANI_GET_PRODUCTS ? window.HOTANI_GET_PRODUCTS() : [];
+    const curatedIds = window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER && Array.isArray(window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER[product.id])
+        ? window.HOTANI_FREQUENTLY_BOUGHT_TOGETHER[product.id] : [];
+    const curatedProducts = curatedIds.map(function(id){return allProducts.find(function(item){return item && item.id === id;});})
+        .filter(function(item){return item && item.id !== product.id && item.image;});
     const categoryProducts = window.HOTANI_GET_PRODUCTS_BY_CATEGORY
         ? window.HOTANI_GET_PRODUCTS_BY_CATEGORY(product.category)
-        : window.HOTANI_GET_PRODUCTS().filter(item => item.category === product.category);
-    const recommendedProducts = categoryProducts
-        .filter(item => item && item.id !== product.id && item.image)
-        .slice(0, 3);
+        : allProducts.filter(item => item.category === product.category);
+    const fallbackProducts = categoryProducts.filter(function(item){return item && item.id !== product.id && item.image && !curatedIds.includes(item.id);});
+    const recommendedProducts = curatedProducts.concat(fallbackProducts).slice(0, 3);
 
     if (!section || !recommendedProducts.length) return;
 
