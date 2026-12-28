@@ -29,6 +29,44 @@ var mega=cats.map(function(c){var x=of(c[0]),u=function(p){return R+'pages/produ
 var at=location.pathname.split('/').pop(),nl=[['promotions','Promotions'],['stores','Stores'],['contact','Our Contacts'],['shipping-policy','Delivery &amp; Return'],['outlet','Outlet'],['custom-order','Custom Order']].map(function(x){return'<a class="'+(at===x[0]+'.html'?'on':'')+'" href="'+R+'pages/'+x[0]+'.html">'+x[1]+'</a>'}).join('');
 h.className='';h.innerHTML='<header class="wm-hd"><div class="wm-wrap wm-top"><button class="burger" type="button" aria-label="Open categories">&#9776;</button><a class="wm-logo" href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><form class="wm-search" action="'+R+'pages/shop.html"><input name="q" type="search" placeholder="Search for products" aria-label="Search for products"><button aria-label="Search">&#128269;</button></form><a class="wm-info wm-support-info" href="'+PH+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26v-5a16 16 0 0 1 32 0v5"/><rect x="6" y="23" width="9" height="14" rx="4"/><rect x="33" y="23" width="9" height="14" rx="4"/><path d="M38 37c-2 5-7 7-14 7"/></svg><span class="wm-info-text"><b>24 Support</b><small>+92 333-6461771</small></span></a><a class="wm-info wm-shipping-info" href="'+R+'pages/shipping-policy.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6.5 24h35M24 6c5 5 7 11 7 18s-2 13-7 18M24 6c-5 5-7 11-7 18s2 13 7 18"/></svg><span class="wm-info-text"><b>All Pakistan</b><small>Free Shipping</small></span></a></div><div class="wm-wrap wm-bar"><button class="wm-all-trigger" type="button" aria-expanded="false"><span>&#9776;</span> All Categories</button>'+nl+cart+'</div></header><aside class="wm-side"><button class="wm-rail-menu" type="button" aria-label="Open all categories">'+railMenuIcon+'</button><a class="wm-rail-logo" href="'+R+'index.html" title="HOTANI ACRYLIC STORE"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI"></a>'+cats.map(function(c){return'<a href="'+link(c[0])+'" title="'+c[1]+'">'+(RICON[c[0]]||RICON['accessories'])+'</a>'}).join('')+'</aside><nav class="nav wm-drawer" id="main-navigation"><div class="wm-drawer-brand"><a href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><button class="x" type="button" aria-label="Close menu">&times;</button></div><div class="wm-drawer-title">All Categories</div>'+mega+'<a class="wm-drawer-shopall" href="'+R+'pages/shop.html">Shop All Products</a>'+nl+'</nav><div class="ov"></div>';
 
+/* Desktop navigation Tab Pill Glide: a single blue pill follows the hovered page link. */
+var pageBar=h.querySelector('.wm-bar');
+if(pageBar&&!pageBar.querySelector('.wm-tab-pill')){
+ var pageLinks=Array.prototype.slice.call(pageBar.querySelectorAll(':scope > a:not(.wm-cart)'));
+ if(pageLinks.length){
+  var tabPill=d.createElement('span');
+  tabPill.className='wm-tab-pill';
+  tabPill.setAttribute('aria-hidden','true');
+  pageBar.insertBefore(tabPill,pageBar.firstChild);
+  var activePageLink=pageLinks.filter(function(a){return a.classList.contains('on')})[0]||null;
+  var glideToPageLink=function(a){
+   if(!a)return;
+   var pr=pageBar.getBoundingClientRect(),ar=a.getBoundingClientRect();
+   tabPill.style.width=ar.width+'px';
+   tabPill.style.height=ar.height+'px';
+   tabPill.style.transform='translate3d('+(ar.left-pr.left)+'px,'+(ar.top-pr.top)+'px,0)';
+   tabPill.style.opacity='1';
+   pageLinks.forEach(function(x){x.classList.toggle('wm-tab-pill-current',x===a)});
+  };
+  var resetPagePill=function(){
+   if(activePageLink)glideToPageLink(activePageLink);
+   else{tabPill.style.opacity='0';pageLinks.forEach(function(x){x.classList.remove('wm-tab-pill-current')})}
+  };
+  pageLinks.forEach(function(a){
+   a.addEventListener('mouseenter',function(){glideToPageLink(a)});
+   a.addEventListener('focus',function(){glideToPageLink(a)});
+  });
+  pageBar.addEventListener('mouseleave',resetPagePill);
+  pageBar.addEventListener('focusout',function(e){if(!pageBar.contains(e.relatedTarget))resetPagePill()});
+  if(activePageLink)window.requestAnimationFrame(function(){glideToPageLink(activePageLink)});
+ }
+}
+var tabPillStyle=d.createElement('style');
+tabPillStyle.id='wm-tab-pill-glide-style';
+tabPillStyle.textContent='.wm-bar{position:relative;isolation:isolate}.wm-bar>.wm-tab-pill{position:absolute;left:0;top:0;z-index:0;display:block;border-radius:30px;background:#1557d5;opacity:0;pointer-events:none;transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(.22,.8,.25,1),width .32s cubic-bezier(.22,.8,.25,1),height .32s ease,opacity .18s ease;box-shadow:0 5px 14px rgba(21,87,213,.18)}.wm-bar>a:not(.wm-cart){position:relative;z-index:1;padding:6px 12px!important;border-radius:30px!important;transition:color .18s ease!important}.wm-bar>a.wm-tab-pill-current,.wm-bar>a.wm-tab-pill-current.on{color:#fff!important;background:transparent!important}.wm-bar>.wm-all-trigger,.wm-bar>.wm-cart{position:relative;z-index:2}@media(max-width:700px){.wm-bar>.wm-tab-pill{display:none!important}}@media(prefers-reduced-motion:reduce){.wm-bar>.wm-tab-pill{transition:none!important}}';
+if(!d.getElementById('wm-tab-pill-glide-style'))d.head.appendChild(tabPillStyle);
+
+
 
 /* Phone-only WoodMart navigation: desktop rail and navigation remain unchanged. */
 var topRow=h.querySelector('.wm-top');
