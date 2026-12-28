@@ -2528,3 +2528,28 @@ body[data-wm="sub"] main :is(button,.button,.btn,.checkout-button,.place-order-b
   #site-header .wm-logo span{font-size:15px!important}
   #site-header .wm-logo small{font-size:7px!important}
 }
+
+
+/* MOBILE DRAWER: make the existing blue All Categories title readable */
+@media (max-width:700px){
+  html body #main-navigation.nav.wm-drawer .wm-drawer-title{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:calc(100% - 14px)!important;
+    min-height:44px!important;
+    height:auto!important;
+    margin:4px 7px 10px!important;
+    padding:11px 16px!important;
+    box-sizing:border-box!important;
+    background:#1557d5!important;
+    color:#fff!important;
+    font-family:'Lexend Deca',Arial,sans-serif!important;
+    font-size:14px!important;
+    font-weight:700!important;
+    line-height:20px!important;
+    text-indent:0!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
