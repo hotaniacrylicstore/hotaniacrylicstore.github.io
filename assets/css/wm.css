@@ -1340,3 +1340,102 @@ body[data-wm="sub"] main :is(button,.button,.btn,.checkout-button,.place-order-b
   #main.wm-wrap .wm-side-tiles{width:100%!important;height:390px!important;min-height:390px!important;grid-template-rows:6cm minmax(0,1fr)!important}
   html body{font-size:14px!important}
 }
+
+
+/* TOP HEADER — balanced search width/height and WoodMart-style service blocks */
+@media(min-width:1200px){
+  #site-header .wm-hd .wm-top{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    gap:22px!important;min-height:92px!important;
+  }
+  #site-header .wm-logo{
+    flex:0 0 210px!important;width:210px!important;min-width:210px!important;
+  }
+  #site-header .wm-search{
+    flex:1 1 600px!important;width:auto!important;min-width:300px!important;
+    max-width:650px!important;height:46px!important;min-height:46px!important;
+    padding:3px!important;box-sizing:border-box!important;
+    border-radius:26px!important;background:#f2f4f7!important;
+    border:1px solid #e9edf2!important;
+  }
+  #site-header .wm-search input{
+    height:40px!important;min-height:40px!important;
+    padding:0 18px!important;font-size:14px!important;line-height:40px!important;
+  }
+  #site-header .wm-search button{
+    width:40px!important;height:40px!important;min-height:40px!important;
+    flex:0 0 40px!important;border-radius:50%!important;
+  }
+  #site-header .wm-info{
+    display:flex!important;align-items:center!important;gap:10px!important;
+    flex:0 0 auto!important;white-space:nowrap!important;
+    text-decoration:none!important;color:#303945!important;
+  }
+  #site-header .wm-support-info{width:170px!important;min-width:170px!important}
+  #site-header .wm-shipping-info{width:145px!important;min-width:145px!important}
+  #site-header .wm-info>svg{
+    display:block!important;width:42px!important;height:42px!important;
+    flex:0 0 42px!important;fill:none!important;stroke:#343c48!important;
+    stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+  }
+  #site-header .wm-info-text{
+    display:flex!important;flex-direction:column!important;
+    justify-content:center!important;gap:2px!important;min-width:0!important;
+  }
+  #site-header .wm-info-text b{
+    display:block!important;color:#282f3a!important;
+    font-size:13px!important;font-weight:700!important;line-height:1.35!important;
+  }
+  #site-header .wm-info-text small{
+    display:block!important;color:#1557d5!important;
+    font-size:12px!important;font-weight:500!important;line-height:1.4!important;
+  }
+}
+@media(min-width:1001px) and (max-width:1199px){
+  #site-header .wm-info{display:none!important}
+  #site-header .wm-logo{flex:0 0 210px!important}
+  #site-header .wm-search{height:46px!important;max-width:none!important}
+}
+@media(max-width:1100px){
+  #site-header .wm-info{display:none!important}
+}
+@media(max-width:700px){
+  #site-header .wm-search{height:44px!important;min-height:44px!important}
+  #site-header .wm-search input{height:38px!important;min-height:38px!important;line-height:38px!important}
+}
+
+/* LEFT CATEGORY RAIL — thin, consistent outline icons like the WoodMart reference */
+.wm-side .wm-rail-menu{
+  display:grid!important;place-items:center!important;
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  background:#2160df!important;border-radius:50%!important;
+  color:#fff!important;box-shadow:none!important;
+}
+.wm-side .wm-rail-menu svg{
+  display:block!important;width:21px!important;height:21px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.wm-side>a:not(.wm-rail-logo){
+  display:grid!important;place-items:center!important;
+  width:38px!important;height:38px!important;flex:0 0 38px!important;
+  padding:6px!important;background:transparent!important;
+  border:0!important;border-radius:6px!important;
+  color:#3f4855!important;box-shadow:none!important;
+}
+.wm-side>a:not(.wm-rail-logo) svg{
+  display:block!important;width:23px!important;height:23px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.wm-side>a:not(.wm-rail-logo):hover{
+  background:#eaf1ff!important;color:#1557d5!important;
+}
+.wm-side .wm-rail-logo{
+  width:40px!important;height:40px!important;flex:0 0 40px!important;
+  margin:0 0 3px!important;border-radius:50%!important;
+}
+@media(max-width:700px){
+  .wm-side>a:not(.wm-rail-logo){width:34px!important;height:34px!important;flex-basis:34px!important}
+  .wm-side>a:not(.wm-rail-logo) svg{width:21px!important;height:21px!important}
+}
