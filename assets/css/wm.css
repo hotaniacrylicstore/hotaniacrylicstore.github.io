@@ -2642,3 +2642,31 @@ body[data-wm="sub"] main :is(button,.button,.btn,.checkout-button,.place-order-b
  #add-cart,.add-to-cart-btn,.detail-add-button{transform:none!important;transition:none!important}
  #add-cart::before,.add-to-cart-btn::before,.detail-add-button::before{display:none!important}
 }
+
+
+/* HOTANI site-wide magnetic buttons: the whole button, including its wording, glides together. */
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){
+ position:relative;
+ transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease!important;
+ will-change:transform;
+}
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]).magnetic-button-active{
+ box-shadow:0 9px 22px rgba(21,87,213,.18);
+}
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]).magnetic-button-pressed{
+ transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(.97)!important;
+}
+html body :is(button:disabled,[aria-disabled="true"]){
+ transform:none!important;cursor:not-allowed;
+}
+@media(hover:none),(pointer:coarse){
+ html body :is(button,a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){
+  transform:none!important;transition:box-shadow .2s ease!important;will-change:auto;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body :is(button,a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){
+  transform:none!important;transition:none!important;will-change:auto;
+ }
+}
