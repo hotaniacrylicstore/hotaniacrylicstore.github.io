@@ -2711,7 +2711,7 @@ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a
  user-select:none!important;-webkit-user-select:none!important;
 }
 .hold-remove::after{
- content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:100%;
+ content:"";position:absolute;z-index:0;left:0;bottom:0;width:100%;height:100%;
  background:linear-gradient(90deg,#b42332,#e34d5b);
  transform:scaleX(var(--hold-progress,0));transform-origin:left center;
  transition:transform .06s linear;pointer-events:none;
