@@ -1291,6 +1291,10 @@ ${specRows.map(([label,value]) => `<tr><th>${label}</th><td>${value}</td></tr>`)
  if(fbt)fbt.insertAdjacentElement("afterend",nav);else if(infoSection)infoSection.insertAdjacentElement("beforebegin",nav);
  const engagement=container.querySelector("#hotani-product-engagement");
  if(infoSection&&engagement)infoSection.insertAdjacentElement("afterend",engagement);
+ const relatedHost=document.createElement("section");relatedHost.id="related-products";relatedHost.className="product-shelf";relatedHost.hidden=true;
+ const recentHost=document.createElement("section");recentHost.id="recently-viewed";recentHost.className="product-shelf";recentHost.hidden=true;
+ if(engagement){engagement.insertAdjacentElement("afterend",relatedHost);relatedHost.insertAdjacentElement("afterend",recentHost);}
+ else if(infoSection){infoSection.insertAdjacentElement("afterend",relatedHost);relatedHost.insertAdjacentElement("afterend",recentHost);}
 
  function safe(value){return String(value==null?"":value).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];});}
  function getShelfPrice(item){
