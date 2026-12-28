@@ -699,6 +699,7 @@ html body[data-wm="sub"] main.container.product-detail-page{width:100%!important
 #product-details .benefits{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:14px 0 0!important;padding:15px 0 0!important;border:0!important;border-top:1px solid #e5eaf0!important}
 #product-details .benefit{font-size:11px!important;color:#748196!important;text-align:left!important}
 #product-details .benefit strong{font-size:12px!important;color:#35445a!important}
+#product-details .fbt-section:empty{display:none!important}
 #product-details .fbt-section{display:block!important;margin:34px 0 28px!important;padding:0!important;background:transparent!important;border:0!important}
 #product-details .fbt-section h2{font-size:21px!important;font-weight:700!important;color:#253247!important;margin:0 0 18px!important}
 #product-details .fbt-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
@@ -1320,7 +1321,7 @@ ${specRows.map(([label,value]) => `<tr><th>${label}</th><td>${value}</td></tr>`)
  let recentIds=[];
  try{const saved=JSON.parse(localStorage.getItem("hotani_recently_viewed")||"[]");if(Array.isArray(saved))recentIds=saved.filter(function(id){return typeof id==="string"&&id!==product.id;});}catch(error){}
  const recent=recentIds.map(function(id){return catalogue.find(function(item){return item&&item.id===id;});}).filter(function(item){return item&&item.image;}).slice(0,4);
- try{localStorage.setItem("hotani_recently_viewed",JSON.stringify([product.id].concat(recentIds).slice(0,8));}catch(error){}
+ try{localStorage.setItem("hotani_recently_viewed",JSON.stringify([product.id].concat(recentIds).slice(0,8)));}catch(error){}
  renderShelf("recently-viewed","Recently Viewed",recent);
 })();
 
