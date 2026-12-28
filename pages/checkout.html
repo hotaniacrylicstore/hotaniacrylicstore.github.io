@@ -158,9 +158,10 @@
                         <textarea id="customer-notes" placeholder="Any special instructions?"></textarea>
                     </div>
 
-                    <button type="submit" class="place-order-button">
-                        Place Order on WhatsApp
+                    <button type="submit" class="place-order-button progress-action" id="place-order-whatsapp">
+                        <span class="progress-label">Place Order on WhatsApp</span>
                     </button>
+                    <p id="order-progress-status" class="order-progress-status" role="status" aria-live="polite"></p>
 
                 </form>
             </section>
@@ -269,6 +270,8 @@
                 alert("Your cart is empty.");
                 return;
             }
+            const orderButton = document.getElementById("place-order-whatsapp");
+            if (orderButton.classList.contains("is-progressing")) return;
 
             
 
@@ -320,7 +323,30 @@
                 "?text=" +
                 encodeURIComponent(message);
 
-            window.open(url, "_blank");
+            const whatsappWindow = window.open("about:blank", "_blank");
+            orderButton.classList.add("is-progressing");
+            orderButton.disabled = true;
+            const progressLabel = orderButton.querySelector(".progress-label");
+            const progressStatus = document.getElementById("order-progress-status");
+            const started = Date.now();
+            const progressTimer = setInterval(() => {
+                const progress = Math.min(1, (Date.now() - started) / 1400);
+                orderButton.style.setProperty("--action-progress", String(progress));
+                progressLabel.textContent = progress >= 1 ? "Opening WhatsApp…" : "Preparing order " + Math.round(progress * 100) + "%";
+                if (progress >= 1) {
+                    clearInterval(progressTimer);
+                    if (whatsappWindow) {
+                        whatsappWindow.location.href = url;
+                        progressStatus.textContent = "WhatsApp opened. Please review your order and tap Send to submit it.";
+                    } else {
+                        progressStatus.textContent = "Pop-up blocked. Please allow pop-ups and try again.";
+                        orderButton.disabled = false;
+                        orderButton.classList.remove("is-progressing");
+                        orderButton.style.setProperty("--action-progress", "0");
+                        progressLabel.textContent = "Place Order on WhatsApp";
+                    }
+                }
+            }, 16);
         });
 
         displayOrder();
