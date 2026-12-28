@@ -147,8 +147,8 @@
                 Rs. 0
             </div>
 
-            <button class="checkout-button" onclick="checkout()">
-                Proceed to Checkout
+            <button class="checkout-button progress-action" id="cart-proceed-checkout" type="button">
+                <span class="progress-label">Proceed to Checkout</span>
             </button>
         </div>
 
@@ -252,9 +252,7 @@
                         ${formatPrice(item.price * item.quantity)}
                     </strong>
 
-                    <button class="remove-button" onclick="removeItem('${escapeHTML(item.id)}')">
-                        Remove
-                    </button>
+                    <button type="button" class="remove-button hold-remove" data-hold-remove="${escapeHTML(item.id)}" aria-label="Hold to remove item"><span class="hold-label">Hold to remove</span></button>
 
                 </div>
             `).join("");
@@ -289,6 +287,56 @@
         function checkout() {
             window.location.href = "checkout.html";
         }
+
+        let cartRemoveHold = null;
+        function stopCartRemoveHold(reset = true) {
+            if (!cartRemoveHold) return;
+            clearInterval(cartRemoveHold.timer);
+            if (reset && cartRemoveHold.button.isConnected) {
+                cartRemoveHold.button.style.setProperty("--hold-progress", "0");
+                cartRemoveHold.button.classList.remove("holding");
+                cartRemoveHold.button.querySelector(".hold-label").textContent = "Hold to remove";
+            }
+            cartRemoveHold = null;
+        }
+        cartProducts.addEventListener("pointerdown", event => {
+            const button = event.target.closest("[data-hold-remove]");
+            if (!button) return;
+            event.preventDefault();
+            stopCartRemoveHold();
+            const id = button.dataset.holdRemove;
+            const started = Date.now();
+            button.classList.add("holding");
+            button.querySelector(".hold-label").textContent = "Keep holding…";
+            cartRemoveHold = { button, timer: setInterval(() => {
+                const progress = Math.min(1, (Date.now() - started) / 1100);
+                button.style.setProperty("--hold-progress", String(progress));
+                if (progress >= 1) {
+                    stopCartRemoveHold(false);
+                    removeItem(id);
+                }
+            }, 16) };
+        });
+        document.addEventListener("pointerup", () => stopCartRemoveHold());
+        document.addEventListener("pointercancel", () => stopCartRemoveHold());
+
+        document.getElementById("cart-proceed-checkout").addEventListener("click", function () {
+            const button = this;
+            if (button.classList.contains("is-progressing")) return;
+            button.classList.add("is-progressing");
+            button.disabled = true;
+            const label = button.querySelector(".progress-label");
+            const started = Date.now();
+            const timer = setInterval(() => {
+                const progress = Math.min(1, (Date.now() - started) / 1100);
+                button.style.setProperty("--action-progress", String(progress));
+                label.textContent = progress >= 1 ? "Opening checkout…" : "Preparing checkout " + Math.round(progress * 100) + "%";
+                if (progress >= 1) {
+                    clearInterval(timer);
+                    window.location.href = "checkout.html";
+                }
+            }, 16);
+        });
 
         renderCart();
     </script>
