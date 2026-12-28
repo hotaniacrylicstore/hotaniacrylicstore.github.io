@@ -637,12 +637,152 @@ html,body{background:#F8F6F1!important;background-image:none!important;animation
 body > .ov {display:none!important;visibility:hidden!important;pointer-events:none!important}
 #site-header .burger{display:none!important}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/wm.css?v=20261228-drawer-fix-1"></head>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/wm.css?v=20261228-drawer-fix-1">
+<style id="hotani-woodmart-product-page">
+html body[data-wm="sub"]{background:#f5f7fa!important;background-image:none!important;animation:none!important;color:#252f3d!important;font-family:"Lexend Deca",Arial,sans-serif!important}
+html body[data-wm="sub"] main.container.product-detail-page{width:100%!important;max-width:1440px!important;margin:18px auto 60px!important;padding:0 26px!important;box-sizing:border-box!important;background:transparent!important}
+.product-detail-page .breadcrumb{font-size:13px!important;color:#8792a1!important;margin:8px 0 22px!important}
+.product-detail-page .breadcrumb a{color:#526176!important}
+#product-details{width:100%!important;max-width:none!important}
+#product-details .product-layout{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:clamp(26px,3vw,42px)!important;align-items:start!important;width:100%!important}
+#product-details .product-gallery{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;gap:14px!important;align-items:start!important;min-width:0!important}
+#product-details .thumbnails{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin:0!important;align-content:start!important;max-height:620px!important;overflow:auto!important}
+#product-details .thumb{width:76px!important;height:76px!important;border:1px solid #e3e8ef!important;border-radius:8px!important;background:#fff!important;padding:5px!important;transition:border-color .2s,box-shadow .2s!important}
+#product-details .thumb.active{border:2px solid #1557d5!important;box-shadow:0 0 0 2px #1557d51a!important}
+#product-details .thumb img{width:100%!important;height:100%!important;object-fit:contain!important}
+#product-details .gallery-main{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;height:clamp(420px,46vw,620px)!important;min-height:0!important;margin:0!important;padding:26px!important;background:#fff!important;border:1px solid #e5eaf0!important;border-radius:12px!important;box-shadow:0 5px 22px rgba(31,48,72,.045)!important}
+#product-details .gallery-main img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:contain!important}
+#product-details .product-info{min-width:0!important;padding:4px 0 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#263244!important}
+#product-details .product-eyebrow{display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:wrap!important;margin:0 0 10px!important}
+#product-details .product-eyebrow span{display:inline-flex!important;align-items:center!important;min-height:25px!important;padding:4px 10px!important;border-radius:4px!important;background:#eaf1ff!important;color:#1557d5!important;font-size:10px!important;font-weight:750!important;letter-spacing:.55px!important;text-transform:uppercase!important}
+#product-details .product-eyebrow .product-code{background:#f0f2f5!important;color:#6c7787!important;font-weight:600!important;letter-spacing:.15px!important;text-transform:none!important}
+#product-details .product-info h1{font-family:"Lexend Deca",Arial,sans-serif!important;font-size:clamp(25px,2.2vw,32px)!important;line-height:1.28!important;font-weight:700!important;letter-spacing:-.45px!important;color:#202b3a!important;margin:0 0 9px!important}
+#product-details .product-info .rating{font-size:12px!important;color:#788496!important;margin:0 0 18px!important}
+#product-details .product-info .stars{color:#e6a72b!important;letter-spacing:1.5px!important;font-size:15px!important}
+#product-details .product-rating-link{color:#1557d5!important;font-size:12px!important;font-weight:600!important;margin-left:4px!important}
+#product-details .prices{display:flex!important;align-items:center!important;gap:12px!important;flex-wrap:wrap!important;margin:14px 0 18px!important}
+#product-details .sale-price{font-family:"Lexend Deca",Arial,sans-serif!important;color:#1557d5!important;font-size:30px!important;font-weight:750!important}
+#product-details .old-price{font-size:16px!important;color:#929cab!important}
+#product-details .discount{background:#eaf1ff!important;border:1px solid #d4e1fb!important;color:#1557d5!important;border-radius:4px!important;font-size:10px!important;font-weight:700!important;padding:6px 9px!important}
+#product-details .grand-opening-offer{background:#f1f6ff!important;border:1px solid #d8e5fb!important;color:#263a5b!important;border-radius:8px!important;padding:14px 16px!important;margin:14px 0!important}
+#product-details .grand-opening-title{color:#1557d5!important;font-size:12px!important;letter-spacing:.5px!important}
+#product-details .grand-opening-message{color:#60718b!important}
+#product-details .grand-opening-time{background:#fff!important;border:1px solid #dce5f1!important;border-radius:5px!important}
+#product-details .grand-opening-time strong{color:#1557d5!important}
+#product-details .grand-opening-time small{color:#718097!important}
+#product-details .product-info .description{font-size:14px!important;line-height:1.8!important;color:#5f6d7e!important;margin:14px 0!important}
+#product-details .product-info .product-dimensions{background:#fff!important;border:1px solid #e4e9ef!important;border-radius:7px!important;color:#657184!important;padding:13px 15px!important;font-size:12px!important}
+#product-details .product-info .product-dimensions strong{color:#334258!important;font-size:12px!important}
+#product-details .stock{font-size:12px!important;color:#67778b!important;margin:14px 0 15px!important}
+#product-details .stock-dot{width:8px!important;height:8px!important;background:#28a36a!important}
+#product-details .option-title,#product-details .quantity-label{font-size:13px!important;font-weight:700!important;color:#313f53!important;margin:18px 0 10px!important}
+#product-details .size-option,#product-details .piece-option{background:#fff!important;border:1px solid #dce3ec!important;border-radius:5px!important;color:#3b4a5f!important;padding:11px 15px!important;min-height:42px!important;font-size:12px!important;font-weight:600!important}
+#product-details .size-option.active,#product-details .piece-option.active{border:2px solid #1557d5!important;background:#edf4ff!important;color:#1557d5!important}
+#product-details .calculator,#product-details .custom-box,#product-details .personalisation-box{background:#fff!important;border:1px solid #dfe6ef!important;border-radius:8px!important;padding:16px!important;box-shadow:none!important}
+#product-details .calculator h3,#product-details .custom-box h3{color:#2d3c51!important;font-size:16px!important;font-weight:700!important}
+#product-details .calculator-note,#product-details .option-note,#product-details .minimum-note,#product-details .personalisation-note{color:#7b8797!important;font-size:12px!important}
+#product-details .unit-options button{background:#fff!important;border:1px solid #dce3ec!important;border-radius:5px!important;color:#46556a!important}
+#product-details .unit-options button.active{background:#1557d5!important;color:#fff!important;border-color:#1557d5!important}
+#product-details .size-fields input,#product-details .personalisation-field input,#product-details .personalisation-field textarea{border:1px solid #dce3ec!important;border-radius:5px!important;background:#fff!important;color:#263244!important;padding:11px!important}
+#product-details .quantity-control{margin:0 0 16px!important}
+#product-details .quantity-control button{width:40px!important;height:40px!important;border:1px solid #dce3ec!important;background:#fff!important;color:#34445a!important}
+#product-details .quantity-control #quantity{display:grid!important;place-items:center!important;width:48px!important;height:40px!important;border-top:1px solid #dce3ec!important;border-bottom:1px solid #dce3ec!important;color:#253247!important;font-weight:700!important}
+#product-details .product-action-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:14px 0 16px!important}
+#product-details .product-info .action-button{width:100%!important;min-height:50px!important;margin:0!important;border-radius:5px!important;font-family:"Lexend Deca",Arial,sans-serif!important;font-size:13px!important;font-weight:750!important;letter-spacing:.15px!important}
+#product-details .product-info .add-button{background:#1557d5!important;border:1px solid #1557d5!important;color:#fff!important}
+#product-details .product-info .add-button:hover{background:#1048ba!important}
+#product-details .product-info .buy-button{background:#2b9a58!important;border:1px solid #2b9a58!important;color:#fff!important}
+#product-details .product-info .buy-button:hover{background:#218149!important}
+#product-details .product-service-strip{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:16px 0 0!important;padding:15px 0 0!important;border-top:1px solid #e5eaf0!important}
+#product-details .product-service-strip>div{display:flex!important;align-items:center!important;gap:8px!important;color:#657286!important;font-size:11px!important;line-height:1.4!important}
+#product-details .product-service-strip svg{width:21px!important;height:21px!important;flex:0 0 21px!important;fill:none!important;stroke:#1557d5!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#product-details .benefits{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:14px 0 0!important;padding:15px 0 0!important;border:0!important;border-top:1px solid #e5eaf0!important}
+#product-details .benefit{font-size:11px!important;color:#748196!important;text-align:left!important}
+#product-details .benefit strong{font-size:12px!important;color:#35445a!important}
+#product-details .fbt-section{display:block!important;margin:34px 0 28px!important;padding:0!important;background:transparent!important;border:0!important}
+#product-details .fbt-section h2{font-size:21px!important;font-weight:700!important;color:#253247!important;margin:0 0 18px!important}
+#product-details .fbt-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+#product-details .fbt-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px!important;background:#fff!important;border:1px solid #e2e8f0!important;border-radius:8px!important;box-shadow:0 3px 12px rgba(30,50,80,.035)!important}
+#product-details .fbt-item img{width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;grid-column:auto!important;grid-row:auto!important;background:#f7f8fa!important;border-radius:5px!important;padding:8px!important}
+#product-details .fbt-item h3{font-size:13px!important;line-height:1.45!important;font-weight:650!important;color:#344258!important;margin:2px 0!important;min-height:38px!important}
+#product-details .fbt-item .fbt-price{font-size:13px!important;color:#1557d5!important;font-weight:700!important}
+#product-details .fbt-check{font-size:11px!important;color:#657286!important;margin:3px 0!important}
+#product-details .fbt-check input{accent-color:#1557d5!important}
+#product-details .fbt-option-link{font-size:11px!important;color:#1557d5!important}
+#product-details .fbt-footer{align-items:center!important;border-top:1px solid #e1e7ef!important;margin-top:17px!important;padding-top:16px!important}
+#product-details .fbt-total-label{font-size:12px!important;color:#758196!important}
+#product-details .fbt-total{font-size:21px!important;color:#253247!important}
+#product-details .fbt-add{background:#1557d5!important;border:1px solid #1557d5!important;border-radius:5px!important;padding:13px 20px!important;font-size:12px!important}
+#product-details .product-anchor-nav{display:flex!important;align-items:center!important;gap:26px!important;flex-wrap:wrap!important;margin:30px 0 0!important;padding:14px 18px!important;background:#fff!important;border:1px solid #e4e9f0!important;border-radius:7px!important}
+#product-details .product-anchor-nav a{color:#526176!important;font-size:13px!important;font-weight:650!important;text-decoration:none!important;padding:4px 0!important}
+#product-details .product-anchor-nav a:hover{color:#1557d5!important}
+#product-details .product-information-section{margin:22px 0 36px!important}
+#product-details .product-information-section>h2{font-family:"Lexend Deca",Arial,sans-serif!important;text-align:left!important;color:#253247!important;font-size:22px!important;font-weight:750!important;margin:0 0 16px!important}
+#product-details .product-information-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:18px!important}
+#product-details .product-information-card{min-width:0!important;padding:22px!important;background:#fff!important;border:1px solid #e1e7ef!important;border-radius:8px!important;box-shadow:0 3px 14px rgba(30,50,80,.035)!important}
+#product-details .product-information-card h3{font-size:16px!important;font-weight:750!important;color:#2b3b52!important;margin:0 0 13px!important}
+#product-details .product-information-card p{font-size:13px!important;line-height:1.85!important;color:#647286!important;margin:0 0 10px!important}
+#product-details .product-information-card p:first-of-type strong{color:#2d3b50!important}
+#product-details .product-spec-table{width:100%!important;border-collapse:collapse!important;margin:0!important}
+#product-details .product-spec-table th,#product-details .product-spec-table td{padding:11px 9px!important;border-bottom:1px solid #edf0f4!important;text-align:left!important;font-size:12px!important;line-height:1.5!important}
+#product-details .product-spec-table th{width:43%!important;color:#728095!important;font-weight:600!important}
+#product-details .product-spec-table td{color:#33435a!important;font-weight:600!important}
+#product-details .product-policy-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important;margin-top:16px!important}
+#product-details .product-policy-grid .accordion{margin:0!important;border:1px solid #e2e8f0!important;border-radius:7px!important;box-shadow:none!important;background:#fff!important}
+#product-details .product-policy-grid .accordion summary{background:#fff!important;color:#344258!important;padding:15px 17px!important;font-size:13px!important}
+#product-details .product-policy-grid .accordion-content{border-top:1px solid #edf0f4!important;color:#6b7788!important;padding:14px 17px!important;font-size:12px!important;line-height:1.8!important}
+#product-details .hotani-product-engagement{max-width:none!important;margin:34px 0 42px!important;padding:0!important;color:#33445b!important}
+#product-details .hotani-vote-card,#product-details .hotani-review-card{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:8px!important;box-shadow:0 3px 14px rgba(30,50,80,.035)!important;color:#33445b!important}
+#product-details .hotani-engagement-heading{color:#253247!important;font-family:"Lexend Deca",Arial,sans-serif!important;font-size:21px!important}
+#product-details .hotani-engagement-subtitle{color:#748196!important}
+#product-details .hotani-review-item{background:#f8faff!important;border-color:#e3eaf3!important}
+#product-details .hotani-review-meta,#product-details .hotani-review-text{color:#596a80!important}
+#product-details .hotani-review-form input,#product-details .hotani-review-form select,#product-details .hotani-review-form textarea{border-color:#dce4ee!important;border-radius:5px!important}
+#product-details .hotani-review-submit{background:#1557d5!important;color:#fff!important;border-radius:5px!important}
+#product-details .product-shelf{margin:34px 0 42px!important}
+#product-details .product-shelf h2{font-family:"Lexend Deca",Arial,sans-serif!important;text-align:left!important;font-size:21px!important;font-weight:750!important;color:#253247!important;margin:0 0 17px!important}
+#product-details .product-shelf-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+#product-details .product-shelf-card{display:flex!important;flex-direction:column!important;min-width:0!important;padding:12px!important;background:#fff!important;border:1px solid #e2e8f0!important;border-radius:8px!important;color:#344258!important;text-decoration:none!important;transition:transform .2s,box-shadow .2s!important}
+#product-details .product-shelf-card:hover{transform:translateY(-3px)!important;box-shadow:0 8px 22px rgba(30,50,80,.09)!important}
+#product-details .product-shelf-card img{display:block!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;object-fit:contain!important;background:#f7f8fa!important;border-radius:5px!important;padding:8px!important}
+#product-details .product-shelf-card .shelf-category{display:block!important;color:#8692a2!important;font-size:10px!important;font-weight:650!important;text-transform:uppercase!important;letter-spacing:.4px!important;margin:10px 0 4px!important}
+#product-details .product-shelf-card strong{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:38px!important;color:#344258!important;font-size:13px!important;line-height:1.45!important}
+#product-details .product-shelf-card .shelf-price{margin:9px 0!important;color:#1557d5!important;font-size:14px!important;font-weight:750!important}
+#product-details .product-shelf-card .shelf-view{display:block!important;margin-top:auto!important;background:#1557d5!important;color:#fff!important;text-align:center!important;border-radius:5px!important;padding:10px 8px!important;font-size:11px!important;font-weight:700!important}
+@media(max-width:1000px){
+ html body[data-wm="sub"] main.container.product-detail-page{padding:0 18px!important}
+ #product-details .product-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:22px!important}
+ #product-details .gallery-main{height:480px!important;padding:16px!important}
+ #product-details .product-info{padding-top:0!important}
+ #product-details .product-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ html body[data-wm="sub"] main.container.product-detail-page{margin:12px auto 40px!important;padding:0 12px!important}
+ #product-details .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+ #product-details .product-gallery{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #product-details .thumbnails{display:flex!important;grid-template-columns:none!important;order:2!important;overflow-x:auto!important;max-height:none!important;padding-bottom:4px!important}
+ #product-details .thumb{width:66px!important;height:66px!important;flex:0 0 66px!important}
+ #product-details .gallery-main{height:auto!important;min-height:320px!important;padding:14px!important}
+ #product-details .gallery-main img{height:auto!important;max-height:62vh!important}
+ #product-details .product-info{padding:0!important}
+ #product-details .product-info h1{font-size:25px!important}
+ #product-details .product-action-row{grid-template-columns:1fr!important}
+ #product-details .product-service-strip{grid-template-columns:1fr 1fr!important}
+ #product-details .benefits{grid-template-columns:1fr 1fr!important}
+ #product-details .fbt-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #product-details .fbt-item{padding:8px!important}
+ #product-details .product-anchor-nav{gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+ #product-details .product-information-grid,#product-details .product-policy-grid{grid-template-columns:1fr!important}
+ #product-details .product-information-card{padding:16px!important}
+ #product-details .product-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #product-details .product-shelf-card{padding:8px!important}
+}
+</style></head>
 <body data-wm="sub">
 <div id="announcement-bar"></div>
 <header id="site-header"></header>
 <nav id="main-navigation"></nav>
-<main class="container">
+<main class="container product-detail-page">
 <div class="breadcrumb"><a href="../index.html">Home</a> / Product Details</div>
 <div id="product-details">Loading product...</div>
 </main>
@@ -650,6 +790,7 @@ body > .ov {display:none!important;visibility:hidden!important;pointer-events:no
 <div id="cart-drawer"></div>
 
 <script src="../data/products.js?v=20261212-asma-size-details-1"></script>
+<script src="../data/product-reviews.js?v=20261228-product-detail-1"></script>
 <script src="../products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/product.js"></script>
 <script src="../products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/names.js"></script>
 <!-- ISLAMIC CALLIGRAPHY - ALL 11 PRODUCTS -->
@@ -1549,7 +1690,6 @@ setInterval(updateOfferCountdown,1000);
 })();
 </script>
 <script src="../products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/customizer.js?v=20261212-artwork-scale-20"></script>
-<script src="../data/product-reviews.js?v=20261206-wall-sign-1"></script>
 <script src="../sections/offer-box-confetti.js?v=20261206-wall-sign-1"></script>
 <script src="../sections/store-engagement.js?v=20261212-no-visitor-counter-restore"></script>
 
