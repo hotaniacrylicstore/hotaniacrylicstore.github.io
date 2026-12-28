@@ -1696,3 +1696,30 @@ body[data-wm="sub"] main :is(button,.button,.btn,.checkout-button,.place-order-b
   .wm-side>a:not(.wm-rail-logo){width:34px!important;height:34px!important;flex-basis:34px!important}
   .wm-side>a:not(.wm-rail-logo) svg{width:22px!important;height:22px!important}
 }
+
+
+/* FIX: desktop drawer was hidden by an older display:none rule; force it visible when open. */
+@media(min-width:1001px){
+  html body #main-navigation.nav.wm-drawer{
+    display:block!important;position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+    width:min(620px,92vw)!important;max-width:92vw!important;height:100vh!important;
+    max-height:100vh!important;overflow-x:visible!important;overflow-y:auto!important;
+    z-index:10001!important;visibility:hidden!important;pointer-events:none!important;
+    transform:translateX(-110%)!important;transition:transform .28s ease,visibility .28s ease!important;
+  }
+  html body #main-navigation.nav.wm-drawer.open{
+    display:block!important;visibility:visible!important;pointer-events:auto!important;
+    transform:translateX(0)!important;
+  }
+  html body #main-navigation.nav.wm-drawer.open .wm-item>.wm-panel{
+    z-index:10003!important;
+  }
+  html body .ov{
+    display:block!important;position:fixed!important;inset:0!important;
+    z-index:10000!important;pointer-events:none!important;
+  }
+  html body.lock .ov{
+    visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  }
+  html body #main-navigation.nav.wm-drawer.open~.ov{z-index:10000!important}
+}
