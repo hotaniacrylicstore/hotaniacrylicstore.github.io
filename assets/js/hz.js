@@ -33,7 +33,7 @@ h.className='';h.innerHTML='<header class="wm-hd"><div class="wm-wrap wm-top"><b
 var searchForm=h.querySelector('.wm-search'),searchInput=searchForm&&searchForm.querySelector('input'),searchToggle=searchForm&&searchForm.querySelector('.wm-search-toggle'),searchResults=searchForm&&searchForm.querySelector('.wm-search-results');
 if(searchForm&&searchInput&&searchToggle&&searchResults){
  var searchClose=function(){searchForm.classList.add('wm-search-collapsed');searchToggle.setAttribute('aria-expanded','false');searchToggle.setAttribute('aria-label','Open search');searchResults.classList.remove('show')};
- var searchOpen=function(){searchForm.classList.remove('wm-search-collapsed');searchForm.classList.add('wm-search-expanding');searchToggle.setAttribute('aria-expanded','true');searchToggle.setAttribute('aria-label','Close search');window.setTimeout(function(){searchInput.focus();searchForm.classList.remove('wm-search-expanding')},560)};
+ var searchOpen=function(){searchForm.classList.remove('wm-search-collapsed');searchForm.classList.add('wm-search-expanding');searchToggle.setAttribute('aria-expanded','true');searchToggle.setAttribute('aria-label','Close search');window.setTimeout(function(){searchInput.focus();searchForm.classList.remove('wm-search-expanding')},720)};
  searchToggle.addEventListener('click',function(){if(searchForm.classList.contains('wm-search-collapsed'))searchOpen();else searchClose()});
  var searchNorm=function(v){return String(v||'').toLowerCase().trim().replace(/\\s+/g,' ')};
  var searchDraw=function(){
