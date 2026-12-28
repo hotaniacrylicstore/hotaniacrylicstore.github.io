@@ -2794,3 +2794,32 @@ html body #cart-drawer .wm-cart-panel .wm-cart-items .wm-cart-item button.wm-car
   color:#fff!important;
   border-color:#a61b2b!important;
 }
+
+
+/* FINAL SITE-WIDE BUTTON PALETTE: coloured base, contrast text, liquid wipe on hover/tap. */
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"])[data-liquid-ready]{
+  position:relative!important;isolation:isolate!important;
+  background-color:var(--liquid-fill,#1557d5)!important;
+  background-image:linear-gradient(110deg,rgba(255,255,255,.28),rgba(255,255,255,.08),rgba(255,255,255,.28))!important;
+  background-repeat:no-repeat!important;background-position:-130% 0!important;background-size:0% 100%!important;
+  color:var(--liquid-ink,#fff)!important;
+  border-color:var(--liquid-fill,#1557d5)!important;
+  transition:background-size .72s cubic-bezier(.2,.75,.25,1),background-position .72s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease,transform .22s ease!important;
+}
+html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"])[data-liquid-ready]:is(:hover,:focus-visible,:active){
+  background-size:220% 100%!important;background-position:100% 0!important;
+  color:var(--liquid-ink,#fff)!important;
+  box-shadow:0 7px 18px color-mix(in srgb,var(--liquid-fill,#1557d5) 25%,transparent)!important;
+}
+html body :is(button,a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"])[data-liquid-ready] *{color:inherit!important}
+html body #cart-drawer button.wm-cart-remove.hold-remove[data-liquid-ready]{
+  background-color:var(--liquid-fill,#e8b84a)!important;
+  color:var(--liquid-ink,#17191f)!important;
+  border-color:var(--liquid-fill,#e8b84a)!important;
+  background-image:linear-gradient(110deg,rgba(255,255,255,.35),rgba(255,255,255,.08),rgba(255,255,255,.35))!important;
+}
+@media(hover:none),(pointer:coarse){
+ html body :is(button,a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"])[data-liquid-ready]:active{
+  background-size:220% 100%!important;background-position:100% 0!important;
+ }
+}
