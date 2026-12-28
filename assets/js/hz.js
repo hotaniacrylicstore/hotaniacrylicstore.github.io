@@ -195,6 +195,19 @@ if(desktopMenuHover){
 }
 nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.closest('.wm-panel')||a.classList.contains('wm-drawer-shopall')||!a.closest('.wm-item')){nv.classList.remove('open');d.body.classList.remove('lock')}})});
 }
+/* Per-button liquid colour fill. Each button gets its own palette colour and matching contrast. */
+var liquidButtonSelector='button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]';
+var liquidPalette=[['#17191f','#ffffff'],['#1557d5','#ffffff'],['#ffffff','#17191f'],['#087f8c','#ffffff'],['#e8b84a','#17191f'],['#6c4bb6','#ffffff'],['#d95d39','#ffffff'],['#1e8060','#ffffff']];
+var liquidCount=0;
+var liquidAssign=function(b){
+ if(!b||b.hasAttribute('data-no-liquid')||b.disabled||b.getAttribute('aria-disabled')==='true')return;
+ if(b.dataset.liquidReady)return;
+ var p=liquidPalette[liquidCount++%liquidPalette.length];
+ b.style.setProperty('--liquid-fill',p[0]);b.style.setProperty('--liquid-ink',p[1]);b.dataset.liquidReady='1';
+};
+d.querySelectorAll(liquidButtonSelector).forEach(liquidAssign);
+d.addEventListener('pointerover',function(e){var b=e.target.closest&&e.target.closest(liquidButtonSelector);if(b)liquidAssign(b)});
+d.addEventListener('focusin',function(e){var b=e.target.closest&&e.target.closest(liquidButtonSelector);if(b)liquidAssign(b)});
 /* Site-wide magnetic button interaction: button surface and its label move together. */
 var magneticButtonSelector='button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]';
 var magneticReset=function(b){
