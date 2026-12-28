@@ -25,7 +25,7 @@ if(h){
 var cart='<button class="wm-cart" id="open-cart" type="button">&#128722; Cart <b class="cnt" id="cart-count">'+count()+'</b></button>';
 var M=window.WM_MENU||{},of=function(c){var x=D.products.filter(function(p){return p.category===c});return x.length?x:M[c]||[]};
 var cats=CT.filter(function(c){return of(c[0]).length});
-var mega=cats.map(function(c){var x=of(c[0]),u=function(p){return R+'pages/product-details.html?id='+encodeURIComponent(p.id)};return'<div class="wm-item"><button class="wm-cat-toggle" type="button" aria-expanded="false"><i>'+IC[c[0]]+'</i><span>'+c[1]+'</span><u>&rsaquo;</u></button><div class="wm-panel"><div><b>'+c[1]+'</b>'+x.slice(0,12).map(function(p){return'<a href="'+u(p)+'">'+esc(p.name)+'</a>'}).join('')+'<a class="all" href="'+link(c[0])+'">View all &rsaquo;</a></div><div><b>Featured</b>'+x.slice(0,3).map(function(p){return'<a class="ft-p" href="'+u(p)+'"><img loading="lazy" src="'+src(p.image)+'" alt="">'+esc(p.name)+'</a>'}).join('')+'</div></div></div>'}).join('');
+var mega=cats.map(function(c){var x=of(c[0]),u=function(p){return R+'pages/product-details.html?id='+encodeURIComponent(p.id)};return'<div class="wm-item"><button class="wm-cat-toggle" type="button" aria-expanded="false"><i>'+(RICON[c[0]]||RICON['accessories'])+'</i><span>'+c[1]+'</span><u>&rsaquo;</u></button><div class="wm-panel"><div><b>'+c[1]+'</b>'+x.slice(0,12).map(function(p){return'<a href="'+u(p)+'">'+esc(p.name)+'</a>'}).join('')+'<a class="all" href="'+link(c[0])+'">View all &rsaquo;</a></div><div><b>Featured</b>'+x.slice(0,3).map(function(p){return'<a class="ft-p" href="'+u(p)+'"><img loading="lazy" src="'+src(p.image)+'" alt="">'+esc(p.name)+'</a>'}).join('')+'</div></div></div>'}).join('');
 var at=location.pathname.split('/').pop(),nl=[['promotions','Promotions'],['stores','Stores'],['contact','Our Contacts'],['shipping-policy','Delivery &amp; Return'],['outlet','Outlet'],['custom-order','Custom Order']].map(function(x){return'<a class="'+(at===x[0]+'.html'?'on':'')+'" href="'+R+'pages/'+x[0]+'.html">'+x[1]+'</a>'}).join('');
 h.className='';h.innerHTML='<header class="wm-hd"><div class="wm-wrap wm-top"><button class="burger" type="button" aria-label="Open categories">&#9776;</button><a class="wm-logo" href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><form class="wm-search" action="'+R+'pages/shop.html"><input name="q" type="search" placeholder="Search for products" aria-label="Search for products"><button aria-label="Search">&#128269;</button></form><a class="wm-info wm-support-info" href="'+PH+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26v-5a16 16 0 0 1 32 0v5"/><rect x="6" y="23" width="9" height="14" rx="4"/><rect x="33" y="23" width="9" height="14" rx="4"/><path d="M38 37c-2 5-7 7-14 7"/></svg><span class="wm-info-text"><b>24 Support</b><small>+92 333-6461771</small></span></a><a class="wm-info wm-shipping-info" href="'+R+'pages/shipping-policy.html"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6.5 24h35M24 6c5 5 7 11 7 18s-2 13-7 18M24 6c-5 5-7 11-7 18s2 13 7 18"/></svg><span class="wm-info-text"><b>All Pakistan</b><small>Free Shipping</small></span></a></div><div class="wm-wrap wm-bar"><button class="wm-all-trigger" type="button" aria-expanded="false"><span>&#9776;</span> All Categories</button>'+nl+cart+'</div></header><aside class="wm-side"><button class="wm-rail-menu" type="button" aria-label="Open all categories">'+railMenuIcon+'</button><a class="wm-rail-logo" href="'+R+'index.html" title="HOTANI ACRYLIC STORE"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI"></a>'+cats.map(function(c){return'<a href="'+link(c[0])+'" title="'+c[1]+'">'+(RICON[c[0]]||RICON['accessories'])+'</a>'}).join('')+'</aside><nav class="nav wm-drawer" id="main-navigation"><div class="wm-drawer-brand"><a href="'+R+'index.html"><img src="'+R+'images/logo/Logo.jpg" alt="HOTANI ACRYLIC STORE"><span>HOTANI<small>ACRYLIC STORE</small></span></a><button class="x" type="button" aria-label="Close menu">&times;</button></div><div class="wm-drawer-title">All Categories</div>'+mega+'<a class="wm-drawer-shopall" href="'+R+'pages/shop.html">Shop All Products</a>'+nl+'</nav><div class="ov"></div>';
 
@@ -74,6 +74,39 @@ window.addEventListener('scroll',function(){
 var nv=h.querySelector('.nav'),tg=function(){var open=nv.classList.toggle('open');d.body.classList.toggle('lock',open);h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded',String(open))})};
 [h.querySelector('.burger'),h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu'),h.querySelector('.x'),h.querySelector('.ov')].forEach(function(e){if(e)e.onclick=tg});
 nv.addEventListener('click',function(e){var b=e.target.closest('.wm-cat-toggle');if(!b)return;var item=b.closest('.wm-item'),open=item.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});
+
+/* Desktop WoodMart interaction: open the category drawer on hover, then reveal flyouts on category hover. */
+var menuHoverTimer=null,desktopMenuHover=window.matchMedia&&window.matchMedia('(min-width: 1001px)').matches;
+function menuHoverOpen(){
+ if(!desktopMenuHover)return;
+ if(menuHoverTimer){window.clearTimeout(menuHoverTimer);menuHoverTimer=null}
+ nv.classList.add('open');d.body.classList.add('lock');
+ h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded','true')});
+}
+function menuHoverClose(){
+ if(!desktopMenuHover)return;
+ if(menuHoverTimer)window.clearTimeout(menuHoverTimer);
+ menuHoverTimer=window.setTimeout(function(){
+  nv.classList.remove('open');d.body.classList.remove('lock');
+  nv.querySelectorAll('.wm-item.open').forEach(function(item){item.classList.remove('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','false')});
+  h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded','false')});
+  menuHoverTimer=null;
+ },260);
+}
+if(desktopMenuHover){
+ [h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu')].forEach(function(e){
+  if(!e)return;e.addEventListener('mouseenter',menuHoverOpen);e.addEventListener('mouseleave',menuHoverClose);
+ });
+ nv.addEventListener('mouseenter',menuHoverOpen);nv.addEventListener('mouseleave',menuHoverClose);
+ nv.querySelectorAll('.wm-item').forEach(function(item){
+  item.addEventListener('mouseenter',function(){
+   menuHoverOpen();
+   nv.querySelectorAll('.wm-item.open').forEach(function(other){if(other!==item){other.classList.remove('open');var ob=other.querySelector('.wm-cat-toggle');if(ob)ob.setAttribute('aria-expanded','false')}});
+   item.classList.add('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','true');
+  });
+  item.addEventListener('mouseleave',function(){item.classList.remove('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','false')});
+ });
+}
 nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.closest('.wm-panel')||a.classList.contains('wm-drawer-shopall')||!a.closest('.wm-item')){nv.classList.remove('open');d.body.classList.remove('lock')}})});
 }
 var f=$('#site-footer');
