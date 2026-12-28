@@ -770,7 +770,41 @@ html body[data-wm="sub"] main.container.product-detail-page{width:100%!important
  #product-details .product-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
  #product-details .product-shelf-card{padding:8px!important}
 }
-</style></head>
+</style>
+<style id="hotani-product-liquid-action-fix">
+/* Product CTA buttons: solid colour at rest, liquid fill on hover/tap, always-contrasting label. */
+#product-details .product-info .product-action-row .action-button{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ color:#fff!important;background-color:#1557d5!important;
+ background-image:linear-gradient(110deg,#e8b84a,#f4cf72)!important;
+ background-repeat:no-repeat!important;background-position:left center!important;
+ background-size:0% 100%!important;border:1px solid #1557d5!important;
+ text-shadow:none!important;opacity:1!important;
+ transition:background-size .85s cubic-bezier(.22,.75,.2,1),color .45s ease,border-color .45s ease,box-shadow .45s ease,transform .25s ease!important;
+}
+#product-details .product-info .product-action-row #add-cart{
+ background-color:#1557d5!important;border-color:#1557d5!important;color:#fff!important;
+}
+#product-details .product-info .product-action-row #buy-now{
+ background-color:#218b50!important;border-color:#218b50!important;color:#fff!important;
+ background-image:linear-gradient(110deg,#f0c45a,#ffe19a)!important;
+}
+#product-details .product-info .product-action-row .action-button:is(:hover,:focus-visible,:active,.hotani-touch-hover){
+ background-size:100% 100%!important;color:#1d2633!important;
+ box-shadow:0 8px 20px rgba(25,40,60,.18)!important;transform:translateY(-1px);
+}
+#product-details .product-info .product-action-row .action-button:disabled{
+ opacity:.55!important;cursor:not-allowed!important;background-size:0 100%!important;color:#fff!important;
+}
+@media(hover:none),(pointer:coarse){
+ #product-details .product-info .product-action-row .action-button:active{background-size:100% 100%!important;color:#1d2633!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #product-details .product-info .product-action-row .action-button{transition:none!important}
+}
+</style>
+</head>
 <body data-wm="sub">
 <div id="announcement-bar"></div>
 <header id="site-header"></header>
