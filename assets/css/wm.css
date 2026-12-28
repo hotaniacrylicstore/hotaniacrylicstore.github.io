@@ -2699,3 +2699,34 @@ html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a
 @media(prefers-reduced-motion:reduce){
  html body :is(button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]){transition:none!important}
 }
+
+
+/* HOTANI hold-to-confirm remove and checkout progress controls */
+.hold-remove{
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:112px!important;min-height:34px!important;padding:7px 12px!important;
+ overflow:hidden!important;isolation:isolate!important;touch-action:none!important;
+ color:#b42332!important;border:1px solid #e7a4aa!important;border-radius:7px!important;
+ background:#fff!important;font-size:11px!important;font-weight:700!important;
+ user-select:none!important;-webkit-user-select:none!important;
+}
+.hold-remove::after{
+ content:"";position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:100%;
+ background:linear-gradient(90deg,#b42332,#e34d5b);
+ transform:scaleX(var(--hold-progress,0));transform-origin:left center;
+ transition:transform .06s linear;pointer-events:none;
+}
+.hold-remove.holding{color:#fff!important;border-color:#b42332!important}
+.hold-remove .hold-label{position:relative;z-index:1;color:inherit!important;pointer-events:none}
+.wm-cart-remove.hold-remove{position:relative!important;right:auto!important;top:auto!important;flex:0 0 auto!important;align-self:center!important;min-width:92px!important;min-height:31px!important;padding:5px 7px!important}
+.progress-action{
+ position:relative!important;overflow:hidden!important;isolation:isolate!important;
+ background-image:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,.25))!important;
+ background-repeat:no-repeat!important;background-position:left center!important;
+ background-size:calc(var(--action-progress,0)*100%) 100%!important;
+ transition:background-size .06s linear,opacity .2s ease!important;
+}
+.progress-action:disabled{opacity:1!important;cursor:progress!important}
+.progress-action .progress-label{position:relative;z-index:1}
+.order-progress-status{min-height:20px;margin:9px 0 0;color:#1557d5;font-size:12px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.hold-remove::after,.progress-action{transition:none!important}}
