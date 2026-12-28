@@ -2870,3 +2870,18 @@ html body #cart-drawer button.wm-cart-remove.hold-remove[data-liquid-ready]{
 @media(prefers-reduced-motion:reduce){
  #site-header .wm-top .wm-search,#site-header .wm-top .wm-search input,#site-header .wm-top .wm-search .wm-search-toggle{transition:none!important}
 }
+
+
+/* Search icon: remove stray chevron and show a single white magnifier in a filled blue circle. */
+#site-header .wm-top .wm-search .wm-search-toggle{
+  background:#1557d5!important;
+  background-color:#1557d5!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:0 3px 10px rgba(21,87,213,.22)!important;
+}
+#site-header .wm-top .wm-search .wm-search-toggle svg{
+  stroke:#fff!important;
+}
