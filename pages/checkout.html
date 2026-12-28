@@ -331,7 +331,7 @@
             const started = Date.now();
             const progressTimer = setInterval(() => {
                 const progress = Math.min(1, (Date.now() - started) / 1400);
-                orderButton.style.setProperty("--action-progress", String(progress));
+                orderButton.style.setProperty("--action-progress-width", (progress * 100) + "%");
                 progressLabel.textContent = progress >= 1 ? "Opening WhatsApp…" : "Preparing order " + Math.round(progress * 100) + "%";
                 if (progress >= 1) {
                     clearInterval(progressTimer);
@@ -342,7 +342,7 @@
                         progressStatus.textContent = "Pop-up blocked. Please allow pop-ups and try again.";
                         orderButton.disabled = false;
                         orderButton.classList.remove("is-progressing");
-                        orderButton.style.setProperty("--action-progress", "0");
+                        orderButton.style.setProperty("--action-progress-width", "0%");
                         progressLabel.textContent = "Place Order on WhatsApp";
                     }
                 }
