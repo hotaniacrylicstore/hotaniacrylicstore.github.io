@@ -91,7 +91,7 @@ function menuHoverClose(){
   nv.querySelectorAll('.wm-item.open').forEach(function(item){item.classList.remove('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','false')});
   h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded','false')});
   menuHoverTimer=null;
- },260);
+ },800);
 }
 if(desktopMenuHover){
  [h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu')].forEach(function(e){
