@@ -2902,3 +2902,18 @@ html body #cart-drawer button.wm-cart-remove.hold-remove[data-liquid-ready]{
 }
 #site-header .wm-top{position:relative!important;z-index:110!important;}
 #site-header .wm-bar{position:relative!important;z-index:20!important;}
+
+
+/* HOTANI category flyout: keep the extra white panel hidden until a category is hovered or clicked. */
+@media (min-width:1001px){
+  html body #main-navigation.nav.wm-drawer .wm-item>.wm-panel{
+    display:none!important;
+  }
+  html body #main-navigation.nav.wm-drawer .wm-item:hover>.wm-panel,
+  html body #main-navigation.nav.wm-drawer .wm-item.open>.wm-panel{
+    display:grid!important;
+  }
+  html body #main-navigation.nav.wm-drawer .wm-item:focus-within:not(.open)>.wm-panel{
+    display:none!important;
+  }
+}
