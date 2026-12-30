@@ -2913,7 +2913,4 @@ html body #cart-drawer button.wm-cart-remove.hold-remove[data-liquid-ready]{
   html body #main-navigation.nav.wm-drawer .wm-item.open>.wm-panel{
     display:grid!important;
   }
-  html body #main-navigation.nav.wm-drawer .wm-item:focus-within:not(.open)>.wm-panel{
-    display:none!important;
-  }
 }
