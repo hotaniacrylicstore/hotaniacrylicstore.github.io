@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    MASHAALLAH GOLD ACRYLIC ISLAMIC WALL ART
@@ -20,12 +19,9 @@
 
         badge: "50% OFF",
 
-        image: "products/islamic-calligraphy/mashaallah-gold-acrylic/images/main.jpg",
+        image: "products/islamic-calligraphy/mashaallah-gold-acrylic/images/mashaallah-gold-acrylic-islamic-wall-art.jpg",
 
-        images: [
-            "products/islamic-calligraphy/mashaallah-gold-acrylic/images/image-2.jpg",
-            "products/islamic-calligraphy/mashaallah-gold-acrylic/images/image-3.jpg"
-        ],
+        images: [],
 
         sizes: [
             "12 x 12 Inch",
