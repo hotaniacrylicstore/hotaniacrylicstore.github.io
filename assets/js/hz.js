@@ -194,40 +194,7 @@ var nv=h.querySelector('.nav'),tg=function(){var open=nv.classList.toggle('open'
 [h.querySelector('.burger'),h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu'),d.querySelector('.wm-mobile-menu-trigger'),h.querySelector('.x'),h.querySelector('.ov')].forEach(function(e){if(e)e.onclick=tg});
 nv.addEventListener('click',function(e){var b=e.target.closest('.wm-cat-toggle');if(!b)return;var item=b.closest('.wm-item'),open=item.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});
 
-/* Desktop WoodMart interaction: open the category drawer on hover, then reveal flyouts on category hover. */
-var menuHoverTimer=null,desktopMenuHover=window.matchMedia&&window.matchMedia('(min-width: 1001px)').matches;
-function menuHoverOpen(){
- if(!desktopMenuHover)return;
- if(menuHoverTimer){window.clearTimeout(menuHoverTimer);menuHoverTimer=null}
- nv.classList.add('open');d.body.classList.add('lock');
- h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded','true')});
-}
-function menuHoverClose(){
- if(!desktopMenuHover)return;
- if(menuHoverTimer)window.clearTimeout(menuHoverTimer);
- menuHoverTimer=window.setTimeout(function(){
-  nv.classList.remove('open');d.body.classList.remove('lock');
-  nv.querySelectorAll('.wm-item.open').forEach(function(item){item.classList.remove('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','false')});
-  h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded','false')});
-  menuHoverTimer=null;
- },800);
-}
-if(desktopMenuHover){
- [h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu')].forEach(function(e){
-  if(!e)return;e.addEventListener('mouseenter',menuHoverOpen);e.addEventListener('mouseleave',menuHoverClose);
- });
- nv.addEventListener('mouseenter',menuHoverOpen);nv.addEventListener('mouseleave',menuHoverClose);
- nv.querySelectorAll('.wm-item').forEach(function(item){
-  item.addEventListener('mouseenter',function(){
-   menuHoverOpen();
-   nv.querySelectorAll('.wm-item.open').forEach(function(other){if(other!==item){other.classList.remove('open');var ob=other.querySelector('.wm-cat-toggle');if(ob)ob.setAttribute('aria-expanded','false')}});
-   item.classList.add('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','true');
-  });
-  item.addEventListener('mouseleave',function(){item.classList.remove('open');var b=item.querySelector('.wm-cat-toggle');if(b)b.setAttribute('aria-expanded','false')});
- });
-}
-nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(a.closest('.wm-panel')||a.classList.contains('wm-drawer-shopall')||!a.closest('.wm-item')){nv.classList.remove('open');d.body.classList.remove('lock')}})});
-}
+/* Category drawer is click-controlled on desktop and mobile. */
 /* Per-button liquid colour fill. Each button gets its own palette colour and matching contrast. */
 var liquidButtonSelector='button:not(:disabled):not([aria-disabled="true"]),a.btn,a.button,a.buy,a.wm-btn,a.wm-cart,a.wm-all-trigger,a.wm-drawer-shopall,a.wm-cart-view,a.wm-cart-checkout,[role="button"]';
 var liquidPalette=[['#17191f','#ffffff'],['#1557d5','#ffffff'],['#ffffff','#17191f'],['#087f8c','#ffffff'],['#e8b84a','#17191f'],['#6c4bb6','#ffffff'],['#d95d39','#ffffff'],['#1e8060','#ffffff']];
