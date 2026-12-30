@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    HASBUNALLAHU WA NI'MAL WAKEEL
@@ -26,7 +25,8 @@
         image: base + "gold-1.jpg",
 
         images: [
-            base + "gold-2.jpg"
+            base + "gold-1.jpg",
+            base + "black-1.jpg"
         ],
 
         colors: [
@@ -34,16 +34,14 @@
                 id: "gold",
                 name: "Gold Mirror Acrylic",
                 images: [
-                    base + "gold-1.jpg",
-                    base + "gold-2.jpg"
+                    base + "gold-1.jpg"
                 ]
             },
             {
                 id: "black",
                 name: "Black Matte Wooden",
                 images: [
-                    base + "black-1.jpg",
-                    base + "black-2.jpg"
+                    base + "black-1.jpg"
                 ]
             }
         ],
