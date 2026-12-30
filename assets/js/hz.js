@@ -21,7 +21,7 @@ var RICON={
 };
 var railMenuIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 var h=$('#site-header');
-if(h){
+if(h){}
 var cart='<button class="wm-cart" id="open-cart" type="button">&#128722; Cart <b class="cnt" id="cart-count">'+count()+'</b></button>';
 var M=window.WM_MENU||{},of=function(c){var x=D.products.filter(function(p){return p.category===c});return x.length?x:M[c]||[]};
 var cats=CT.filter(function(c){return of(c[0]).length});
