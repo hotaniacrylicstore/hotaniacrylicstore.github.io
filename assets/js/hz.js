@@ -192,7 +192,16 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 var nv=h.querySelector('.nav'),tg=function(){var open=nv.classList.toggle('open');d.body.classList.toggle('lock',open);h.querySelectorAll('.wm-all-trigger,.burger,.wm-rail-menu').forEach(function(e){e.setAttribute('aria-expanded',String(open))})};
 [h.querySelector('.burger'),h.querySelector('.wm-all-trigger'),h.querySelector('.wm-rail-menu'),d.querySelector('.wm-mobile-menu-trigger'),h.querySelector('.x'),h.querySelector('.ov')].forEach(function(e){if(e)e.onclick=tg});
-nv.addEventListener('click',function(e){var b=e.target.closest('.wm-cat-toggle');if(!b)return;var item=b.closest('.wm-item'),open=item.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});
+/* Category flyout: hover previews on desktop; click toggles a persistent preview. */
+nv.querySelectorAll('.wm-item').forEach(function(item){
+ item.addEventListener('mouseenter',function(){item.classList.add('preview')});
+ item.addEventListener('mouseleave',function(){item.classList.remove('preview')});
+});
+nv.addEventListener('click',function(e){
+ var b=e.target.closest('.wm-cat-toggle');if(!b)return;
+ var item=b.closest('.wm-item'),open=item.classList.toggle('open');
+ b.setAttribute('aria-expanded',String(open));
+});
 
 /* Category drawer is click-controlled on desktop and mobile. */
 /* Per-button liquid colour fill. Each button gets its own palette colour and matching contrast. */
