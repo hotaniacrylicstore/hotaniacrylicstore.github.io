@@ -19,7 +19,9 @@
 
         badge: "50% OFF",
 
-        image: "products/islamic-calligraphy/mashaallah-gold-acrylic/images/main.jpg"
+        image: "products/islamic-calligraphy/mashaallah-gold-acrylic/images/mashaallah-gold-acrylic-islamic-wall-art.jpg",
+
+        images: []
 
     };
 
