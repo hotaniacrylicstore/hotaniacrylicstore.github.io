@@ -2904,13 +2904,29 @@ html body #cart-drawer button.wm-cart-remove.hold-remove[data-liquid-ready]{
 #site-header .wm-bar{position:relative!important;z-index:20!important;}
 
 
-/* HOTANI category flyout: keep the extra white panel hidden until a category is hovered or clicked. */
+
+/* HOTANI category preview: hidden until pointer hover or category click. */
 @media (min-width:1001px){
-  html body #main-navigation.nav.wm-drawer .wm-item>.wm-panel{
+  html body #main-navigation.nav.wm-drawer .wm-item > .wm-panel{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+  html body #main-navigation.nav.wm-drawer .wm-item.preview > .wm-panel,
+  html body #main-navigation.nav.wm-drawer .wm-item:hover > .wm-panel,
+  html body #main-navigation.nav.wm-drawer .wm-item.open > .wm-panel{
+    display:grid!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+}
+@media (max-width:1000px){
+  html body #main-navigation.nav.wm-drawer .wm-item > .wm-panel{
     display:none!important;
   }
-  html body #main-navigation.nav.wm-drawer .wm-item:hover>.wm-panel,
-  html body #main-navigation.nav.wm-drawer .wm-item.open>.wm-panel{
-    display:grid!important;
+  html body #main-navigation.nav.wm-drawer .wm-item.open > .wm-panel{
+    display:block!important;
   }
 }
