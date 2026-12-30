@@ -1,4 +1,3 @@
-
 /* ==========================================
    HOTANI ACRYLIC STORE
    PRODUCT 05
@@ -23,12 +22,10 @@
 
         badge: "50% OFF",
 
-        image: base + "main.jpg",
+        image: base + "fabi-ayyi-ala-i-rabbikuma-tukazziban-gold.jpg",
 
         images: [
-            base + "main.jpg",
-            base + "image-2.jpg",
-            base + "image-3.jpg"
+            base + "fabi-ayyi-ala-i-rabbikuma-tukazziban-gold.jpg"
         ],
 
         sizes: [
