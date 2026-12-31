@@ -34,10 +34,10 @@
         price: 0,
         offerPrice: 0,
         badge: "",
-        image: "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/main.jpg",
+        image: "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/99 name of Allah.webp",
         images: [
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image1.jpg",
-            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/image2.jpg"
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/Black Wood name of  Allah .webp",
+            "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/golden name of Allah.webp"
         ],
         sizes: ["12 × 24 Inch", "18 × 36 Inch", "24 × 48 Inch"],
         stock: "Made to order",
@@ -45,9 +45,8 @@
             enabled: true,
             sizes: sizes,
             colors: [
-                { id: "gold", label: "Gold Acrylic", hex: "#c49a45" },
-                { id: "silver", label: "Silver Acrylic", hex: "#bfc3c7" },
-                { id: "black", label: "Black Painted", hex: "#222222" }
+                { id: "gold", label: "Golden", hex: "#c49a45" },
+                { id: "black", label: "Black", hex: "#222222" }
             ],
             minimumPieces: 1,
             maximumPieces: 15,
