@@ -209,7 +209,7 @@
     if (!gallery || !info) return;
 
     const assetBase = "products/islamic-calligraphy/99 Names of Allah – Asma Ul Husna Gold Acrylic Islamic Wall Art/images/";
-    const dimensionImagePath = assetBase + "99 Name of Allah.jpg";
+    const dimensionImagePath = assetBase + "99 name of Allah.webp";
     const imagePaths = Array.from(new Set([product.image].concat(product.images || [], [dimensionImagePath])));
     const mainImage = gallery.querySelector("#main-product-image");
     if (mainImage) {
@@ -278,7 +278,7 @@
         '<p class="description">' + product.description + '</p>',
         '<div class="stock"><span class="stock-dot"></span><strong>Made to order</strong></div>',
         '<div class="asma-customizer">',
-        '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">See It On Your Wall — Live Size Preview</span><div class="asma-art-stage"><img class="asma-room-background" src="../' + assetBase + 'Elegant Beige Living Room Mockup.png" alt="Living room with sofa and person for artwork size comparison"><div class="asma-art-overlay-wrap"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><span class="asma-art-measure"></span><span class="asma-art-measure-label" id="asma-art-measure-label">12 inches</span><span class="asma-person-measure" aria-hidden="true"></span><span class="asma-person-measure-label" aria-hidden="true">5\u20323\u2033</span><span class="asma-sofa-measure" aria-hidden="true"></span><span class="asma-sofa-measure-label" aria-hidden="true">13.1 ft</span></div><div class="asma-art-dimensions"><span>Artwork height</span><strong id="asma-art-dimensions">12 inches</strong></div><div class="asma-art-note">Select a size below to see the artwork scale change against the person and sofa.</div></section>',
+        '<section class="asma-art-preview" aria-live="polite"><span class="asma-art-preview-title">See It On Your Wall — Live Size Preview</span><div class="asma-art-stage"><img class="asma-room-background" src="../' + assetBase + '99 name of Allah.webp" alt="Living room with sofa and person for artwork size comparison"><div class="asma-art-overlay-wrap"><img id="asma-art-preview-image" alt="Selected acrylic Allah artwork preview"></div><span class="asma-art-measure"></span><span class="asma-art-measure-label" id="asma-art-measure-label">12 inches</span><span class="asma-person-measure" aria-hidden="true"></span><span class="asma-person-measure-label" aria-hidden="true">5\u20323\u2033</span><span class="asma-sofa-measure" aria-hidden="true"></span><span class="asma-sofa-measure-label" aria-hidden="true">13.1 ft</span></div><div class="asma-art-dimensions"><span>Artwork height</span><strong id="asma-art-dimensions">12 inches</strong></div><div class="asma-art-note">Select a size below to see the artwork scale change against the person and sofa.</div></section>',
         '<div class="asma-field"><span class="asma-field-title">Acrylic Colour</span><div class="asma-options asma-colour-options" id="asma-colours"></div></div>',
         '<div class="asma-field"><span class="asma-field-title">Number of Names</span><div class="asma-piece-buttons" id="asma-piece-buttons"></div><select id="asma-pieces" class="asma-piece-select" aria-hidden="true" tabindex="-1"></select></div>',
         '<div class="asma-field"><span class="asma-field-title">Size (Height of Each Decor)</span><div class="asma-options" id="asma-sizes"></div><div class="asma-custom-size" id="asma-custom-size"><label>Custom width<input id="asma-custom-width" type="number" min="12" max="152.4" step="0.5" placeholder="Minimum 12 inches"></label><label>Custom height<input id="asma-custom-height" type="number" min="12" max="152.4" step="0.5" placeholder="Minimum 12 inches"></label><div class="asma-price-note" style="grid-column:1/-1">Minimum custom dimension: 12 × 12 inches.</div><label style="grid-column:1/-1">Measurement unit<select class="asma-unit-select" id="asma-custom-unit"><option value="inches">Inches</option><option value="cm">Centimetres (cm)</option></select></label></div></div>',
@@ -632,9 +632,8 @@
     function updateArtworkPreview() {
         if (!artworkPreviewImage || !artworkDimensions || !artworkStage) return;
         const colourAssets = {
-            gold: "HOTANI-Allah-gold-transparent.png",
-            silver: "HOTANI-Allah-silver-transparent.png",
-            black: "HOTANI-Allah-black-transparent.png"
+            gold: "golden name of Allah.webp",
+            black: "Black Wood name of  Allah .webp"
         };
         const asset = colourAssets[selectedColour.id] || colourAssets.gold;
         artworkPreviewImage.src = "../" + assetBase + asset;
